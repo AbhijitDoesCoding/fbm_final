@@ -1,0 +1,953 @@
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Inter", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 16px;
+  background-color: white;
+  color: #333;
+  /* Prevent horizontal scrollbars caused by potential minor overflows */
+  overflow-x: hidden;
+}
+
+/* Added to improve title visibility */
+header {
+  background-image: linear-gradient(
+      rgba(0, 0, 0, 0.1),
+      rgba(0, 0, 0, 0),
+      rgba(255, 255, 255, 0.8),
+      rgb(255, 255, 255)
+    ),
+    url(../images/fbmheader.jpg);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: 50% 30%;
+  padding: 40px 0;
+}
+
+/* Logo container */
+.logo {
+  display: flex;
+  flex-direction: column;
+
+  justify-content: center;
+  padding: 20px;
+}
+
+/* Frames by Mahesh text styling with semi-transparent border */
+.logo h1 {
+  font-size: 32px;
+  letter-spacing: 1px;
+  color: white;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  padding: 10px 20px;
+  margin: 0 0 20px 0;
+  display: inline-block;
+}
+
+/* Logo image styling */
+.logo img {
+  width: 150px;
+  height: auto;
+  margin-top: 10px;
+}
+.fbm_mainpage {
+  color: white;
+  text-decoration: none;
+}
+
+a {
+  /* Ensure links don't have default underline unless specified */
+  text-decoration: none;
+}
+
+.flex {
+  display: flex;
+}
+
+.align-center {
+  align-items: center;
+  justify-content: center;
+}
+
+.text-center {
+  text-align: center;
+}
+
+/* Standard padding */
+.p4060 {
+  padding: 40px 60px;
+}
+
+/* Section specifically for the full-width slider */
+.full-width-slider-section {
+  padding: 40px 0; /* Remove horizontal padding, keep vertical */
+}
+
+.offset {
+  /* Reduced padding slightly for potentially better balance */
+  padding-left: 60px;
+}
+
+button {
+  background: #ff6b6b;
+  color: white;
+  padding: 12px 30px;
+  font-size: 18px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  text-transform: uppercase;
+  font-weight: bold;
+}
+
+button:hover {
+  background: #ff3b3b;
+}
+
+header {
+  margin: 0;
+  padding-bottom: 40px; /* Added padding at the bottom for spacing */
+  background-image: linear-gradient(
+      rgba(0, 0, 0, 0.1),
+      rgba(0, 0, 0, 0),
+      rgba(255, 255, 255, 0.8),
+      rgb(255, 255, 255)
+    ),
+    url(../images/fbmheader.jpg);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: 50% 30%; /* Adjust as needed for best title visibility */
+  /* Ensure header text is white */
+}
+
+header.p4060 {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 20px 60px;
+  text-align: left;
+}
+
+.logo {
+  display: flex;
+  flex-direction: column;
+  /* Center the logo content */
+  justify-content: center;
+  width: 100%;
+  margin-bottom: 20px; /* Add space below the logo */
+}
+
+.logo1 {
+  width: 100px;
+  height: 100px;
+  background-size: contain;
+}
+
+/* Updated: Center the FRAMES BY MAHESH text and make it significantly bigger */
+.logo2 {
+  width: 100%;
+  display: flex;
+  justify-content: center; /* Center horizontally */
+}
+
+.logo2 h1 {
+  text-align: center; /* Center align the title */
+  font-size: 4em; /* Significantly larger font size */
+  padding: 15px 30px; /* Increased padding for more presence */
+  border-width: 3px; /* Thicker border */
+}
+
+/* Updated: Make Welcome! bigger and left-aligned */
+header h2 {
+  font-size: 3.5em; /* Bigger font size */
+  text-align: left; /* Left alignment */
+  margin-left: 60px; /* Match the padding of p4060 */
+  margin-top: 20px; /* Add some space above */
+}
+
+/* Updated: Make the tagline bigger and left-aligned */
+.headerp {
+  font-size: 1.8rem; /* Bigger font size */
+  margin: 10px 0 20px 60px; /* Add left margin to align with h2 */
+  text-align: left; /* Left alignment */
+}
+
+/* Updated: Make the Book Now button bigger and left-aligned */
+header .bookheader {
+  font-size: 1.4rem; /* Bigger font size */
+  padding: 15px 30px; /* Larger padding for bigger button */
+  margin-left: 60px; /* Match the padding of p4060 */
+  display: inline-block; /* Allow proper alignment */
+  text-transform: uppercase; /* Make it stand out more */
+  font-weight: bold; /* Make it bolder */
+}
+
+.logo .fbm_mainpage h1 {
+  /* More specific selector for title */
+  color: white;
+}
+
+.logo button {
+  background: #ff6b6b;
+  color: white;
+  padding: 12px 30px;
+  font-size: 18px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.logo button:hover {
+  background: #ff3b3b;
+}
+
+h1,
+h2 {
+  font-size: 300%;
+  margin: 0;
+  padding: 20px 0;
+  width: auto;
+}
+
+/* Ensure H2 inside sections has normal color */
+section h2 {
+  color: #333;
+  text-shadow: none; /* Remove shadow for section titles */
+}
+
+.footer button {
+  background: #ff6b6b;
+  color: white;
+  padding: 12px 30px;
+  font-size: 18px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  align-self: center;
+  transition: background 0.3s ease;
+  text-transform: uppercase;
+  font-weight: bold;
+}
+
+.bookheader {
+  font-size: 1rem;
+  padding: 10px 20px;
+  background-color: #ff6600;
+  color: white;
+  border: none;
+  cursor: pointer;
+  margin-top: 10px;
+  text-transform: uppercase;
+  text-align: center;
+  white-space: normal; /* Allow text to wrap */
+  border-radius: 25px;
+  font-weight: bold;
+  max-width: 200px;
+  display: inline-block;
+}
+
+.bookheader:hover {
+  background-color: #cc5500;
+}
+
+.about {
+  padding: 40px 60px;
+  background: linear-gradient(
+      to bottom,
+      white 0%,
+      rgba(255, 255, 255, 0.7) 6%,
+      rgba(255, 255, 255, 0) 30%,
+      rgba(255, 255, 255, 0) 70%,
+      rgba(255, 255, 255, 0.7) 94%,
+      white 100%
+    ),
+    linear-gradient(to right, #abddff, #ffac97);
+}
+
+.about div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 20px; /* Add gap between text and image */
+}
+
+.about .green {
+  flex: 1;
+  padding: 20px;
+  min-width: 280px; /* Ensure text block doesn't get too narrow */
+  max-width: 600px;
+  font-size: 18px;
+  line-height: 1.6; /* Improved readability */
+}
+
+.about .blue {
+  flex: 1;
+  text-align: center; /* Center image if flex space allows */
+  min-width: 280px;
+}
+
+.about .blue img {
+  max-width: 100%;
+  max-height: 350px; /* Slightly larger max-height */
+  height: auto; /* Maintain aspect ratio */
+  border-radius: 10px;
+  display: inline-block; /* Allow text-align center to work */
+}
+
+.booking {
+  text-align: center;
+  background: #ff6b6b;
+  color: white;
+  padding: 50px 20px;
+}
+
+.booking h2 {
+  color: white; /* Ensure booking title is white */
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3); /* Optional shadow */
+}
+
+.booking .bookheader {
+  background: white;
+  color: #ff6b6b;
+}
+
+.booking .bookheader:hover {
+  background: #f5f5f5;
+}
+
+footer {
+  background: black;
+  color: white;
+  text-align: center;
+  padding: 30px 20px; /* Add horizontal padding */
+}
+
+footer p {
+  margin-bottom: 10px; /* Space between text and links */
+}
+
+footer ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+footer ul li {
+  display: inline;
+  margin: 0 15px;
+}
+
+footer a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  transition: color 0.3s ease;
+}
+
+footer a:hover {
+  color: #ffac97; /* Add hover effect */
+}
+/* icons daal diye uska code*/
+.social-icons {
+  margin-top: 15px;
+}
+
+.social-icons a {
+  display: inline-block;
+  margin: 0 10px;
+}
+
+.social-icons img {
+  width: 35px;
+  height: 35px;
+  transition: transform 0.3s ease-in-out;
+}
+
+.social-icons img:hover {
+  transform: scale(1.2);
+}
+
+.portcontainer {
+  display: flex;
+  justify-content: space-between;
+}
+.portcontainer img {
+  height: 750px;
+  width: 24.8%;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 10px 10px 30px rgba(0, 0, 0, 0.5);
+  transition: box-shadow 0.3s ease-in-out;
+  transition: width 0.3s ease-in-out;
+}
+.portcontainer img:not(:first-child) {
+  margin-left: 5px;
+}
+.portcontainer img:hover {
+  width: 100%;
+  transition: width 0.3s ease-in-out;
+  box-shadow: 10px 10px 30px rgba(0, 0, 0, 0.7);
+}
+
+/* --- SLIDER STYLES --- */
+.slider {
+  position: relative;
+  width: 100%; /* Take full width of its container */
+  margin: auto;
+  overflow: hidden; /* Hide parts of slides outside the viewport */
+  /* Removed border-radius and box-shadow for full-width feel */
+}
+
+.slider-container {
+  display: flex;
+  transition: transform 0.5s ease-in-out;
+  position: relative; /* Needed for absolute positioning of children if any */
+}
+
+.slide {
+  min-width: 100%; /* Each slide takes full width of the container */
+  max-height: 60vh; /* Limit height to 60% of viewport height */
+  object-fit: cover; /* Cover the slide area, might crop */
+  object-position: center; /* Center the image within the slide */
+  display: block; /* Ensure images behave as block elements */
+}
+
+.prev,
+.next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0, 0, 0, 0.5); /* Slightly less opaque */
+  color: white;
+  border: none;
+  padding: 12px; /* Adjusted padding */
+  cursor: pointer;
+  font-size: 22px; /* Adjusted size */
+  border-radius: 50%;
+  width: 40px; /* Fixed size */
+  height: 40px; /* Fixed size */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.3s ease-in-out;
+  z-index: 10; /* Ensure buttons are above slides */
+}
+
+.prev {
+  left: 15px; /* Position from edge */
+}
+.next {
+  right: 15px; /* Position from edge */
+}
+
+.prev:hover,
+.next:hover {
+  background: rgba(0, 0, 0, 0.8); /* Darker on hover */
+}
+
+.slider-caption {
+  text-align: center;
+  margin-top: 15px; /* Increased spacing */
+  font-style: italic;
+  color: #666;
+  padding: 0 20px; /* Add padding so text doesn't touch edges */
+}
+
+/* --- SLIDER DOTS --- */
+.slider-dots {
+  display: block; /* Ensure it takes up block space */
+  text-align: center;
+  padding: 15px 0;
+  min-height: 20px; /* Ensure it has some height even if empty */
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.dot {
+  display: inline-block;
+  opacity: 1;
+  visibility: visible;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin: 0 5px;
+  cursor: pointer;
+  box-sizing: border-box;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+  background-color: white;
+  border: 1px solid #ff6b6b;
+}
+
+.dot.active {
+  background-color: #ff6b6b;
+  border-color: #ff6b6b;
+}
+
+/* --- RESPONSIVE DESIGN --- */
+@media (max-width: 1024px) {
+  .p4060 {
+    padding: 30px;
+  }
+  .full-width-slider-section {
+    padding: 30px 0;
+  }
+  .offset {
+    padding-left: 30px;
+  }
+  .logo {
+    padding: 20px 30px;
+  }
+  .logo2 h1 {
+    font-size: 3.5em; /* Slightly smaller on medium screens */
+  }
+  header h2 {
+    font-size: 3em;
+    margin-left: 30px;
+  }
+  .headerp {
+    font-size: 1.6rem;
+    margin-left: 30px;
+  }
+  header .bookheader {
+    font-size: 1.3rem;
+    margin-left: 30px;
+  }
+  h1,
+  h2 {
+    font-size: 2rem;
+  }
+  .about .green {
+    font-size: 17px;
+  }
+}
+
+@media (max-width: 768px) {
+  body {
+    font-size: 15px;
+  }
+  .p4060 {
+    padding: 20px;
+  }
+  .full-width-slider-section {
+    padding: 20px 0;
+  }
+  .offset {
+    padding-left: 20px;
+  }
+  header {
+    padding-bottom: 20px;
+    background-position: 50% 20%;
+  }
+  .logo {
+    padding: 15px 20px;
+  }
+  .logo2 h1 {
+    font-size: 3em; /* Smaller on tablets */
+    padding: 10px 20px;
+  }
+  header h2 {
+    font-size: 2.5em;
+    margin-left: 20px;
+  }
+  .headerp {
+    font-size: 1.4rem;
+    margin-left: 20px;
+  }
+  header .bookheader {
+    font-size: 1.2rem;
+    padding: 12px 25px;
+    margin-left: 20px;
+  }
+  .logo button {
+    padding: 8px 16px;
+    width: 90px;
+  }
+  h1,
+  h2 {
+    font-size: 1.8rem;
+    padding: 8px 0;
+  }
+  .headerp {
+    font-size: 16px;
+    margin-bottom: 20px;
+  }
+  .bookheader {
+    padding: 10px 25px;
+    font-size: 16px;
+  }
+  .about div {
+    flex-direction: column;
+    text-align: center;
+  }
+  .about .green {
+    max-width: 90%;
+    padding: 15px;
+    font-size: 16px;
+  }
+  .about .blue img {
+    max-height: 300px;
+  }
+  .slide {
+    max-height: 50vh;
+  }
+  .prev,
+  .next {
+    display: none;
+    width: 35px;
+    height: 35px;
+    font-size: 18px;
+    padding: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .p4060 {
+    padding: 15px;
+  }
+  .full-width-slider-section {
+    padding: 15px 0;
+  }
+  .offset {
+    padding-left: 15px;
+  }
+  .logo {
+    padding: 10px 15px;
+    justify-content: center;
+    gap: 10px;
+  }
+  .logo2 h1 {
+    font-size: 2.5em; /* Smaller on mobile */
+    padding: 8px 15px;
+    border-width: 2px;
+  }
+  header h2 {
+    font-size: 2em;
+    margin-left: 15px;
+  }
+  .headerp {
+    font-size: 1.2rem;
+    margin-left: 15px;
+  }
+  .bookheader {
+    font-size: 0.9rem;
+    padding: 8px 16px;
+    max-width: 150px;
+  }
+
+  header .bookheader {
+    margin-left: auto;
+    margin-right: auto;
+    display: block;
+  }
+  .logo h1 {
+    font-size: 24px;
+    width: 100%;
+    text-align: center;
+  }
+  .logo .offset {
+    padding-left: 0;
+    width: 100%;
+    text-align: center;
+  }
+  .logo button {
+    margin-top: 10px;
+  }
+  header .offset {
+    padding-left: 15px;
+    text-align: center;
+  }
+  header .offset h2,
+  header .offset .headerp {
+    padding-left: 0;
+  }
+  h1,
+  h2 {
+    font-size: 1.6rem;
+  }
+  section h2 {
+    font-size: 1.5rem;
+  }
+  .headerp {
+    font-size: 15px;
+  }
+  .bookheader {
+    padding: 10px 20px;
+    font-size: 15px;
+    width: auto;
+    max-width: 250px;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .slide {
+    max-height: 40vh;
+  }
+  .prev,
+  .next {
+    width: 30px;
+    height: 30px;
+    font-size: 16px;
+    padding: 6px;
+    left: 10px;
+    right: 10px;
+  }
+  footer {
+    padding: 20px 15px;
+  }
+  footer ul li {
+    margin: 0 10px;
+  }
+  .dot {
+    width: 12px;
+    height: 12px;
+    margin: 0 6px;
+  }
+}
+
+/* END OF FILE fbm.css */
+
+/* --- Add/Modify in fbm.css --- */
+
+/* ... (Keep existing styles) ... */
+
+/* Header Logo Styling */
+.header-logo {
+  height: 50px; /* Adjust height as needed */
+  width: auto; /* Maintain aspect ratio */
+  vertical-align: middle; /* Align better with other header items */
+  display: block; /* Ensure it behaves like a block element */
+}
+
+/* Adjust logo container padding if needed */
+
+/* Make logo area take available space */
+.logo .offset {
+  flex-grow: 1; /* Allow logo container to grow */
+  padding-left: 0; /* Remove padding if logo is directly inside */
+}
+/* Add padding back if using offset div for logo */
+/* .logo .offset { padding-left: 60px; } */
+
+.logo .fbm_mainpage {
+  display: inline-block; /* Ensure link wraps image correctly */
+  line-height: 0; /* Prevent extra space below image */
+}
+
+/* Profile Button - Hide by default, show on desktop */
+.profile-button-desktop {
+  display: none; /* Hide by default */
+}
+
+/* Mobile Navigation Toggle Button */
+.mobile-nav-toggle {
+  display: none; /* Hidden by default */
+  background: none;
+  border: none;
+  color: #333; /* Color for the hamburger icon */
+  font-size: 28px; /* Size of the icon */
+  cursor: pointer;
+  padding: 5px 10px;
+  line-height: 1;
+  z-index: 1001; /* Above header content, below sidebar */
+  margin-left: 15px; /* Space from logo/other content */
+}
+.close-nav-toggle {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  background: none;
+  border: none;
+  color: #333; /* Or white if sidebar is dark */
+  font-size: 30px;
+  cursor: pointer;
+  line-height: 1;
+  padding: 0;
+}
+
+/* Mobile Sidebar */
+.mobile-sidebar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 280px; /* Adjust width */
+  max-width: 80%; /* Max width */
+  height: 100vh;
+  background-color: white;
+  box-shadow: -2px 0 10px rgba(0, 0, 0, 0.1);
+  transform: translateX(100%); /* Start off-screen */
+  transition: transform 0.3s ease-in-out;
+  z-index: 1002; /* Above overlay */
+  padding: 60px 20px 20px; /* Add padding top for close button */
+  box-sizing: border-box;
+  overflow-y: auto; /* Allow scrolling if content exceeds height */
+}
+
+.mobile-sidebar.open {
+  transform: translateX(0); /* Slide in */
+}
+
+.mobile-sidebar ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.mobile-sidebar ul li a {
+  display: block;
+  padding: 15px 10px;
+  color: #333;
+  text-decoration: none;
+  font-size: 1.1rem;
+  border-bottom: 1px solid #eee;
+  transition: background-color 0.2s ease;
+}
+
+.mobile-sidebar ul li a:hover {
+  background-color: #f9f9f9;
+}
+
+/* Overlay */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent black */
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
+  z-index: 1000; /* Below sidebar, above content */
+}
+
+.overlay.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* --- Responsive Adjustments --- */
+
+/* Tablet and below */
+@media (max-width: 768px) {
+  .logo {
+    padding: 15px 20px; /* Reduce padding */
+    flex-wrap: nowrap; /* Keep logo and button on one line */
+    justify-content: space-between;
+  }
+
+  /* Adjust logo image size slightly */
+  .header-logo {
+    height: 40px;
+  }
+
+  .profile-button-desktop {
+    display: none; /* Ensure profile button is hidden */
+  }
+
+  .mobile-nav-toggle {
+    display: block; /* Show hamburger */
+    order: 3; /* Place it last in the flex order */
+  }
+
+  /* Hide header text content on mobile if needed */
+  header > .offset {
+    display: none;
+  }
+
+  /* Adjustments for form page header on mobile */
+  body.on-form-page header > .offset {
+    /* Add class to body on form page if needed */
+    /* Or specific styles for form header text */
+    display: none; /* Example: hide welcome text on form page mobile */
+  }
+
+  /* Ensure logo link/image takes available space minus the button */
+  .logo .offset {
+    padding-left: 0;
+    flex-grow: 1;
+    margin-right: auto; /* Push toggle button to the right */
+  }
+}
+
+/* Mobile specific */
+@media (max-width: 480px) {
+  .logo {
+    padding: 10px 15px;
+  }
+  .header-logo {
+    height: 35px;
+  }
+  .mobile-nav-toggle {
+    font-size: 24px;
+  }
+  .mobile-sidebar {
+    width: 250px;
+  }
+}
+
+/* --- (Keep other existing responsive styles) --- */
+
+/* Add these styles to control the visibility of the two portfolio sections */
+
+/* Portfolio section visibility control */
+.slider-portfolio {
+  display: none; /* Hidden by default */
+}
+
+.grid-portfolio {
+  display: block; /* Visible by default (desktop) */
+}
+
+/* Show slider portfolio only on mobile devices */
+@media (max-width: 768px) {
+  .slider-portfolio {
+    display: block; /* Show on mobile */
+  }
+
+  .grid-portfolio {
+    display: none; /* Hide on mobile */
+  }
+}
+
+/* Fix for slider dots and caption alignment */
+.slider-dots {
+  display: block;
+  text-align: center;
+  padding: 10px 0;
+  margin-bottom: 5px; /* Add space between dots and caption */
+  width: 100%;
+  box-sizing: border-box;
+  clear: both; /* Ensure it starts on a new line */
+}
+
+.slider-caption {
+  text-align: center;
+  margin-top: 0; /* Remove top margin to fix spacing */
+  padding-top: 0; /* Remove top padding */
+  font-style: italic;
+  color: #666;
+  padding: 0 20px;
+  display: block; /* Ensure it's a block element */
+  clear: both; /* Ensure it starts on a new line */
+}
+
+/* Ensure the container for dots and caption has proper layout */
+.slider-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  margin-top: 10px;
+}
+
+/* END OF CSS CHANGES */

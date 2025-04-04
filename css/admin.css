@@ -1,0 +1,254 @@
+/* Admin page styles for Frames by Mahesh */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Inter", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 16px;
+    background-color: #f8f8f8;
+    color: #333;
+    overflow-x: hidden;
+  }
+  
+  /* Header styles - standardized across all pages */
+  header {
+    background-image: url(../images/fbmheader.jpg);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: 50% 30%;
+    padding: 40px 0;
+    text-align: center;
+    border-bottom: 5px solid #ff6b6b; /* Clear visual separation */
+  }
+  
+  /* Logo container */
+  .logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  
+  /* Frames by Mahesh text styling with semi-transparent border */
+  .logo h1 {
+    font-size: 32px;
+    letter-spacing: 1px;
+    color: white;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+    border: 2px solid rgba(255, 255, 255, 0.6);
+    padding: 10px 20px;
+    margin: 0 0 20px 0;
+    display: inline-block;
+  }
+  
+  /* Utility classes */
+  .flex {
+    display: flex;
+  }
+  
+  .align-center {
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .p4060 {
+    padding: 40px 60px;
+  }
+  
+  /* Main content area */
+  main {
+    padding: 40px 60px;
+  }
+  
+  /* Admin section styling */
+  .admin-section {
+    max-width: 1200px;
+    margin: 0 auto 30px;
+    padding: 30px;
+    background-color: #fff;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+  }
+  
+  .admin-section h2 {
+    color: #333;
+    font-size: 1.8rem;
+    margin-top: 0;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #ff6b6b;
+    padding-bottom: 10px;
+  }
+  
+  /* React table styling */
+  .react-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 30px;
+  }
+  
+  .react-table th {
+    background-color: #ff6b6b;
+    color: white;
+    text-align: left;
+    padding: 12px;
+  }
+  
+  .react-table td {
+    padding: 12px;
+    border-bottom: 1px solid #eee;
+  }
+  
+  .react-table tr:nth-child(even) {
+    background-color: #f9f9f9;
+  }
+  
+  /* Image gallery styling */
+  .image-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+  }
+  
+  .gallery-image {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+  }
+  
+  .gallery-image:hover {
+    transform: scale(1.05);
+  }
+  
+  /* Button styling - standardized across all pages */
+  button,
+  .btn {
+    background: #ff6b6b;
+    color: white;
+    padding: 12px 30px;
+    font-size: 18px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    text-transform: uppercase;
+    font-weight: bold;
+    white-space: nowrap;
+  }
+  
+  button:hover,
+  .btn:hover {
+    background: #ff3b3b;
+  }
+  
+  .upload-btn {
+    margin-top: 20px;
+    display: inline-block;
+  }
+  
+  /* Footer styling */
+  footer {
+    background: black;
+    color: white;
+    text-align: center;
+    padding: 30px 20px;
+  }
+  
+  footer ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  
+  footer ul li {
+    display: inline;
+    margin: 0 15px;
+  }
+  
+  footer a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s ease;
+  }
+  
+  footer a:hover {
+    color: #ff6b6b;
+  }
+  
+  /* Responsive design */
+  @media (max-width: 1024px) {
+    .p4060 {
+      padding: 30px;
+    }
+  
+    main {
+      padding: 30px;
+    }
+  
+    .admin-section {
+      padding: 25px;
+    }
+  }
+  
+  @media (max-width: 768px) {
+    .p4060 {
+      padding: 20px;
+    }
+  
+    main {
+      padding: 20px;
+    }
+  
+    .admin-section {
+      padding: 20px;
+      border-radius: 10px;
+    }
+  
+    .logo h1 {
+      font-size: 28px;
+    }
+  
+    .image-gallery {
+      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .p4060 {
+      padding: 15px;
+    }
+  
+    main {
+      padding: 15px;
+    }
+  
+    .admin-section {
+      padding: 15px;
+      border-radius: 0;
+      box-shadow: none;
+    }
+  
+    .logo h1 {
+      font-size: 24px;
+      padding: 8px 15px;
+    }
+  
+    button,
+    .btn {
+      padding: 10px 20px;
+      font-size: 16px;
+    }
+  
+    .image-gallery {
+      grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    }
+  }
+  
+  

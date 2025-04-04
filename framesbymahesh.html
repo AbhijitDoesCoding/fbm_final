@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Frames By Mahesh</title>
+    <link rel="stylesheet" href="css/fbm.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="p4060 flex alignmid">
+      <div class="logo">
+        <div class="logo1"></div>
+        <div class="logo2 flex">
+          <a href="/"><h1>FRAMES BY MAHESH</h1></a>
+        </div>
+        <h2>Welcome!</h2>
+        <p class="headerp">Turning Little Smiles into Lifelong Memories</p>
+        <a href="framesbymaheshform.html"
+          ><button class="bookheader">Book Now</button></a
+        >
+      </div>
+    </header>
+
+    <!-- Mobile-only slider portfolio -->
+    <section class="full-width-slider-section slider-portfolio">
+      <h2 class="p4060" style="padding-bottom: 20px">Our Portfolio</h2>
+      <div class="slider">
+        <div class="slider-container" id="mobile-slider-container">
+          <!-- Images will be loaded dynamically from MongoDB -->
+        </div>
+        <button
+          class="prev"
+          aria-label="Previous slide"
+          onclick="moveSlide(-1)"
+        >
+          ❮
+        </button>
+        <button class="next" aria-label="Next slide" onclick="moveSlide(1)">
+          ❯
+        </button>
+      </div>
+
+      <div class="slider-controls">
+        <div class="slider-dots" id="slider-dots-container"></div>
+        <p class="slider-caption">and many more to come....</p>
+      </div>
+    </section>
+
+    <!-- Desktop-only grid portfolio -->
+    <section class="p4060 grid-portfolio">
+      <h2>Our Portfolio</h2>
+      <div class="portcontainer" id="desktop-portfolio-container">
+        <!-- Images will be loaded dynamically from MongoDB -->
+      </div>
+      <p>and many more to come...</p>
+    </section>
+
+    <section class="about">
+      <h2>About Us</h2>
+      <div>
+        <div class="green">
+          <p>
+            At Frames By Mahesh, we specialize in capturing the purest moments
+            of childhood. With a passion for storytelling through photography,
+            we create timeless portraits that celebrate the innocence, joy, and
+            wonder of little ones. Our goal is to make every session fun,
+            comfortable, and filled with memories that last a lifetime.
+            <br />
+            <br />
+            Whether it's a newborn's first smile, a toddler's playful
+            expressions, or a sibling's bond, we ensure every shot reflects the
+            beauty of growing up. Let us frame your child's story—one click at a
+            time!
+          </p>
+        </div>
+        <div class="blue">
+          <img src="images/about.jpg" alt="About Frames by Mahesh" />
+        </div>
+      </div>
+    </section>
+    <section class="p4060 booking">
+      <div><h2>For Bookings</h2></div>
+      <div class="finalbooking">
+        <a href="framesbymaheshform.html"
+          ><button class="bookheader">Book Now</button></a
+        >
+      </div>
+    </section>
+    <footer class="p4060 footer-icons">
+      <p>Frames By Mahesh</p>
+      <div class="social-icons">
+        <a href="https://www.instagram.com/framesby_mahesh/" target="_blank">
+          <img src="images/instagram.png" alt="Instagram" class="social-icon" />
+        </a>
+        <a href="https://wa.me/919876543210" target="_blank">
+          <img src="images/whatsapp.png" alt="WhatsApp" class="social-icon" />
+        </a>
+        <a href="mailto:your_email@example.com">
+          <img src="images/mail.png" alt="Email" class="social-icon" />
+        </a>
+        <a href="tel:+919876543210">
+          <img
+            src="images/telephone.png"
+            alt="Phone Call"
+            class="social-icon"
+          />
+        </a>
+      </div>
+    </footer>
+
+    <script>
+      // Function to fetch images from MongoDB and display them
+      async function loadPortfolioImages() {
+        try {
+          // Fetch images from the server
+          const response = await fetch("/api/images");
+          if (!response.ok) {
+            throw new Error("Failed to fetch images");
+          }
+
+          const images = await response.json();
+
+          // If no images are found, use default images
+          if (!images || images.length === 0) {
+            console.log("No images found, using default images");
+            const defaultImages = [
+              { url: "images/fig1.jpg", alt: "Portfolio Image 1" },
+              { url: "images/fig2.jpg", alt: "Portfolio Image 2" },
+              { url: "images/fig3.jpg", alt: "Portfolio Image 3" },
+              { url: "images/fig4.jpg", alt: "Portfolio Image 4" },
+            ];
+            displayImages(defaultImages);
+          } else {
+            console.log(`Loaded ${images.length} images from database`);
+            displayImages(images);
+          }
+        } catch (error) {
+          console.error("Error loading images:", error);
+          // Use default images on error
+          const defaultImages = [
+            { url: "images/fig1.jpg", alt: "Portfolio Image 1" },
+            { url: "images/fig2.jpg", alt: "Portfolio Image 2" },
+            { url: "images/fig3.jpg", alt: "Portfolio Image 3" },
+            { url: "images/fig4.jpg", alt: "Portfolio Image 4" },
+          ];
+          displayImages(defaultImages);
+        }
+      }
+
+      // Function to display images in both mobile and desktop views
+      function displayImages(images) {
+        // Display images in mobile slider
+        const mobileSliderContainer = document.getElementById(
+          "mobile-slider-container"
+        );
+        mobileSliderContainer.innerHTML = "";
+
+        // Display images in desktop grid
+        const desktopPortfolioContainer = document.getElementById(
+          "desktop-portfolio-container"
+        );
+        desktopPortfolioContainer.innerHTML = "";
+
+        // Add images to both containers
+        images.forEach((image, index) => {
+          // Add to mobile slider
+          const mobileImg = document.createElement("img");
+          mobileImg.src = image.url || image.path;
+          mobileImg.alt = image.alt || `Portfolio Image ${index + 1}`;
+          mobileImg.className = "slide";
+          mobileSliderContainer.appendChild(mobileImg);
+
+          // Add to desktop grid
+          const desktopImg = document.createElement("img");
+          desktopImg.src = image.url || image.path;
+          desktopImg.alt = image.alt || `Portfolio Image ${index + 1}`;
+          desktopPortfolioContainer.appendChild(desktopImg);
+        });
+
+        // Initialize slider after adding images
+        initializeSlider();
+      }
+
+      // Initialize slider functionality
+      function initializeSlider() {
+        let slideIndex = 0;
+        const slides = document.querySelectorAll(".slide");
+        const totalSlides = slides.length;
+        const sliderContainer = document.querySelector(".slider-container");
+        const dotsContainer = document.getElementById("slider-dots-container");
+        let autoSlideInterval;
+
+        console.log(`Found ${totalSlides} slides.`);
+
+        // Update dots function
+        function updateDots() {
+          if (!dotsContainer) return;
+          const dots = dotsContainer.querySelectorAll(".dot");
+          dots.forEach((dot, index) => {
+            if (index === slideIndex) {
+              dot.classList.add("active");
+            } else {
+              dot.classList.remove("active");
+            }
+          });
+        }
+
+        // Go to slide function
+        function goToSlide(index) {
+          if (index < 0 || index >= totalSlides) {
+            return;
+          }
+          if (autoSlideInterval) {
+            clearInterval(autoSlideInterval);
+          }
+          slideIndex = index;
+          updateSlidePosition();
+
+          setTimeout(() => {
+            if (totalSlides > 1) {
+              autoSlideInterval = setInterval(showSlides, 3000);
+            }
+          }, 50);
+        }
+
+        // Create dots function
+        function createDots() {
+          if (!dotsContainer || totalSlides <= 0) {
+            return;
+          }
+          dotsContainer.innerHTML = "";
+          for (let i = 0; i < totalSlides; i++) {
+            const dot = document.createElement("span");
+            dot.classList.add("dot");
+            dot.setAttribute("data-slide-index", i);
+            dot.addEventListener("click", (event) => {
+              const clickedIndex = parseInt(
+                event.target.getAttribute("data-slide-index"),
+                10
+              );
+              if (!isNaN(clickedIndex)) {
+                goToSlide(clickedIndex);
+              }
+            });
+            dotsContainer.appendChild(dot);
+          }
+        }
+
+        // Update slide position function
+        function updateSlidePosition() {
+          if (slideIndex >= totalSlides) {
+            slideIndex = 0;
+          }
+          if (slideIndex < 0) {
+            slideIndex = totalSlides - 1;
+          }
+
+          const translateValue = -slideIndex * 100;
+          sliderContainer.style.transform = `translateX(${translateValue}%)`;
+
+          updateDots();
+        }
+
+        // Move slide function
+        window.moveSlide = function (n) {
+          if (autoSlideInterval) {
+            clearInterval(autoSlideInterval);
+          }
+          slideIndex += n;
+          updateSlidePosition();
+
+          if (totalSlides > 1) {
+            autoSlideInterval = setInterval(showSlides, 3000);
+          }
+        };
+
+        // Show slides function (auto)
+        function showSlides() {
+          slideIndex++;
+          updateSlidePosition();
+        }
+
+        // Touch swipe functionality
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        sliderContainer.addEventListener(
+          "touchstart",
+          (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+            if (autoSlideInterval) {
+              clearInterval(autoSlideInterval);
+            }
+          },
+          { passive: true }
+        );
+
+        sliderContainer.addEventListener("touchend", (e) => {
+          touchEndX = e.changedTouches[0].screenX;
+          handleSwipe();
+
+          if (totalSlides > 1) {
+            if (!autoSlideInterval) {
+              autoSlideInterval = setInterval(showSlides, 3000);
+            }
+          }
+        });
+
+        function handleSwipe() {
+          const swipeThreshold = 50;
+          const deltaX = touchEndX - touchStartX;
+          if (deltaX < -swipeThreshold) {
+            moveSlide(1);
+          } else if (deltaX > swipeThreshold) {
+            moveSlide(-1);
+          }
+
+          touchStartX = 0;
+          touchEndX = 0;
+        }
+
+        // Initialize slider
+        if (totalSlides > 0) {
+          createDots();
+          updateSlidePosition();
+          if (totalSlides > 1) {
+            autoSlideInterval = setInterval(showSlides, 3000);
+          }
+        } else {
+          const prevButton = document.querySelector(".prev");
+          const nextButton = document.querySelector(".next");
+          if (prevButton) prevButton.style.display = "none";
+          if (nextButton) nextButton.style.display = "none";
+          if (dotsContainer) dotsContainer.style.display = "none";
+        }
+      }
+
+      // Load images when the page loads
+      document.addEventListener("DOMContentLoaded", loadPortfolioImages);
+    </script>
+  </body>
+</html>
