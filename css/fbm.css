@@ -301,17 +301,19 @@ section h2 {
   border-radius: 10px;
   display: inline-block; /* Allow text-align center to work */
 }
-
 .booking {
+  background: linear-gradient(to top, #ff9a9e 0%, #fad0c4 50%, #ffffff 100%);
+
+  padding: 40px 60px;
+
   text-align: center;
-  background: #ff6b6b;
-  color: white;
-  padding: 50px 20px;
 }
 
 .booking h2 {
-  color: white; /* Ensure booking title is white */
-  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3); /* Optional shadow */
+  color: #333;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+
+  line-height: 1.5;
 }
 
 .booking .bookheader {
