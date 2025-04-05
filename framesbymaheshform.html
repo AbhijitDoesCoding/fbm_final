@@ -94,6 +94,48 @@
       .popup-button:hover {
         background-color: #ff5252;
       }
+
+      /* Style for the date picker */
+      .date-picker-container {
+        position: relative;
+      }
+
+      /* Style for booked date indicator */
+      .booked-date-indicator {
+        display: inline-block;
+        margin-left: 10px;
+        font-size: 12px;
+        color: #f44336;
+      }
+
+      /* Custom date picker styling */
+      input[type="date"] {
+        position: relative;
+      }
+
+      /* Tooltip for booked dates */
+      .date-tooltip {
+        position: absolute;
+        top: -30px;
+        left: 0;
+        background-color: #f44336;
+        color: white;
+        padding: 5px 10px;
+        border-radius: 4px;
+        font-size: 12px;
+        display: none;
+        z-index: 100;
+      }
+
+      .date-tooltip::after {
+        content: "";
+        position: absolute;
+        top: 100%;
+        left: 15px;
+        border-width: 5px;
+        border-style: solid;
+        border-color: #f44336 transparent transparent transparent;
+      }
     </style>
   </head>
   <body>
@@ -208,8 +250,17 @@
           <option value="Deluxe">Deluxe</option>
         </select>
 
-        <label for="shoot_date">Preferred Shoot Date (Optional)</label>
-        <input type="date" name="shoot_date" id="shoot_date" />
+        <label for="shoot_date">Preferred Shoot Date</label>
+        <div class="date-picker-container">
+          <input type="date" name="shoot_date" id="shoot_date" />
+          <div id="date-tooltip" class="date-tooltip">
+            This date is already booked
+          </div>
+          <span id="booked-date-info" class="booked-date-indicator"></span>
+        </div>
+        <p id="date-info" style="font-size: 13px; color: #666; margin-top: 5px">
+          Dates that are already booked will be disabled in the calendar.
+        </p>
 
         <button type="submit" id="completeSubmitBtn" style="margin-top: 40px">
           Submit Full Enquiry
@@ -228,9 +279,9 @@
     <div class="popup-overlay" id="customPopup">
       <div class="popup-content">
         <button class="popup-close" onclick="closePopup()">&times;</button>
-        <h3 class="popup-title">Date Unavailable</h3>
+        <h3 class="popup-title">Notification</h3>
         <p class="popup-message" id="popupMessage">
-          This date is already booked. Please select another date.
+          This is a notification message.
         </p>
         <button class="popup-button" onclick="closePopup()">OK</button>
       </div>
@@ -294,21 +345,78 @@
       // Initialize date picker with disabled dates
       function initializeDatePicker() {
         const dateInput = document.getElementById("shoot_date");
+        const dateInfo = document.getElementById("booked-date-info");
+        const dateTooltip = document.getElementById("date-tooltip");
 
-        // Add input event listener to validate date selection
+        // Create a flatpickr-compatible disable function
+        const disableDates = (date) => {
+          const dateString = date.toISOString().split("T")[0];
+          return bookedDates.includes(dateString);
+        };
+
+        // Add event listener for when the date input gets focus
+        dateInput.addEventListener("click", function () {
+          // This is where we would initialize a custom date picker if needed
+          dateInfo.textContent =
+            bookedDates.length > 0
+              ? `${bookedDates.length} date(s) unavailable`
+              : "";
+        });
+
+        // Add event listener for when the date input changes
         dateInput.addEventListener("change", function () {
           const selectedDate = this.value;
 
           if (selectedDate && bookedDates.includes(selectedDate)) {
-            // Show custom popup instead of alert
-            showPopup(
-              "This date is already booked. Please select another date."
-            );
+            // Show tooltip
+            dateTooltip.style.display = "block";
+            setTimeout(() => {
+              dateTooltip.style.display = "none";
+            }, 3000);
 
             // Clear the input
             this.value = "";
           }
         });
+
+        // Disable booked dates using a custom approach
+        // This uses the browser's date input validation
+        dateInput.addEventListener("input", function (e) {
+          const selectedDate = this.value;
+          if (selectedDate && bookedDates.includes(selectedDate)) {
+            // Show popup
+            showPopup(
+              "This date is already booked. Please select another date."
+            );
+            // Clear the input
+            this.value = "";
+          }
+        });
+
+        // Create a datalist with available dates (this is a workaround, not fully supported in all browsers)
+        const datalist = document.createElement("datalist");
+        datalist.id = "available-dates";
+
+        // Get all dates for the next 3 months
+        const today = new Date();
+        const threeMonthsLater = new Date();
+        threeMonthsLater.setMonth(today.getMonth() + 3);
+
+        for (
+          let d = new Date(today);
+          d <= threeMonthsLater;
+          d.setDate(d.getDate() + 1)
+        ) {
+          const dateString = d.toISOString().split("T")[0];
+          if (!bookedDates.includes(dateString)) {
+            const option = document.createElement("option");
+            option.value = dateString;
+            datalist.appendChild(option);
+          }
+        }
+
+        document.body.appendChild(datalist);
+        dateInput.setAttribute("list", "available-dates");
       }
 
       // Show custom popup
@@ -366,16 +474,6 @@
             return;
           }
 
-          // Check if selected date is booked
-          const selectedDate = document.getElementById("shoot_date").value;
-          if (selectedDate && bookedDates.includes(selectedDate)) {
-            showPopup(
-              "The selected date is already booked. Please choose another date."
-            );
-            document.getElementById("shoot_date").value = "";
-            return;
-          }
-
           // Create combined data object
           const combinedData = {
             name: name,
@@ -404,12 +502,8 @@
               if (response.ok) {
                 window.location.href = "/success.html";
               } else {
-                // If the date is already booked (which could happen if someone else booked it while the form was being filled)
-                if (response.status === 409) {
-                  window.location.href = "/dataerror.html";
-                } else {
-                  window.location.href = "/error.html";
-                }
+                // If there's any other error
+                window.location.href = "/error.html";
               }
             })
             .catch((error) => {

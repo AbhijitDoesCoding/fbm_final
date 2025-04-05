@@ -421,7 +421,8 @@ app.post("/submit-complete-enquiry", async (req, res) => {
       return res.status(400).sendFile(path.join(__dirname, "error.html"));
     }
 
-    // Check if the selected date is already booked
+    // Double-check if the selected date is already booked
+    // This is a safety check in case the client-side validation is bypassed
     if (req.body.shoot_date) {
       const selectedDate = new Date(req.body.shoot_date);
       selectedDate.setHours(0, 0, 0, 0);
@@ -431,14 +432,19 @@ app.post("/submit-complete-enquiry", async (req, res) => {
       const dateEnd = new Date(selectedDate);
       dateEnd.setHours(23, 59, 59, 999);
 
-      // Check bookings only (as per request)
+      // Check bookings only
       const existingBooking = await Booking.findOne({
         shoot_date: { $gte: dateStart, $lte: dateEnd },
       });
 
       if (existingBooking) {
         console.error("Date already booked:", req.body.shoot_date);
-        return res.status(409).sendFile(path.join(__dirname, "dataerror.html"));
+        // Instead of redirecting to error page, send a JSON response
+        return res.status(409).json({
+          error: "Date already booked",
+          message:
+            "The selected date is already booked. Please choose another date.",
+        });
       }
     }
 
