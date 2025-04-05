@@ -623,7 +623,7 @@
                                     <th>Status</th>
                                     <th>Payment</th>
                                     <th>Created</th>
-                                    <th>Actions</th>
+                                    <th style="width: 150px;">Actions</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -686,6 +686,11 @@
                                       booking._id
                                     }')">
                                         Edit
+                                    </button>
+                                    <button class="action-button delete-button" onclick="deleteBooking('${
+                                      booking._id
+                                    }')">
+                                        Delete
                                     </button>
                                 </td>
                             </tr>
@@ -1193,6 +1198,34 @@
         const actionsCell = row.querySelector('td[data-label="Actions"]');
         if (actionsCell.dataset.original) {
           actionsCell.innerHTML = actionsCell.dataset.original;
+        }
+      }
+
+      // Function to delete booking
+      async function deleteBooking(bookingId) {
+        if (
+          !confirm(
+            "Are you sure you want to delete this booking? This action cannot be undone."
+          )
+        ) {
+          return;
+        }
+
+        try {
+          const response = await fetch(`/api/bookings/${bookingId}`, {
+            method: "DELETE",
+          });
+
+          if (!response.ok) {
+            throw new Error("Failed to delete booking");
+          }
+
+          // Reload bookings
+          await loadBookings();
+          showPopup("Success", "Booking deleted successfully!");
+        } catch (error) {
+          console.error("Error deleting booking:", error);
+          showPopup("Error", "Failed to delete booking. Please try again.");
         }
       }
 

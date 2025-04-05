@@ -350,6 +350,28 @@ app.put("/api/bookings/:id", async (req, res) => {
   }
 });
 
+// Delete booking
+app.delete("/api/bookings/:id", async (req, res) => {
+  try {
+    const booking = await Booking.findById(req.params.id);
+
+    if (!booking) {
+      return res.status(404).json({ error: "Booking not found" });
+    }
+
+    // Delete the booking
+    await Booking.findByIdAndDelete(req.params.id);
+
+    res.json({
+      success: true,
+      message: "Booking deleted successfully",
+    });
+  } catch (error) {
+    console.error("Error deleting booking:", error);
+    res.status(500).json({ error: "Failed to delete booking" });
+  }
+});
+
 // Submit first form (basic enquiry)
 app.post("/submit-enquiry", async (req, res) => {
   console.log("Received basic enquiry submission:");
