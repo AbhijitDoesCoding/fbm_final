@@ -1,359 +1,486 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Admin - Frames By Mahesh</title>
-    <link rel="stylesheet" href="css/fbmform.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/fbmform.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+      rel="stylesheet"
+    />
     <style>
-        .admin-section {
-            background-color: #fff;
-            border-radius: 15px;
-            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
-            margin-bottom: 30px;
-            padding: 30px;
-        }
-        
-        .admin-section h2 {
-            color: #333;
-            font-size: 1.8rem;
-            margin-top: 0;
-            margin-bottom: 20px;
-        }
+      .admin-section {
+        background-color: #fff;
+        border-radius: 15px;
+        box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+        margin-bottom: 30px;
+        padding: 30px;
+      }
 
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-bottom: 20px;
-            font-size: 14px;
-        }
+      .admin-section h2 {
+        color: #333;
+        font-size: 1.8rem;
+        margin-top: 0;
+        margin-bottom: 20px;
+      }
 
-        th, td {
-            padding: 12px;
-            text-align: left;
-            border-bottom: 1px solid #ddd;
-        }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 20px;
+        font-size: 14px;
+      }
 
-        th {
-            background-color: #f8f8f8;
-            font-weight: 600;
-        }
+      th,
+      td {
+        padding: 12px;
+        text-align: left;
+        border-bottom: 1px solid #ddd;
+      }
 
-        tr:hover {
-            background-color: #f5f5f5;
-        }
+      th {
+        background-color: #f8f8f8;
+        font-weight: 600;
+      }
 
-        .action-button {
-            background-color: #ff6b6b;
-            color: white;
-            border: none;
-            padding: 8px 12px;
-            border-radius: 4px;
-            cursor: pointer;
-            font-size: 14px;
-            transition: background-color 0.3s;
-            margin-right: 5px;
-        }
+      tr:hover {
+        background-color: #f5f5f5;
+      }
 
-        .action-button:hover {
-            background-color: #ff3b3b;
-        }
+      .action-button {
+        background-color: #ff6b6b;
+        color: white;
+        border: none;
+        padding: 8px 12px;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 14px;
+        transition: background-color 0.3s;
+        margin-right: 5px;
+      }
 
-        .edit-button {
-            background-color: #4CAF50;
-            color: white;
-        }
+      .action-button:hover {
+        background-color: #ff3b3b;
+      }
 
-        .edit-button:hover {
-            background-color: #45a049;
-        }
+      .edit-button {
+        background-color: #4caf50;
+        color: white;
+      }
 
-        .delete-button {
-            background-color: #f44336;
-        }
+      .edit-button:hover {
+        background-color: #45a049;
+      }
 
-        .delete-button:hover {
-            background-color: #d32f2f;
-        }
+      .delete-button {
+        background-color: #f44336;
+      }
 
-        .submit-button {
-            background-color: #2196F3;
-            color: white;
-        }
+      .delete-button:hover {
+        background-color: #d32f2f;
+      }
 
-        .submit-button:hover {
-            background-color: #0b7dda;
-        }
+      .submit-button {
+        background-color: #2196f3;
+        color: white;
+      }
 
-        .cancel-button {
-            background-color: #9e9e9e;
-            color: white;
-        }
+      .submit-button:hover {
+        background-color: #0b7dda;
+      }
 
-        .cancel-button:hover {
-            background-color: #757575;
-        }
+      .cancel-button {
+        background-color: #9e9e9e;
+        color: white;
+      }
 
-        .upload-form {
-            margin-bottom: 20px;
-            padding: 20px;
-            background-color: #f8f8f8;
-            border-radius: 8px;
-        }
+      .cancel-button:hover {
+        background-color: #757575;
+      }
 
-        .upload-form label {
-            display: block;
-            margin-bottom: 8px;
-            font-weight: 500;
-        }
+      .upload-form {
+        margin-bottom: 20px;
+        padding: 20px;
+        background-color: #f8f8f8;
+        border-radius: 8px;
+      }
 
-        .upload-form input[type="file"],
-        .upload-form input[type="text"],
-        .upload-form input[type="number"] {
-            width: 100%;
-            padding: 10px;
-            margin-bottom: 15px;
-            border: 1px solid #ddd;
-            border-radius: 4px;
-        }
+      .upload-form label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 500;
+      }
 
-        .upload-button {
-            background-color: #ff6b6b;
-            color: white;
-            border: none;
-            padding: 10px 15px;
-            border-radius: 4px;
-            cursor: pointer;
-            font-size: 16px;
-            transition: background-color 0.3s;
-        }
+      .upload-form input[type="file"],
+      .upload-form input[type="text"],
+      .upload-form input[type="number"] {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 15px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+      }
 
-        .upload-button:hover {
-            background-color: #ff3b3b;
-        }
+      .upload-button {
+        background-color: #ff6b6b;
+        color: white;
+        border: none;
+        padding: 10px 15px;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 16px;
+        transition: background-color 0.3s;
+      }
 
-        .gallery-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-            gap: 15px;
-            margin-top: 20px;
-        }
+      .upload-button:hover {
+        background-color: #ff3b3b;
+      }
 
-        .gallery-item {
-            border-radius: 8px;
-            overflow: hidden;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-            position: relative;
-        }
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 15px;
+        margin-top: 20px;
+      }
 
-        .gallery-item img {
-            width: 100%;
-            height: 200px;
-            object-fit: cover;
-            display: block;
-        }
+      .gallery-item {
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        position: relative;
+      }
 
-        .gallery-item .caption {
-            padding: 10px;
-            background-color: #f8f8f8;
-            font-size: 14px;
-        }
+      .gallery-item img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        display: block;
+      }
 
-        .gallery-item .actions {
-            position: absolute;
-            top: 10px;
-            right: 10px;
-            display: flex;
-            gap: 5px;
-        }
+      .gallery-item .caption {
+        padding: 10px;
+        background-color: #f8f8f8;
+        font-size: 14px;
+      }
 
-        .loading {
-            text-align: center;
-            padding: 20px;
-            font-style: italic;
-            color: #666;
-        }
+      .gallery-item .actions {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        display: flex;
+        gap: 5px;
+      }
 
-        .error-message {
-            color: #ff3b3b;
-            padding: 10px;
-            background-color: #ffeeee;
-            border-radius: 4px;
-            margin-bottom: 15px;
-        }
+      .loading {
+        text-align: center;
+        padding: 20px;
+        font-style: italic;
+        color: #666;
+      }
 
-        .success-message {
-            color: #28a745;
-            padding: 10px;
-            background-color: #e8f5e9;
-            border-radius: 4px;
-            margin-bottom: 15px;
-        }
+      .error-message {
+        color: #ff3b3b;
+        padding: 10px;
+        background-color: #ffeeee;
+        border-radius: 4px;
+        margin-bottom: 15px;
+      }
 
-        .hidden {
-            display: none;
-        }
+      .success-message {
+        color: #28a745;
+        padding: 10px;
+        background-color: #e8f5e9;
+        border-radius: 4px;
+        margin-bottom: 15px;
+      }
 
-        .editable-cell input, 
-        .editable-cell select, 
-        .editable-cell textarea {
-            width: 100%;
-            padding: 8px;
-            border: 1px solid #ddd;
-            border-radius: 4px;
-            font-size: 14px;
-        }
+      .hidden {
+        display: none;
+      }
 
-        .editable-cell textarea {
-            min-height: 60px;
-        }
+      .editable-cell input,
+      .editable-cell select,
+      .editable-cell textarea {
+        width: 100%;
+        padding: 8px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        font-size: 14px;
+      }
 
+      .editable-cell textarea {
+        min-height: 60px;
+      }
+
+      .table-responsive {
+        overflow-x: auto;
+      }
+
+      /* Responsive table */
+      @media (max-width: 1200px) {
         .table-responsive {
-            overflow-x: auto;
+          width: 100%;
+          overflow-x: auto;
         }
+      }
 
-        /* Responsive table */
-        @media (max-width: 1200px) {
-            .table-responsive {
-                width: 100%;
-                overflow-x: auto;
-            }
-        }
+      /* Custom popup styles */
+      .popup-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.5);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 1000;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.3s, visibility 0.3s;
+      }
+
+      .popup-overlay.active {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .popup-content {
+        background-color: white;
+        padding: 25px;
+        border-radius: 8px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        max-width: 400px;
+        width: 90%;
+        text-align: center;
+        position: relative;
+        transform: translateY(-20px);
+        transition: transform 0.3s;
+      }
+
+      .popup-overlay.active .popup-content {
+        transform: translateY(0);
+      }
+
+      .popup-close {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        font-size: 20px;
+        cursor: pointer;
+        color: #999;
+        background: none;
+        border: none;
+        padding: 0;
+      }
+
+      .popup-title {
+        color: #ff6b6b;
+        margin-top: 0;
+        margin-bottom: 15px;
+        font-size: 1.2rem;
+      }
+
+      .popup-message {
+        margin-bottom: 20px;
+        line-height: 1.5;
+      }
+
+      .popup-button {
+        background-color: #ff6b6b;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 14px;
+        transition: background-color 0.3s;
+      }
+
+      .popup-button:hover {
+        background-color: #ff5252;
+      }
     </style>
-</head>
-<body>
+  </head>
+  <body>
     <header class="p4060 flex alignmid">
-        <div class="logo">
-            <div class="logo1"></div>
-            <div class="logo2 flex"><a href="/" class="fbm_mainpage"><h1>FRAMES BY MAHESH</h1></a></div>
+      <div class="logo">
+        <div class="logo1"></div>
+        <div class="logo2 flex">
+          <a href="/" class="fbm_mainpage"><h1>FRAMES BY MAHESH</h1></a>
         </div>
+      </div>
     </header>
 
     <main class="p4060">
-        <section class="admin-section">
-            <h2>Enquiries</h2>
-            <div id="enquiries-loading" class="loading">Loading enquiries...</div>
-            <div id="enquiries-error" class="error-message hidden"></div>
-            <div id="enquiries-success" class="success-message hidden"></div>
-            <div id="enquiries-table-container" class="table-responsive"></div>
-        </section>
-        
-        <section class="admin-section">
-            <h2>Bookings</h2>
-            <div id="bookings-loading" class="loading">Loading bookings...</div>
-            <div id="bookings-error" class="error-message hidden"></div>
-            <div id="bookings-success" class="success-message hidden"></div>
-            <div id="bookings-table-container" class="table-responsive"></div>
-        </section>
-        
-        <section class="admin-section">
-            <h2>Gallery Management</h2>
-            
-            <div class="upload-form">
-                <h3>Upload New Image</h3>
-                <div id="upload-success" class="success-message hidden"></div>
-                <div id="upload-error" class="error-message hidden"></div>
-                
-                <form id="image-upload-form" enctype="multipart/form-data">
-                    <label for="image">Select Image (JPG, PNG, GIF)</label>
-                    <input type="file" id="image" name="image" accept="image/*" required>
-                    
-                    <label for="alt">Image Description</label>
-                    <input type="text" id="alt" name="alt" placeholder="Baby portrait">
-                    
-                    <label for="order">Display Order (lower numbers appear first)</label>
-                    <input type="number" id="order" name="order" value="0" min="0">
-                    
-                    <button type="submit" class="upload-button">Upload Image</button>
-                </form>
-            </div>
-            
-            <h3>Current Gallery Images</h3>
-            <div id="gallery-loading" class="loading">Loading gallery...</div>
-            <div id="gallery-error" class="error-message hidden"></div>
-            <div id="gallery-success" class="success-message hidden"></div>
-            <div id="gallery-container" class="gallery-grid"></div>
-        </section>
+      <section class="admin-section">
+        <h2>Enquiries</h2>
+        <div id="enquiries-loading" class="loading">Loading enquiries...</div>
+        <div id="enquiries-error" class="error-message hidden"></div>
+        <div id="enquiries-success" class="success-message hidden"></div>
+        <div id="enquiries-table-container" class="table-responsive"></div>
+      </section>
+
+      <section class="admin-section">
+        <h2>Bookings</h2>
+        <div id="bookings-loading" class="loading">Loading bookings...</div>
+        <div id="bookings-error" class="error-message hidden"></div>
+        <div id="bookings-success" class="success-message hidden"></div>
+        <div id="bookings-table-container" class="table-responsive"></div>
+      </section>
+
+      <section class="admin-section">
+        <h2>Gallery Management</h2>
+
+        <div class="upload-form">
+          <h3>Upload New Image</h3>
+          <div id="upload-success" class="success-message hidden"></div>
+          <div id="upload-error" class="error-message hidden"></div>
+
+          <form id="image-upload-form" enctype="multipart/form-data">
+            <label for="image">Select Image (JPG, PNG, GIF)</label>
+            <input
+              type="file"
+              id="image"
+              name="image"
+              accept="image/*"
+              required
+            />
+
+            <label for="alt">Image Description</label>
+            <input
+              type="text"
+              id="alt"
+              name="alt"
+              placeholder="Baby portrait"
+            />
+
+            <label for="order"
+              >Display Order (lower numbers appear first)</label
+            >
+            <input type="number" id="order" name="order" value="0" min="0" />
+
+            <button type="submit" class="upload-button">Upload Image</button>
+          </form>
+        </div>
+
+        <h3>Current Gallery Images</h3>
+        <div id="gallery-loading" class="loading">Loading gallery...</div>
+        <div id="gallery-error" class="error-message hidden"></div>
+        <div id="gallery-success" class="success-message hidden"></div>
+        <div id="gallery-container" class="gallery-grid"></div>
+      </section>
     </main>
 
+    <!-- Custom Popup -->
+    <div class="popup-overlay" id="customPopup">
+      <div class="popup-content">
+        <button class="popup-close" onclick="closePopup()">&times;</button>
+        <h3 class="popup-title" id="popupTitle">Notification</h3>
+        <p class="popup-message" id="popupMessage">
+          This is a notification message.
+        </p>
+        <button class="popup-button" onclick="closePopup()">OK</button>
+      </div>
+    </div>
+
     <footer class="p4060">
-        Frames By Mahesh
-        <ul>
-            <li><a href="https://www.instagram.com/framesby_mahesh/" target="_blank">Instagram</a></li>
-        </ul>
+      Frames By Mahesh
+      <ul>
+        <li>
+          <a href="https://www.instagram.com/framesby_mahesh/" target="_blank"
+            >Instagram</a
+          >
+        </li>
+      </ul>
     </footer>
 
     <script>
-        // Helper function to format dates
-        function formatDate(dateString) {
-            if (!dateString) return 'N/A';
-            const date = new Date(dateString);
-            return date.toLocaleDateString('en-GB', { 
-                day: '2-digit', 
-                month: 'short', 
-                year: 'numeric',
-                hour: '2-digit',
-                minute: '2-digit'
-            });
-        }
+      // Helper function to format dates
+      function formatDate(dateString) {
+        if (!dateString) return "N/A";
+        const date = new Date(dateString);
+        return date.toLocaleDateString("en-GB", {
+          day: "2-digit",
+          month: "short",
+          year: "numeric",
+          hour: "2-digit",
+          minute: "2-digit",
+        });
+      }
 
-        // Helper function to format dates for input fields (YYYY-MM-DD)
-        function formatDateForInput(dateString) {
-            if (!dateString) return '';
-            const date = new Date(dateString);
-            return date.toISOString().split('T')[0];
-        }
+      // Helper function to format dates for input fields (YYYY-MM-DD)
+      function formatDateForInput(dateString) {
+        if (!dateString) return "";
+        const date = new Date(dateString);
+        return date.toISOString().split("T")[0];
+      }
 
-        // Helper function to show error messages
-        function showError(elementId, message) {
-            const element = document.getElementById(elementId);
-            element.textContent = message;
-            element.classList.remove('hidden');
-        }
+      // Helper function to show error messages
+      function showError(elementId, message) {
+        const element = document.getElementById(elementId);
+        element.textContent = message;
+        element.classList.remove("hidden");
+      }
 
-        // Helper function to hide error messages
-        function hideError(elementId) {
-            const element = document.getElementById(elementId);
-            element.classList.add('hidden');
-        }
+      // Helper function to hide error messages
+      function hideError(elementId) {
+        const element = document.getElementById(elementId);
+        element.classList.add("hidden");
+      }
 
-        // Helper function to show success messages
-        function showSuccess(elementId, message) {
-            const element = document.getElementById(elementId);
-            element.textContent = message;
-            element.classList.remove('hidden');
-            
-            // Auto-hide after 5 seconds
-            setTimeout(() => {
-                element.classList.add('hidden');
-            }, 5000);
-        }
+      // Helper function to show success messages
+      function showSuccess(elementId, message) {
+        const element = document.getElementById(elementId);
+        element.textContent = message;
+        element.classList.remove("hidden");
 
-        // Function to load enquiries
-        async function loadEnquiries() {
-            const loadingElement = document.getElementById('enquiries-loading');
-            const errorElement = document.getElementById('enquiries-error');
-            const tableContainer = document.getElementById('enquiries-table-container');
-            
-            try {
-                loadingElement.classList.remove('hidden');
-                hideError('enquiries-error');
-                
-                const response = await fetch('/api/enquiries');
-                if (!response.ok) {
-                    throw new Error('Failed to fetch enquiries');
-                }
-                
-                const enquiries = await response.json();
-                
-                if (enquiries.length === 0) {
-                    tableContainer.innerHTML = '<p>No enquiries found.</p>';
-                } else {
-                    // Create table
-                    let tableHtml = `
+        // Auto-hide after 5 seconds
+        setTimeout(() => {
+          element.classList.add("hidden");
+        }, 5000);
+      }
+
+      // Show custom popup
+      function showPopup(title, message) {
+        document.getElementById("popupTitle").textContent = title;
+        document.getElementById("popupMessage").textContent = message;
+        document.getElementById("customPopup").classList.add("active");
+      }
+
+      // Close custom popup
+      function closePopup() {
+        document.getElementById("customPopup").classList.remove("active");
+      }
+
+      // Function to load enquiries
+      async function loadEnquiries() {
+        const loadingElement = document.getElementById("enquiries-loading");
+        const errorElement = document.getElementById("enquiries-error");
+        const tableContainer = document.getElementById(
+          "enquiries-table-container"
+        );
+
+        try {
+          loadingElement.classList.remove("hidden");
+          hideError("enquiries-error");
+
+          const response = await fetch("/api/enquiries");
+          if (!response.ok) {
+            throw new Error("Failed to fetch enquiries");
+          }
+
+          const enquiries = await response.json();
+
+          if (enquiries.length === 0) {
+            tableContainer.innerHTML = "<p>No enquiries found.</p>";
+          } else {
+            // Create table
+            let tableHtml = `
                         <table>
                             <thead>
                                 <tr>
@@ -374,72 +501,111 @@
                             </thead>
                             <tbody>
                     `;
-                    
-                    // Add rows
-                    enquiries.forEach(enquiry => {
-                        tableHtml += `
-                            <tr id="enquiry-row-${enquiry._id}" data-id="${enquiry._id}">
-                                <td data-label="Name" data-field="name">${enquiry.name}</td>
-                                <td data-label="Email" data-field="email">${enquiry.email}</td>
-                                <td data-label="Phone" data-field="mobile">${enquiry.mobile}</td>
-                                <td data-label="Enquiry Type" data-field="enquiry_type">${enquiry.enquiry_type}</td>
-                                <td data-label="Child DOB" data-field="child_dob">${enquiry.child_dob ? formatDate(enquiry.child_dob) : 'N/A'}</td>
-                                <td data-label="Weight (kg)" data-field="child_weight_kg">${enquiry.child_weight_kg || 'N/A'}</td>
-                                <td data-label="Gender" data-field="gender">${enquiry.gender || 'N/A'}</td>
-                                <td data-label="Address" data-field="address">${enquiry.address || 'N/A'}</td>
-                                <td data-label="Allergies" data-field="allergies">${enquiry.allergies || 'N/A'}</td>
-                                <td data-label="Package" data-field="preferred_package">${enquiry.preferred_package || 'N/A'}</td>
-                                <td data-label="Shoot Date" data-field="shoot_date">${enquiry.shoot_date ? formatDate(enquiry.shoot_date) : 'N/A'}</td>
-                                <td data-label="Submission Date">${formatDate(enquiry.submissionDate)}</td>
+
+            // Add rows
+            enquiries.forEach((enquiry) => {
+              tableHtml += `
+                            <tr id="enquiry-row-${enquiry._id}" data-id="${
+                enquiry._id
+              }">
+                                <td data-label="Name" data-field="name">${
+                                  enquiry.name
+                                }</td>
+                                <td data-label="Email" data-field="email">${
+                                  enquiry.email
+                                }</td>
+                                <td data-label="Phone" data-field="mobile">${
+                                  enquiry.mobile
+                                }</td>
+                                <td data-label="Enquiry Type" data-field="enquiry_type">${
+                                  enquiry.enquiry_type
+                                }</td>
+                                <td data-label="Child DOB" data-field="child_dob">${
+                                  enquiry.child_dob
+                                    ? formatDate(enquiry.child_dob)
+                                    : "N/A"
+                                }</td>
+                                <td data-label="Weight (kg)" data-field="child_weight_kg">${
+                                  enquiry.child_weight_kg || "N/A"
+                                }</td>
+                                <td data-label="Gender" data-field="gender">${
+                                  enquiry.gender || "N/A"
+                                }</td>
+                                <td data-label="Address" data-field="address">${
+                                  enquiry.address || "N/A"
+                                }</td>
+                                <td data-label="Allergies" data-field="allergies">${
+                                  enquiry.allergies || "N/A"
+                                }</td>
+                                <td data-label="Package" data-field="preferred_package">${
+                                  enquiry.preferred_package || "N/A"
+                                }</td>
+                                <td data-label="Shoot Date" data-field="shoot_date">${
+                                  enquiry.shoot_date
+                                    ? formatDate(enquiry.shoot_date)
+                                    : "N/A"
+                                }</td>
+                                <td data-label="Submission Date">${formatDate(
+                                  enquiry.submissionDate
+                                )}</td>
                                 <td data-label="Actions">
-                                    <button class="action-button edit-button" onclick="editEnquiry('${enquiry._id}')">
+                                    <button class="action-button edit-button" onclick="editEnquiry('${
+                                      enquiry._id
+                                    }')">
                                         Edit
                                     </button>
-                                    <button class="action-button" onclick="convertToBooking('${enquiry._id}')">
+                                    <button class="action-button" onclick="convertToBooking('${
+                                      enquiry._id
+                                    }')">
                                         Convert
                                     </button>
                                 </td>
                             </tr>
                         `;
-                    });
-                    
-                    tableHtml += `
+            });
+
+            tableHtml += `
                             </tbody>
                         </table>
                     `;
-                    
-                    tableContainer.innerHTML = tableHtml;
-                }
-            } catch (error) {
-                console.error('Error loading enquiries:', error);
-                showError('enquiries-error', 'Failed to load enquiries. Please try again.');
-            } finally {
-                loadingElement.classList.add('hidden');
-            }
-        }
 
-        // Function to load bookings
-        async function loadBookings() {
-            const loadingElement = document.getElementById('bookings-loading');
-            const errorElement = document.getElementById('bookings-error');
-            const tableContainer = document.getElementById('bookings-table-container');
-            
-            try {
-                loadingElement.classList.remove('hidden');
-                hideError('bookings-error');
-                
-                const response = await fetch('/api/bookings');
-                if (!response.ok) {
-                    throw new Error('Failed to fetch bookings');
-                }
-                
-                const bookings = await response.json();
-                
-                if (bookings.length === 0) {
-                    tableContainer.innerHTML = '<p>No bookings found.</p>';
-                } else {
-                    // Create table
-                    let tableHtml = `
+            tableContainer.innerHTML = tableHtml;
+          }
+        } catch (error) {
+          console.error("Error loading enquiries:", error);
+          showError(
+            "enquiries-error",
+            "Failed to load enquiries. Please try again."
+          );
+        } finally {
+          loadingElement.classList.add("hidden");
+        }
+      }
+
+      // Function to load bookings
+      async function loadBookings() {
+        const loadingElement = document.getElementById("bookings-loading");
+        const errorElement = document.getElementById("bookings-error");
+        const tableContainer = document.getElementById(
+          "bookings-table-container"
+        );
+
+        try {
+          loadingElement.classList.remove("hidden");
+          hideError("bookings-error");
+
+          const response = await fetch("/api/bookings");
+          if (!response.ok) {
+            throw new Error("Failed to fetch bookings");
+          }
+
+          const bookings = await response.json();
+
+          if (bookings.length === 0) {
+            tableContainer.innerHTML = "<p>No bookings found.</p>";
+          } else {
+            // Create table
+            let tableHtml = `
                         <table>
                             <thead>
                                 <tr>
@@ -462,74 +628,114 @@
                             </thead>
                             <tbody>
                     `;
-                    
-                    // Add rows
-                    bookings.forEach(booking => {
-                        tableHtml += `
-                            <tr id="booking-row-${booking._id}" data-id="${booking._id}">
-                                <td data-label="Name" data-field="name">${booking.name}</td>
-                                <td data-label="Email" data-field="email">${booking.email}</td>
-                                <td data-label="Phone" data-field="mobile">${booking.mobile}</td>
-                                <td data-label="Shoot Type" data-field="enquiry_type">${booking.enquiry_type}</td>
-                                <td data-label="Child DOB" data-field="child_dob">${booking.child_dob ? formatDate(booking.child_dob) : 'N/A'}</td>
-                                <td data-label="Weight (kg)" data-field="child_weight_kg">${booking.child_weight_kg || 'N/A'}</td>
-                                <td data-label="Gender" data-field="gender">${booking.gender || 'N/A'}</td>
-                                <td data-label="Address" data-field="address">${booking.address || 'N/A'}</td>
-                                <td data-label="Allergies" data-field="allergies">${booking.allergies || 'N/A'}</td>
-                                <td data-label="Package" data-field="preferred_package">${booking.preferred_package || 'N/A'}</td>
-                                <td data-label="Shoot Date" data-field="shoot_date">${booking.shoot_date ? formatDate(booking.shoot_date) : 'N/A'}</td>
-                                <td data-label="Status" data-field="status">${booking.status}</td>
-                                <td data-label="Payment" data-field="payment_status">${booking.payment_status}</td>
-                                <td data-label="Created">${formatDate(booking.created_at)}</td>
+
+            // Add rows
+            bookings.forEach((booking) => {
+              tableHtml += `
+                            <tr id="booking-row-${booking._id}" data-id="${
+                booking._id
+              }">
+                                <td data-label="Name" data-field="name">${
+                                  booking.name
+                                }</td>
+                                <td data-label="Email" data-field="email">${
+                                  booking.email
+                                }</td>
+                                <td data-label="Phone" data-field="mobile">${
+                                  booking.mobile
+                                }</td>
+                                <td data-label="Shoot Type" data-field="enquiry_type">${
+                                  booking.enquiry_type
+                                }</td>
+                                <td data-label="Child DOB" data-field="child_dob">${
+                                  booking.child_dob
+                                    ? formatDate(booking.child_dob)
+                                    : "N/A"
+                                }</td>
+                                <td data-label="Weight (kg)" data-field="child_weight_kg">${
+                                  booking.child_weight_kg || "N/A"
+                                }</td>
+                                <td data-label="Gender" data-field="gender">${
+                                  booking.gender || "N/A"
+                                }</td>
+                                <td data-label="Address" data-field="address">${
+                                  booking.address || "N/A"
+                                }</td>
+                                <td data-label="Allergies" data-field="allergies">${
+                                  booking.allergies || "N/A"
+                                }</td>
+                                <td data-label="Package" data-field="preferred_package">${
+                                  booking.preferred_package || "N/A"
+                                }</td>
+                                <td data-label="Shoot Date" data-field="shoot_date">${
+                                  booking.shoot_date
+                                    ? formatDate(booking.shoot_date)
+                                    : "N/A"
+                                }</td>
+                                <td data-label="Status" data-field="status">${
+                                  booking.status
+                                }</td>
+                                <td data-label="Payment" data-field="payment_status">${
+                                  booking.payment_status
+                                }</td>
+                                <td data-label="Created">${formatDate(
+                                  booking.created_at
+                                )}</td>
                                 <td data-label="Actions">
-                                    <button class="action-button edit-button" onclick="editBooking('${booking._id}')">
+                                    <button class="action-button edit-button" onclick="editBooking('${
+                                      booking._id
+                                    }')">
                                         Edit
                                     </button>
                                 </td>
                             </tr>
                         `;
-                    });
-                    
-                    tableHtml += `
+            });
+
+            tableHtml += `
                             </tbody>
                         </table>
                     `;
-                    
-                    tableContainer.innerHTML = tableHtml;
-                }
-            } catch (error) {
-                console.error('Error loading bookings:', error);
-                showError('bookings-error', 'Failed to load bookings. Please try again.');
-            } finally {
-                loadingElement.classList.add('hidden');
-            }
-        }
 
-        // Function to load gallery images
-        async function loadGallery() {
-            const loadingElement = document.getElementById('gallery-loading');
-            const errorElement = document.getElementById('gallery-error');
-            const galleryContainer = document.getElementById('gallery-container');
-            
-            try {
-                loadingElement.classList.remove('hidden');
-                hideError('gallery-error');
-                
-                const response = await fetch('/api/images');
-                if (!response.ok) {
-                    throw new Error('Failed to fetch images');
-                }
-                
-                const images = await response.json();
-                
-                if (images.length === 0) {
-                    galleryContainer.innerHTML = '<p>No images found in the gallery.</p>';
-                } else {
-                    let galleryHtml = '';
-                    
-                    // Add images
-                    images.forEach(image => {
-                        galleryHtml += `
+            tableContainer.innerHTML = tableHtml;
+          }
+        } catch (error) {
+          console.error("Error loading bookings:", error);
+          showError(
+            "bookings-error",
+            "Failed to load bookings. Please try again."
+          );
+        } finally {
+          loadingElement.classList.add("hidden");
+        }
+      }
+
+      // Function to load gallery images
+      async function loadGallery() {
+        const loadingElement = document.getElementById("gallery-loading");
+        const errorElement = document.getElementById("gallery-error");
+        const galleryContainer = document.getElementById("gallery-container");
+
+        try {
+          loadingElement.classList.remove("hidden");
+          hideError("gallery-error");
+
+          const response = await fetch("/api/images");
+          if (!response.ok) {
+            throw new Error("Failed to fetch images");
+          }
+
+          const images = await response.json();
+
+          if (images.length === 0) {
+            galleryContainer.innerHTML =
+              "<p>No images found in the gallery.</p>";
+          } else {
+            let galleryHtml = "";
+
+            // Add images
+            images.forEach((image) => {
+              galleryHtml += `
                             <div class="gallery-item" data-id="${image._id}">
                                 <div class="actions">
                                     <button class="action-button delete-button" onclick="deleteImage('${image._id}')">Delete</button>
@@ -540,430 +746,533 @@
                                 </div>
                             </div>
                         `;
-                    });
-                    
-                    galleryContainer.innerHTML = galleryHtml;
-                }
-            } catch (error) {
-                console.error('Error loading gallery:', error);
-                showError('gallery-error', 'Failed to load gallery images. Please try again.');
-            } finally {
-                loadingElement.classList.add('hidden');
-            }
-        }
-
-        // Function to convert enquiry to booking
-        async function convertToBooking(enquiryId) {
-            try {
-                const response = await fetch(`/api/convert-to-booking/${enquiryId}`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    }
-                });
-                
-                if (!response.ok) {
-                    throw new Error('Failed to convert enquiry to booking');
-                }
-                
-                const result = await response.json();
-                
-                // Reload both tables
-                await loadEnquiries();
-                await loadBookings();
-                
-                showSuccess('enquiries-success', 'Enquiry successfully converted to booking!');
-            } catch (error) {
-                console.error('Error converting enquiry to booking:', error);
-                showError('enquiries-error', 'Failed to convert enquiry to booking. Please try again.');
-            }
-        }
-
-        // Function to edit enquiry
-        function editEnquiry(enquiryId) {
-            const row = document.getElementById(`enquiry-row-${enquiryId}`);
-            const cells = row.querySelectorAll('td[data-field]');
-            
-            // Check if already in edit mode
-            if (row.classList.contains('editing')) {
-                return;
-            }
-            
-            // Mark row as being edited
-            row.classList.add('editing');
-            
-            // Store original values
-            row.dataset.original = JSON.stringify(Array.from(cells).reduce((obj, cell) => {
-                obj[cell.dataset.field] = cell.textContent;
-                return obj;
-            }, {}));
-            
-            // Replace each cell with an input
-            cells.forEach(cell => {
-                const fieldName = cell.dataset.field;
-                const value = cell.textContent === 'N/A' ? '' : cell.textContent;
-                
-                cell.classList.add('editable-cell');
-                
-                if (fieldName === 'child_dob' || fieldName === 'shoot_date') {
-                    // Date fields
-                    const dateValue = value !== 'N/A' ? formatDateForInput(value) : '';
-                    cell.innerHTML = `<input type="date" name="${fieldName}" value="${dateValue}">`;
-                } else if (fieldName === 'enquiry_type') {
-                    // Enquiry type dropdown
-                    cell.innerHTML = `
-                        <select name="${fieldName}">
-                            <option value="Newborn Photoshoot" ${value === 'Newborn Photoshoot' ? 'selected' : ''}>Newborn Photoshoot</option>
-                            <option value="Toddler Photoshoot" ${value === 'Toddler Photoshoot' ? 'selected' : ''}>Toddler Photoshoot</option>
-                            <option value="Cake Smash" ${value === 'Cake Smash' ? 'selected' : ''}>Cake Smash</option>
-                            <option value="Family Portraits" ${value === 'Family Portraits' ? 'selected' : ''}>Family Portraits</option>
-                        </select>
-                    `;
-                } else if (fieldName === 'gender') {
-                    // Gender dropdown
-                    cell.innerHTML = `
-                        <select name="${fieldName}">
-                            <option value="Basic" ${value === 'Basic' ? 'selected' : ''}>Boy</option>
-                            <option value="Premium" ${value === 'Premium' ? 'selected' : ''}>Girl</option>
-                            <option value="Deluxe" ${value === 'Deluxe' ? 'selected' : ''}>Prefer not to say</option>
-                        </select>
-                    `;
-                } else if (fieldName === 'preferred_package') {
-                    // Package dropdown
-                    cell.innerHTML = `
-                        <select name="${fieldName}">
-                            <option value="" ${value === 'N/A' ? 'selected' : ''}>None</option>
-                            <option value="Basic" ${value === 'Basic' ? 'selected' : ''}>Basic</option>
-                            <option value="Premium" ${value === 'Premium' ? 'selected' : ''}>Premium</option>
-                            <option value="Deluxe" ${value === 'Deluxe' ? 'selected' : ''}>Deluxe</option>
-                        </select>
-                    `;
-                } else if (fieldName === 'address' || fieldName === 'allergies') {
-                    // Textarea for longer text
-                    cell.innerHTML = `<textarea name="${fieldName}">${value === 'N/A' ? '' : value}</textarea>`;
-                } else if (fieldName === 'child_weight_kg') {
-                    // Number input for weight
-                    cell.innerHTML = `<input type="number" name="${fieldName}" step="0.1" min="0" value="${value === 'N/A' ? '' : value}">`;
-                } else {
-                    // Regular text input for other fields
-                    cell.innerHTML = `<input type="text" name="${fieldName}" value="${value === 'N/A' ? '' : value}">`;
-                }
             });
-            
-            // Replace edit button with save and cancel buttons
-            const actionsCell = row.querySelector('td[data-label="Actions"]');
-            const originalContent = actionsCell.innerHTML;
-            actionsCell.dataset.original = originalContent;
-            
-            actionsCell.innerHTML = `
+
+            galleryContainer.innerHTML = galleryHtml;
+          }
+        } catch (error) {
+          console.error("Error loading gallery:", error);
+          showError(
+            "gallery-error",
+            "Failed to load gallery images. Please try again."
+          );
+        } finally {
+          loadingElement.classList.add("hidden");
+        }
+      }
+
+      // Function to convert enquiry to booking
+      async function convertToBooking(enquiryId) {
+        try {
+          // Confirm with the user
+          if (
+            !confirm(
+              "Are you sure you want to convert this enquiry to a booking? The original enquiry will be deleted."
+            )
+          ) {
+            return;
+          }
+
+          const response = await fetch(`/api/convert-to-booking/${enquiryId}`, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+          });
+
+          if (!response.ok) {
+            throw new Error("Failed to convert enquiry to booking");
+          }
+
+          const result = await response.json();
+
+          // Reload both tables
+          await loadEnquiries();
+          await loadBookings();
+
+          // Show success popup
+          showPopup(
+            "Success",
+            "Enquiry successfully converted to booking and original enquiry deleted!"
+          );
+        } catch (error) {
+          console.error("Error converting enquiry to booking:", error);
+          showPopup(
+            "Error",
+            "Failed to convert enquiry to booking. Please try again."
+          );
+        }
+      }
+
+      // Function to edit enquiry
+      function editEnquiry(enquiryId) {
+        const row = document.getElementById(`enquiry-row-${enquiryId}`);
+        const cells = row.querySelectorAll("td[data-field]");
+
+        // Check if already in edit mode
+        if (row.classList.contains("editing")) {
+          return;
+        }
+
+        // Mark row as being edited
+        row.classList.add("editing");
+
+        // Store original values
+        row.dataset.original = JSON.stringify(
+          Array.from(cells).reduce((obj, cell) => {
+            obj[cell.dataset.field] = cell.textContent;
+            return obj;
+          }, {})
+        );
+
+        // Replace each cell with an input
+        cells.forEach((cell) => {
+          const fieldName = cell.dataset.field;
+          const value = cell.textContent === "N/A" ? "" : cell.textContent;
+
+          cell.classList.add("editable-cell");
+
+          if (fieldName === "child_dob" || fieldName === "shoot_date") {
+            // Date fields
+            const dateValue = value !== "N/A" ? formatDateForInput(value) : "";
+            cell.innerHTML = `<input type="date" name="${fieldName}" value="${dateValue}">`;
+          } else if (fieldName === "enquiry_type") {
+            // Enquiry type dropdown
+            cell.innerHTML = `
+                        <select name="${fieldName}">
+                            <option value="Newborn Photoshoot" ${
+                              value === "Newborn Photoshoot" ? "selected" : ""
+                            }>Newborn Photoshoot</option>
+                            <option value="Toddler Photoshoot" ${
+                              value === "Toddler Photoshoot" ? "selected" : ""
+                            }>Toddler Photoshoot</option>
+                            <option value="Cake Smash" ${
+                              value === "Cake Smash" ? "selected" : ""
+                            }>Cake Smash</option>
+                            <option value="Family Portraits" ${
+                              value === "Family Portraits" ? "selected" : ""
+                            }>Family Portraits</option>
+                        </select>
+                    `;
+          } else if (fieldName === "gender") {
+            // Gender dropdown
+            cell.innerHTML = `
+                        <select name="${fieldName}">
+                            <option value="Basic" ${
+                              value === "Basic" ? "selected" : ""
+                            }>Boy</option>
+                            <option value="Premium" ${
+                              value === "Premium" ? "selected" : ""
+                            }>Girl</option>
+                            <option value="Deluxe" ${
+                              value === "Deluxe" ? "selected" : ""
+                            }>Prefer not to say</option>
+                        </select>
+                    `;
+          } else if (fieldName === "preferred_package") {
+            // Package dropdown
+            cell.innerHTML = `
+                        <select name="${fieldName}">
+                            <option value="" ${
+                              value === "N/A" ? "selected" : ""
+                            }>None</option>
+                            <option value="Basic" ${
+                              value === "Basic" ? "selected" : ""
+                            }>Basic</option>
+                            <option value="Premium" ${
+                              value === "Premium" ? "selected" : ""
+                            }>Premium</option>
+                            <option value="Deluxe" ${
+                              value === "Deluxe" ? "selected" : ""
+                            }>Deluxe</option>
+                        </select>
+                    `;
+          } else if (fieldName === "address" || fieldName === "allergies") {
+            // Textarea for longer text
+            cell.innerHTML = `<textarea name="${fieldName}">${
+              value === "N/A" ? "" : value
+            }</textarea>`;
+          } else if (fieldName === "child_weight_kg") {
+            // Number input for weight
+            cell.innerHTML = `<input type="number" name="${fieldName}" step="0.1" min="0" value="${
+              value === "N/A" ? "" : value
+            }">`;
+          } else {
+            // Regular text input for other fields
+            cell.innerHTML = `<input type="text" name="${fieldName}" value="${
+              value === "N/A" ? "" : value
+            }">`;
+          }
+        });
+
+        // Replace edit button with save and cancel buttons
+        const actionsCell = row.querySelector('td[data-label="Actions"]');
+        const originalContent = actionsCell.innerHTML;
+        actionsCell.dataset.original = originalContent;
+
+        actionsCell.innerHTML = `
                 <button class="action-button submit-button" onclick="saveEnquiry('${enquiryId}')">Save</button>
                 <button class="action-button cancel-button" onclick="cancelEditEnquiry('${enquiryId}')">Cancel</button>
             `;
+      }
+
+      // Function to save edited enquiry
+      async function saveEnquiry(enquiryId) {
+        const row = document.getElementById(`enquiry-row-${enquiryId}`);
+        const cells = row.querySelectorAll("td[data-field]");
+
+        // Collect form data
+        const formData = {};
+        cells.forEach((cell) => {
+          const fieldName = cell.dataset.field;
+          const input = cell.querySelector("input, select, textarea");
+          if (input) {
+            formData[fieldName] = input.value;
+          }
+        });
+
+        try {
+          const response = await fetch(`/api/enquiries/${enquiryId}`, {
+            method: "PUT",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify(formData),
+          });
+
+          if (!response.ok) {
+            throw new Error("Failed to update enquiry");
+          }
+
+          // Reload enquiries
+          await loadEnquiries();
+          showPopup("Success", "Enquiry updated successfully!");
+        } catch (error) {
+          console.error("Error updating enquiry:", error);
+          showPopup("Error", "Failed to update enquiry. Please try again.");
+
+          // Restore row to original state
+          cancelEditEnquiry(enquiryId);
+        }
+      }
+
+      // Function to cancel enquiry editing
+      function cancelEditEnquiry(enquiryId) {
+        const row = document.getElementById(`enquiry-row-${enquiryId}`);
+
+        // Remove editing class
+        row.classList.remove("editing");
+
+        // Restore original values
+        if (row.dataset.original) {
+          const originalData = JSON.parse(row.dataset.original);
+          const cells = row.querySelectorAll("td[data-field]");
+
+          cells.forEach((cell) => {
+            const fieldName = cell.dataset.field;
+            cell.textContent = originalData[fieldName] || "N/A";
+            cell.classList.remove("editable-cell");
+          });
         }
 
-        // Function to save edited enquiry
-        async function saveEnquiry(enquiryId) {
-            const row = document.getElementById(`enquiry-row-${enquiryId}`);
-            const cells = row.querySelectorAll('td[data-field]');
-            
-            // Collect form data
-            const formData = {};
-            cells.forEach(cell => {
-                const fieldName = cell.dataset.field;
-                const input = cell.querySelector('input, select, textarea');
-                if (input) {
-                    formData[fieldName] = input.value;
-                }
-            });
-            
-            try {
-                const response = await fetch(`/api/enquiries/${enquiryId}`, {
-                    method: 'PUT',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify(formData)
-                });
-                
-                if (!response.ok) {
-                    throw new Error('Failed to update enquiry');
-                }
-                
-                // Reload enquiries
-                await loadEnquiries();
-                showSuccess('enquiries-success', 'Enquiry updated successfully!');
-            } catch (error) {
-                console.error('Error updating enquiry:', error);
-                showError('enquiries-error', 'Failed to update enquiry. Please try again.');
-                
-                // Restore row to original state
-                cancelEditEnquiry(enquiryId);
-            }
+        // Restore original actions
+        const actionsCell = row.querySelector('td[data-label="Actions"]');
+        if (actionsCell.dataset.original) {
+          actionsCell.innerHTML = actionsCell.dataset.original;
+        }
+      }
+
+      // Function to edit booking
+      function editBooking(bookingId) {
+        const row = document.getElementById(`booking-row-${bookingId}`);
+        const cells = row.querySelectorAll("td[data-field]");
+
+        // Check if already in edit mode
+        if (row.classList.contains("editing")) {
+          return;
         }
 
-        // Function to cancel enquiry editing
-        function cancelEditEnquiry(enquiryId) {
-            const row = document.getElementById(`enquiry-row-${enquiryId}`);
-            
-            // Remove editing class
-            row.classList.remove('editing');
-            
-            // Restore original values
-            if (row.dataset.original) {
-                const originalData = JSON.parse(row.dataset.original);
-                const cells = row.querySelectorAll('td[data-field]');
-                
-                cells.forEach(cell => {
-                    const fieldName = cell.dataset.field;
-                    cell.textContent = originalData[fieldName] || 'N/A';
-                    cell.classList.remove('editable-cell');
-                });
-            }
-            
-            // Restore original actions
-            const actionsCell = row.querySelector('td[data-label="Actions"]');
-            if (actionsCell.dataset.original) {
-                actionsCell.innerHTML = actionsCell.dataset.original;
-            }
-        }
+        // Mark row as being edited
+        row.classList.add("editing");
 
-        // Function to edit booking
-        function editBooking(bookingId) {
-            const row = document.getElementById(`booking-row-${bookingId}`);
-            const cells = row.querySelectorAll('td[data-field]');
-            
-            // Check if already in edit mode
-            if (row.classList.contains('editing')) {
-                return;
-            }
-            
-            // Mark row as being edited
-            row.classList.add('editing');
-            
-            // Store original values
-            row.dataset.original = JSON.stringify(Array.from(cells).reduce((obj, cell) => {
-                obj[cell.dataset.field] = cell.textContent;
-                return obj;
-            }, {}));
-            
-            // Replace each cell with an input
-            cells.forEach(cell => {
-                const fieldName = cell.dataset.field;
-                const value = cell.textContent === 'N/A' ? '' : cell.textContent;
-                
-                cell.classList.add('editable-cell');
-                
-                if (fieldName === 'child_dob' || fieldName === 'shoot_date') {
-                    // Date fields
-                    const dateValue = value !== 'N/A' ? formatDateForInput(value) : '';
-                    cell.innerHTML = `<input type="date" name="${fieldName}" value="${dateValue}">`;
-                } else if (fieldName === 'enquiry_type') {
-                    // Enquiry type dropdown
-                    cell.innerHTML = `
+        // Store original values
+        row.dataset.original = JSON.stringify(
+          Array.from(cells).reduce((obj, cell) => {
+            obj[cell.dataset.field] = cell.textContent;
+            return obj;
+          }, {})
+        );
+
+        // Replace each cell with an input
+        cells.forEach((cell) => {
+          const fieldName = cell.dataset.field;
+          const value = cell.textContent === "N/A" ? "" : cell.textContent;
+
+          cell.classList.add("editable-cell");
+
+          if (fieldName === "child_dob" || fieldName === "shoot_date") {
+            // Date fields
+            const dateValue = value !== "N/A" ? formatDateForInput(value) : "";
+            cell.innerHTML = `<input type="date" name="${fieldName}" value="${dateValue}">`;
+          } else if (fieldName === "enquiry_type") {
+            // Enquiry type dropdown
+            cell.innerHTML = `
                         <select name="${fieldName}">
-                            <option value="Newborn Photoshoot" ${value === 'Newborn Photoshoot' ? 'selected' : ''}>Newborn Photoshoot</option>
-                            <option value="Toddler Photoshoot" ${value === 'Toddler Photoshoot' ? 'selected' : ''}>Toddler Photoshoot</option>
-                            <option value="Cake Smash" ${value === 'Cake Smash' ? 'selected' : ''}>Cake Smash</option>
-                            <option value="Family Portraits" ${value === 'Family Portraits' ? 'selected' : ''}>Family Portraits</option>
+                            <option value="Newborn Photoshoot" ${
+                              value === "Newborn Photoshoot" ? "selected" : ""
+                            }>Newborn Photoshoot</option>
+                            <option value="Toddler Photoshoot" ${
+                              value === "Toddler Photoshoot" ? "selected" : ""
+                            }>Toddler Photoshoot</option>
+                            <option value="Cake Smash" ${
+                              value === "Cake Smash" ? "selected" : ""
+                            }>Cake Smash</option>
+                            <option value="Family Portraits" ${
+                              value === "Family Portraits" ? "selected" : ""
+                            }>Family Portraits</option>
                         </select>
                     `;
-                } else if (fieldName === 'gender') {
-                    // Gender dropdown
-                    cell.innerHTML = `
+          } else if (fieldName === "gender") {
+            // Gender dropdown
+            cell.innerHTML = `
                         <select name="${fieldName}">
-                            <option value="Basic" ${value === 'Basic' ? 'selected' : ''}>Boy</option>
-                            <option value="Premium" ${value === 'Premium' ? 'selected' : ''}>Girl</option>
-                            <option value="Deluxe" ${value === 'Deluxe' ? 'selected' : ''}>Prefer not to say</option>
+                            <option value="Basic" ${
+                              value === "Basic" ? "selected" : ""
+                            }>Boy</option>
+                            <option value="Premium" ${
+                              value === "Premium" ? "selected" : ""
+                            }>Girl</option>
+                            <option value="Deluxe" ${
+                              value === "Deluxe" ? "selected" : ""
+                            }>Prefer not to say</option>
                         </select>
                     `;
-                } else if (fieldName === 'preferred_package') {
-                    // Package dropdown
-                    cell.innerHTML = `
+          } else if (fieldName === "preferred_package") {
+            // Package dropdown
+            cell.innerHTML = `
                         <select name="${fieldName}">
-                            <option value="" ${value === 'N/A' ? 'selected' : ''}>None</option>
-                            <option value="Basic" ${value === 'Basic' ? 'selected' : ''}>Basic</option>
-                            <option value="Premium" ${value === 'Premium' ? 'selected' : ''}>Premium</option>
-                            <option value="Deluxe" ${value === 'Deluxe' ? 'selected' : ''}>Deluxe</option>
+                            <option value="" ${
+                              value === "N/A" ? "selected" : ""
+                            }>None</option>
+                            <option value="Basic" ${
+                              value === "Basic" ? "selected" : ""
+                            }>Basic</option>
+                            <option value="Premium" ${
+                              value === "Premium" ? "selected" : ""
+                            }>Premium</option>
+                            <option value="Deluxe" ${
+                              value === "Deluxe" ? "selected" : ""
+                            }>Deluxe</option>
                         </select>
                     `;
-                } else if (fieldName === 'status') {
-                    // Status dropdown
-                    cell.innerHTML = `
+          } else if (fieldName === "status") {
+            // Status dropdown
+            cell.innerHTML = `
                         <select name="${fieldName}">
-                            <option value="Confirmed" ${value === 'Confirmed' ? 'selected' : ''}>Confirmed</option>
-                            <option value="Pending" ${value === 'Pending' ? 'selected' : ''}>Pending</option>
-                            <option value="Cancelled" ${value === 'Cancelled' ? 'selected' : ''}>Cancelled</option>
-                            <option value="Completed" ${value === 'Completed' ? 'selected' : ''}>Completed</option>
+                            <option value="Confirmed" ${
+                              value === "Confirmed" ? "selected" : ""
+                            }>Confirmed</option>
+                            <option value="Pending" ${
+                              value === "Pending" ? "selected" : ""
+                            }>Pending</option>
+                            <option value="Cancelled" ${
+                              value === "Cancelled" ? "selected" : ""
+                            }>Cancelled</option>
+                            <option value="Completed" ${
+                              value === "Completed" ? "selected" : ""
+                            }>Completed</option>
                         </select>
                     `;
-                } else if (fieldName === 'payment_status') {
-                    // Payment status dropdown
-                    cell.innerHTML = `
+          } else if (fieldName === "payment_status") {
+            // Payment status dropdown
+            cell.innerHTML = `
                         <select name="${fieldName}">
-                            <option value="Pending" ${value === 'Pending' ? 'selected' : ''}>Pending</option>
-                            <option value="Paid" ${value === 'Paid' ? 'selected' : ''}>Paid</option>
-                            <option value="Partial" ${value === 'Partial' ? 'selected' : ''}>Partial</option>
-                            <option value="Refunded" ${value === 'Refunded' ? 'selected' : ''}>Refunded</option>
+                            <option value="Pending" ${
+                              value === "Pending" ? "selected" : ""
+                            }>Pending</option>
+                            <option value="Paid" ${
+                              value === "Paid" ? "selected" : ""
+                            }>Paid</option>
+                            <option value="Partial" ${
+                              value === "Partial" ? "selected" : ""
+                            }>Partial</option>
+                            <option value="Refunded" ${
+                              value === "Refunded" ? "selected" : ""
+                            }>Refunded</option>
                         </select>
                     `;
-                } else if (fieldName === 'address' || fieldName === 'allergies') {
-                    // Textarea for longer text
-                    cell.innerHTML = `<textarea name="${fieldName}">${value === 'N/A' ? '' : value}</textarea>`;
-                } else if (fieldName === 'child_weight_kg') {
-                    // Number input for weight
-                    cell.innerHTML = `<input type="number" name="${fieldName}" step="0.1" min="0" value="${value === 'N/A' ? '' : value}">`;
-                } else {
-                    // Regular text input for other fields
-                    cell.innerHTML = `<input type="text" name="${fieldName}" value="${value === 'N/A' ? '' : value}">`;
-                }
-            });
-            
-            // Replace edit button with save and cancel buttons
-            const actionsCell = row.querySelector('td[data-label="Actions"]');
-            const originalContent = actionsCell.innerHTML;
-            actionsCell.dataset.original = originalContent;
-            
-            actionsCell.innerHTML = `
+          } else if (fieldName === "address" || fieldName === "allergies") {
+            // Textarea for longer text
+            cell.innerHTML = `<textarea name="${fieldName}">${
+              value === "N/A" ? "" : value
+            }</textarea>`;
+          } else if (fieldName === "child_weight_kg") {
+            // Number input for weight
+            cell.innerHTML = `<input type="number" name="${fieldName}" step="0.1" min="0" value="${
+              value === "N/A" ? "" : value
+            }">`;
+          } else {
+            // Regular text input for other fields
+            cell.innerHTML = `<input type="text" name="${fieldName}" value="${
+              value === "N/A" ? "" : value
+            }">`;
+          }
+        });
+
+        // Replace edit button with save and cancel buttons
+        const actionsCell = row.querySelector('td[data-label="Actions"]');
+        const originalContent = actionsCell.innerHTML;
+        actionsCell.dataset.original = originalContent;
+
+        actionsCell.innerHTML = `
                 <button class="action-button submit-button" onclick="saveBooking('${bookingId}')">Save</button>
                 <button class="action-button cancel-button" onclick="cancelEditBooking('${bookingId}')">Cancel</button>
             `;
+      }
+
+      // Function to save edited booking
+      async function saveBooking(bookingId) {
+        const row = document.getElementById(`booking-row-${bookingId}`);
+        const cells = row.querySelectorAll("td[data-field]");
+
+        // Collect form data
+        const formData = {};
+        cells.forEach((cell) => {
+          const fieldName = cell.dataset.field;
+          const input = cell.querySelector("input, select, textarea");
+          if (input) {
+            formData[fieldName] = input.value;
+          }
+        });
+
+        try {
+          const response = await fetch(`/api/bookings/${bookingId}`, {
+            method: "PUT",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify(formData),
+          });
+
+          if (!response.ok) {
+            throw new Error("Failed to update booking");
+          }
+
+          // Reload bookings
+          await loadBookings();
+          showPopup("Success", "Booking updated successfully!");
+        } catch (error) {
+          console.error("Error updating booking:", error);
+          showPopup("Error", "Failed to update booking. Please try again.");
+
+          // Restore row to original state
+          cancelEditBooking(bookingId);
+        }
+      }
+
+      // Function to cancel booking editing
+      function cancelEditBooking(bookingId) {
+        const row = document.getElementById(`booking-row-${bookingId}`);
+
+        // Remove editing class
+        row.classList.remove("editing");
+
+        // Restore original values
+        if (row.dataset.original) {
+          const originalData = JSON.parse(row.dataset.original);
+          const cells = row.querySelectorAll("td[data-field]");
+
+          cells.forEach((cell) => {
+            const fieldName = cell.dataset.field;
+            cell.textContent = originalData[fieldName] || "N/A";
+            cell.classList.remove("editable-cell");
+          });
         }
 
-        // Function to save edited booking
-        async function saveBooking(bookingId) {
-            const row = document.getElementById(`booking-row-${bookingId}`);
-            const cells = row.querySelectorAll('td[data-field]');
-            
-            // Collect form data
-            const formData = {};
-            cells.forEach(cell => {
-                const fieldName = cell.dataset.field;
-                const input = cell.querySelector('input, select, textarea');
-                if (input) {
-                    formData[fieldName] = input.value;
-                }
+        // Restore original actions
+        const actionsCell = row.querySelector('td[data-label="Actions"]');
+        if (actionsCell.dataset.original) {
+          actionsCell.innerHTML = actionsCell.dataset.original;
+        }
+      }
+
+      // Function to delete image
+      async function deleteImage(imageId) {
+        if (
+          !confirm(
+            "Are you sure you want to delete this image? This action cannot be undone."
+          )
+        ) {
+          return;
+        }
+
+        try {
+          const response = await fetch(`/api/images/${imageId}`, {
+            method: "DELETE",
+          });
+
+          if (!response.ok) {
+            throw new Error("Failed to delete image");
+          }
+
+          // Reload gallery
+          await loadGallery();
+          showPopup("Success", "Image deleted successfully!");
+        } catch (error) {
+          console.error("Error deleting image:", error);
+          showPopup("Error", "Failed to delete image. Please try again.");
+        }
+      }
+
+      // Handle image upload form submission
+      document
+        .getElementById("image-upload-form")
+        .addEventListener("submit", async function (e) {
+          e.preventDefault();
+
+          const formData = new FormData(this);
+          const uploadError = document.getElementById("upload-error");
+          const uploadSuccess = document.getElementById("upload-success");
+
+          try {
+            uploadError.classList.add("hidden");
+            uploadSuccess.classList.add("hidden");
+
+            const response = await fetch("/api/upload-image", {
+              method: "POST",
+              body: formData,
             });
-            
-            try {
-                const response = await fetch(`/api/bookings/${bookingId}`, {
-                    method: 'PUT',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify(formData)
-                });
-                
-                if (!response.ok) {
-                    throw new Error('Failed to update booking');
-                }
-                
-                // Reload bookings
-                await loadBookings();
-                showSuccess('bookings-success', 'Booking updated successfully!');
-            } catch (error) {
-                console.error('Error updating booking:', error);
-                showError('bookings-error', 'Failed to update booking. Please try again.');
-                
-                // Restore row to original state
-                cancelEditBooking(bookingId);
-            }
-        }
 
-        // Function to cancel booking editing
-        function cancelEditBooking(bookingId) {
-            const row = document.getElementById(`booking-row-${bookingId}`);
-            
-            // Remove editing class
-            row.classList.remove('editing');
-            
-            // Restore original values
-            if (row.dataset.original) {
-                const originalData = JSON.parse(row.dataset.original);
-                const cells = row.querySelectorAll('td[data-field]');
-                
-                cells.forEach(cell => {
-                    const fieldName = cell.dataset.field;
-                    cell.textContent = originalData[fieldName] || 'N/A';
-                    cell.classList.remove('editable-cell');
-                });
+            if (!response.ok) {
+              const errorData = await response.json();
+              throw new Error(errorData.error || "Failed to upload image");
             }
-            
-            // Restore original actions
-            const actionsCell = row.querySelector('td[data-label="Actions"]');
-            if (actionsCell.dataset.original) {
-                actionsCell.innerHTML = actionsCell.dataset.original;
-            }
-        }
 
-        // Function to delete image
-        async function deleteImage(imageId) {
-            if (!confirm('Are you sure you want to delete this image? This action cannot be undone.')) {
-                return;
-            }
-            
-            try {
-                const response = await fetch(`/api/images/${imageId}`, {
-                    method: 'DELETE'
-                });
-                
-                if (!response.ok) {
-                    throw new Error('Failed to delete image');
-                }
-                
-                // Reload gallery
-                await loadGallery();
-                showSuccess('gallery-success', 'Image deleted successfully!');
-            } catch (error) {
-                console.error('Error deleting image:', error);
-                showError('gallery-error', 'Failed to delete image. Please try again.');
-            }
-        }
+            const result = await response.json();
 
-        // Handle image upload form submission
-        document.getElementById('image-upload-form').addEventListener('submit', async function(e) {
-            e.preventDefault();
-            
-            const formData = new FormData(this);
-            const uploadError = document.getElementById('upload-error');
-            const uploadSuccess = document.getElementById('upload-success');
-            
-            try {
-                uploadError.classList.add('hidden');
-                uploadSuccess.classList.add('hidden');
-                
-                const response = await fetch('/api/upload-image', {
-                    method: 'POST',
-                    body: formData
-                });
-                
-                if (!response.ok) {
-                    const errorData = await response.json();
-                    throw new Error(errorData.error || 'Failed to upload image');
-                }
-                
-                const result = await response.json();
-                
-                // Reset form
-                this.reset();
-                
-                // Show success message
-                showSuccess('upload-success', 'Image uploaded successfully!');
-                
-                // Reload gallery
-                await loadGallery();
-            } catch (error) {
-                console.error('Error uploading image:', error);
-                showError('upload-error', error.message || 'Failed to upload image. Please try again.');
-            }
-        });
+            // Reset form
+            this.reset();
 
-        // Load data when page loads
-        document.addEventListener('DOMContentLoaded', async function() {
-            await loadEnquiries();
-            await loadBookings();
+            // Show success message
+            showPopup("Success", "Image uploaded successfully!");
+
+            // Reload gallery
             await loadGallery();
+          } catch (error) {
+            console.error("Error uploading image:", error);
+            showPopup(
+              "Error",
+              error.message || "Failed to upload image. Please try again."
+            );
+          }
         });
-    </script>
-</body>
-</html>
 
+      // Load data when page loads
+      document.addEventListener("DOMContentLoaded", async function () {
+        await loadEnquiries();
+        await loadBookings();
+        await loadGallery();
+      });
+    </script>
+  </body>
+</html>

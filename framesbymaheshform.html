@@ -11,6 +11,90 @@
       href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
       rel="stylesheet"
     />
+    <style>
+      /* Add styles for disabled dates */
+      input[type="date"]::-webkit-calendar-picker-indicator {
+        cursor: pointer;
+      }
+
+      /* Custom popup styles */
+      .popup-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.5);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 1000;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.3s, visibility 0.3s;
+      }
+
+      .popup-overlay.active {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .popup-content {
+        background-color: white;
+        padding: 25px;
+        border-radius: 8px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        max-width: 400px;
+        width: 90%;
+        text-align: center;
+        position: relative;
+        transform: translateY(-20px);
+        transition: transform 0.3s;
+      }
+
+      .popup-overlay.active .popup-content {
+        transform: translateY(0);
+      }
+
+      .popup-close {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        font-size: 20px;
+        cursor: pointer;
+        color: #999;
+        background: none;
+        border: none;
+        padding: 0;
+      }
+
+      .popup-title {
+        color: #ff6b6b;
+        margin-top: 0;
+        margin-bottom: 15px;
+        font-size: 1.2rem;
+      }
+
+      .popup-message {
+        margin-bottom: 20px;
+        line-height: 1.5;
+      }
+
+      .popup-button {
+        background-color: #ff6b6b;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 14px;
+        transition: background-color 0.3s;
+      }
+
+      .popup-button:hover {
+        background-color: #ff5252;
+      }
+    </style>
   </head>
   <body>
     <header class="p4060 flex alignmid">
@@ -140,6 +224,18 @@
       </form>
     </main>
 
+    <!-- Custom Popup -->
+    <div class="popup-overlay" id="customPopup">
+      <div class="popup-content">
+        <button class="popup-close" onclick="closePopup()">&times;</button>
+        <h3 class="popup-title">Date Unavailable</h3>
+        <p class="popup-message" id="popupMessage">
+          This date is already booked. Please select another date.
+        </p>
+        <button class="popup-button" onclick="closePopup()">OK</button>
+      </div>
+    </div>
+
     <footer class="p4060 footer-icons">
       <p>Frames By Mahesh</p>
       <div class="social-icons">
@@ -149,7 +245,9 @@
         <a href="https://wa.me/919876543210" target="_blank">
           <img src="images/whatsapp.png" alt="WhatsApp" class="social-icon" />
         </a>
-        <a href="mailto:your_email@example.com">
+        <a
+          href="/cdn-cgi/l/email-protection#bdc4d2c8cfe2d8d0dcd4d1fdd8c5dcd0cdd1d893ded2d0"
+        >
           <img src="images/mail.png" alt="Email" class="social-icon" />
         </a>
         <a href="tel:+919876543210">
@@ -162,6 +260,10 @@
       </div>
     </footer>
 
+    <script
+      data-cfasync="false"
+      src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"
+    ></script>
     <script>
       // Store booked dates
       let bookedDates = [];
@@ -177,24 +279,48 @@
             // Set min date to today
             const today = new Date().toISOString().split("T")[0];
             document.getElementById("shoot_date").min = today;
+            document.getElementById("child_dob").max = today;
 
-            // Add event listener to check dates
-            document
-              .getElementById("shoot_date")
-              .addEventListener("input", function () {
-                const selectedDate = this.value;
-                if (bookedDates.includes(selectedDate)) {
-                  alert(
-                    "This date is already booked. Please select another date."
-                  );
-                  this.value = "";
-                }
-              });
+            // Initialize date picker with disabled dates
+            initializeDatePicker();
+          } else {
+            console.error("Failed to fetch booked dates:", response.statusText);
           }
         } catch (error) {
           console.error("Error fetching booked dates:", error);
         }
       });
+
+      // Initialize date picker with disabled dates
+      function initializeDatePicker() {
+        const dateInput = document.getElementById("shoot_date");
+
+        // Add input event listener to validate date selection
+        dateInput.addEventListener("change", function () {
+          const selectedDate = this.value;
+
+          if (selectedDate && bookedDates.includes(selectedDate)) {
+            // Show custom popup instead of alert
+            showPopup(
+              "This date is already booked. Please select another date."
+            );
+
+            // Clear the input
+            this.value = "";
+          }
+        });
+      }
+
+      // Show custom popup
+      function showPopup(message) {
+        document.getElementById("popupMessage").textContent = message;
+        document.getElementById("customPopup").classList.add("active");
+      }
+
+      // Close custom popup
+      function closePopup() {
+        document.getElementById("customPopup").classList.remove("active");
+      }
 
       // Calculate age from date of birth
       function calculateAge(dob) {
@@ -207,7 +333,7 @@
           today.setHours(0, 0, 0, 0);
 
           if (birthDate > today) {
-            alert("Baby's date of birth cannot be in the future.");
+            showPopup("Baby's date of birth cannot be in the future.");
             document.getElementById("child_dob").value = "";
             return;
           }
@@ -240,6 +366,16 @@
             return;
           }
 
+          // Check if selected date is booked
+          const selectedDate = document.getElementById("shoot_date").value;
+          if (selectedDate && bookedDates.includes(selectedDate)) {
+            showPopup(
+              "The selected date is already booked. Please choose another date."
+            );
+            document.getElementById("shoot_date").value = "";
+            return;
+          }
+
           // Create combined data object
           const combinedData = {
             name: name,
@@ -268,7 +404,12 @@
               if (response.ok) {
                 window.location.href = "/success.html";
               } else {
-                window.location.href = "/error.html";
+                // If the date is already booked (which could happen if someone else booked it while the form was being filled)
+                if (response.status === 409) {
+                  window.location.href = "/dataerror.html";
+                } else {
+                  window.location.href = "/error.html";
+                }
               }
             })
             .catch((error) => {
