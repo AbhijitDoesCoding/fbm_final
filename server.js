@@ -5,9 +5,8 @@ const multer = require("multer");
 const fs = require("fs");
 
 const app = express();
-const PORT = process.env.PORT || 3000;
+const PORT = 3000;
 
-// MongoDB Connection
 const mongoURI =
   "mongodb+srv://fbmuser:fbmuser@cluster0.ml0ghqj.mongodb.net/framesByMaheshDB?retryWrites=true&w=majority&appName=Cluster0";
 
@@ -16,11 +15,10 @@ mongoose
   .then(() => console.log("MongoDB Connected successfully!"))
   .catch((err) => console.error("MongoDB Connection Error:", err));
 
-// Configure multer for file uploads
 const storage = multer.diskStorage({
   destination: (req, file, cb) => {
     const uploadDir = path.join(__dirname, "images/uploads");
-    // Create directory if it doesn't exist
+    // Create the directory if it doesn't exist
     if (!fs.existsSync(uploadDir)) {
       fs.mkdirSync(uploadDir, { recursive: true });
     }
