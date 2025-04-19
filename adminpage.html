@@ -5,329 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Admin - Frames By Mahesh</title>
     <link rel="stylesheet" href="css/fbmform.css" />
+    <link rel="stylesheet" href="css/admin.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
       rel="stylesheet"
     />
-    <style>
-      .admin-section {
-        background-color: #fff;
-        border-radius: 15px;
-        box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
-        margin-bottom: 30px;
-        padding: 30px;
-      }
-
-      .admin-section h2 {
-        color: #333;
-        font-size: 1.8rem;
-        margin-top: 0;
-        margin-bottom: 20px;
-      }
-
-      table {
-        width: 100%;
-        border-collapse: collapse;
-        margin-bottom: 20px;
-        font-size: 14px;
-      }
-
-      th,
-      td {
-        padding: 12px;
-        text-align: left;
-        border-bottom: 1px solid #ddd;
-      }
-
-      th {
-        background-color: #f8f8f8;
-        font-weight: 600;
-      }
-
-      tr:hover {
-        background-color: #f5f5f5;
-      }
-
-      .action-button {
-        background-color: #ff6b6b;
-        color: white;
-        border: none;
-        padding: 8px 12px;
-        border-radius: 4px;
-        cursor: pointer;
-        font-size: 14px;
-        transition: background-color 0.3s;
-        margin-right: 5px;
-      }
-
-      .action-button:hover {
-        background-color: #ff3b3b;
-      }
-
-      .edit-button {
-        background-color: #4caf50;
-        color: white;
-      }
-
-      .edit-button:hover {
-        background-color: #45a049;
-      }
-
-      .delete-button {
-        background-color: #f44336;
-      }
-
-      .delete-button:hover {
-        background-color: #d32f2f;
-      }
-
-      .submit-button {
-        background-color: #2196f3;
-        color: white;
-      }
-
-      .submit-button:hover {
-        background-color: #0b7dda;
-      }
-
-      .cancel-button {
-        background-color: #9e9e9e;
-        color: white;
-      }
-
-      .cancel-button:hover {
-        background-color: #757575;
-      }
-
-      .upload-form {
-        margin-bottom: 20px;
-        padding: 20px;
-        background-color: #f8f8f8;
-        border-radius: 8px;
-      }
-
-      .upload-form label {
-        display: block;
-        margin-bottom: 8px;
-        font-weight: 500;
-      }
-
-      .upload-form input[type="file"],
-      .upload-form input[type="text"],
-      .upload-form input[type="number"] {
-        width: 100%;
-        padding: 10px;
-        margin-bottom: 15px;
-        border: 1px solid #ddd;
-        border-radius: 4px;
-      }
-
-      .upload-button {
-        background-color: #ff6b6b;
-        color: white;
-        border: none;
-        padding: 10px 15px;
-        border-radius: 4px;
-        cursor: pointer;
-        font-size: 16px;
-        transition: background-color 0.3s;
-      }
-
-      .upload-button:hover {
-        background-color: #ff3b3b;
-      }
-
-      .gallery-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-        gap: 15px;
-        margin-top: 20px;
-      }
-
-      .gallery-item {
-        border-radius: 8px;
-        overflow: hidden;
-        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-        position: relative;
-      }
-
-      .gallery-item img {
-        width: 100%;
-        height: 200px;
-        object-fit: cover;
-        display: block;
-      }
-
-      .gallery-item .caption {
-        padding: 10px;
-        background-color: #f8f8f8;
-        font-size: 14px;
-      }
-
-      .gallery-item .actions {
-        position: absolute;
-        top: 10px;
-        right: 10px;
-        display: flex;
-        gap: 5px;
-      }
-
-      .loading {
-        text-align: center;
-        padding: 20px;
-        font-style: italic;
-        color: #666;
-      }
-
-      .error-message {
-        color: #ff3b3b;
-        padding: 10px;
-        background-color: #ffeeee;
-        border-radius: 4px;
-        margin-bottom: 15px;
-      }
-
-      .success-message {
-        color: #28a745;
-        padding: 10px;
-        background-color: #e8f5e9;
-        border-radius: 4px;
-        margin-bottom: 15px;
-      }
-
-      .hidden {
-        display: none;
-      }
-
-      .editable-cell input,
-      .editable-cell select,
-      .editable-cell textarea {
-        width: 100%;
-        padding: 8px;
-        border: 1px solid #ddd;
-        border-radius: 4px;
-        font-size: 14px;
-      }
-
-      .editable-cell textarea {
-        min-height: 60px;
-      }
-
-      .table-responsive {
-        overflow-x: auto;
-      }
-
-      /* Responsive table */
-      @media (max-width: 1200px) {
-        .table-responsive {
-          width: 100%;
-          overflow-x: auto;
-        }
-      }
-
-      /* Custom popup styles */
-      .popup-overlay {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background-color: rgba(0, 0, 0, 0.5);
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        z-index: 1000;
-        opacity: 0;
-        visibility: hidden;
-        transition: opacity 0.3s, visibility 0.3s;
-      }
-
-      .popup-overlay.active {
-        opacity: 1;
-        visibility: visible;
-      }
-
-      .popup-content {
-        background-color: white;
-        padding: 25px;
-        border-radius: 8px;
-        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-        max-width: 400px;
-        width: 90%;
-        text-align: center;
-        position: relative;
-        transform: translateY(-20px);
-        transition: transform 0.3s;
-      }
-
-      .popup-overlay.active .popup-content {
-        transform: translateY(0);
-      }
-
-      .popup-close {
-        position: absolute;
-        top: 10px;
-        right: 10px;
-        font-size: 20px;
-        cursor: pointer;
-        color: #999;
-        background: none;
-        border: none;
-        padding: 0;
-      }
-
-      .popup-title {
-        color: #ff6b6b;
-        margin-top: 0;
-        margin-bottom: 15px;
-        font-size: 1.2rem;
-      }
-
-      .popup-message {
-        margin-bottom: 20px;
-        line-height: 1.5;
-      }
-
-      .popup-button {
-        background-color: #ff6b6b;
-        color: white;
-        border: none;
-        padding: 10px 20px;
-        border-radius: 4px;
-        cursor: pointer;
-        font-size: 14px;
-        transition: background-color 0.3s;
-      }
-
-      .popup-button:hover {
-        background-color: #ff5252;
-      }
-
-      .popup-yes-button {
-        background-color: #4caf50;
-        margin-right: 10px;
-      }
-
-      .popup-yes-button:hover {
-        background-color: #45a049;
-      }
-
-      .popup-no-button {
-        background-color: #f44336;
-      }
-
-      .popup-no-button:hover {
-        background-color: #d32f2f;
-      }
-
-      #popup-confirm-buttons {
-        display: flex;
-        justify-content: center;
-        gap: 10px;
-      }
-    </style>
   </head>
   <body>
     <header class="p4060 flex alignmid">
@@ -354,6 +38,90 @@
         <div id="bookings-error" class="error-message hidden"></div>
         <div id="bookings-success" class="success-message hidden"></div>
         <div id="bookings-table-container" class="table-responsive"></div>
+      </section>
+
+      <!-- Calendar Visualization Section - Moved after bookings section -->
+      <section class="admin-section calendar-section">
+        <h2>Calendar Visualization</h2>
+        <div id="calendar-loading" class="loading">Loading calendar data...</div>
+        <div id="calendar-error" class="error-message hidden"></div>
+        
+        <div class="calendar-controls">
+          <div class="date-range-selector">
+            <label for="calendar-month">Month:</label>
+            <select id="calendar-month">
+              <option value="0">January</option>
+              <option value="1">February</option>
+              <option value="2">March</option>
+              <option value="3">April</option>
+              <option value="4">May</option>
+              <option value="5">June</option>
+              <option value="6">July</option>
+              <option value="7">August</option>
+              <option value="8">September</option>
+              <option value="9">October</option>
+              <option value="10">November</option>
+              <option value="11">December</option>
+            </select>
+            
+            <label for="calendar-year">Year:</label>
+            <select id="calendar-year">
+              <!-- Years will be populated by JavaScript -->
+            </select>
+            
+            <button id="calendar-today-btn">TODAY</button>
+          </div>
+        </div>
+        
+        <div class="calendar-legend">
+          <div class="legend-item">
+            <div class="legend-color legend-enquiry"></div>
+            <span>Enquiries</span>
+          </div>
+          <div class="legend-item">
+            <div class="legend-color legend-pending"></div>
+            <span>Bookings (Pending Payment)</span>
+          </div>
+          <div class="legend-item">
+            <div class="legend-color legend-paid"></div>
+            <span>Bookings (Paid/Partial)</span>
+          </div>
+          <div class="legend-item">
+            <div class="legend-color legend-selected"></div>
+            <span>Selected Date</span>
+          </div>
+        </div>
+        
+        <!-- Custom Calendar -->
+        <div class="custom-calendar" id="admin-calendar">
+          <div class="calendar-header">
+            <button type="button" class="nav-btn" id="prev-month">&lt;</button>
+            <div class="month-display" id="month-display">
+              <span>April</span> 2023
+            </div>
+            <button type="button" class="nav-btn" id="next-month">&gt;</button>
+          </div>
+          <div class="calendar-grid" id="weekday-header">
+            <div class="weekday-header">Mo</div>
+            <div class="weekday-header">Tu</div>
+            <div class="weekday-header">We</div>
+            <div class="weekday-header">Th</div>
+            <div class="weekday-header">Fr</div>
+            <div class="weekday-header">Sa</div>
+            <div class="weekday-header">Su</div>
+          </div>
+          <div class="calendar-grid" id="calendar-days">
+            <!-- Calendar days will be generated by JavaScript -->
+          </div>
+        </div>
+        
+        <!-- Event tooltip -->
+        <div id="event-tooltip" class="event-tooltip">
+          <h4 id="tooltip-date">Date</h4>
+          <div id="tooltip-content" class="event-tooltip-list">
+            <!-- Event details will be populated here -->
+          </div>
+        </div>
       </section>
 
       <section class="admin-section">
@@ -443,6 +211,14 @@
     </footer>
 
     <script>
+      // The JavaScript remains unchanged as we're only modifying the appearance
+      // Global variables for calendar data
+      let calendarData = {
+        bookings: [],
+        enquiries: []
+      };
+      let selectedDate = null;
+      
       // Helper function to format dates
       function formatDate(dateString) {
         if (!dateString) return "N/A";
@@ -563,7 +339,7 @@
                                     <th>Address</th>
                                     <th>Allergies</th>
                                     <th>Package</th>
-                                    <th>Shoot Date</th>
+                                    <th>Shoot Date Range</th>
                                     <th>Submission Date</th>
                                     <th>Actions</th>
                                 </tr>
@@ -573,6 +349,14 @@
 
             // Add rows
             enquiries.forEach((enquiry) => {
+              // Format date range display
+              let dateRangeDisplay = "N/A";
+              if (enquiry.shoot_date_start && enquiry.shoot_date_end) {
+                dateRangeDisplay = `${formatDate(enquiry.shoot_date_start)} to ${formatDate(enquiry.shoot_date_end)}`;
+              } else if (enquiry.shoot_date) {
+                dateRangeDisplay = formatDate(enquiry.shoot_date);
+              }
+
               tableHtml += `
                             <tr id="enquiry-row-${enquiry._id}" data-id="${
                 enquiry._id
@@ -609,11 +393,24 @@
                                 <td data-label="Package" data-field="preferred_package">${
                                   enquiry.preferred_package || "N/A"
                                 }</td>
-                                <td data-label="Shoot Date" data-field="shoot_date">${
-                                  enquiry.shoot_date
-                                    ? formatDate(enquiry.shoot_date)
-                                    : "N/A"
-                                }</td>
+                                <td data-label="Shoot Date Range" data-field="shoot_date_range">
+                                  <span data-field="shoot_date_start" style="display:none">${
+                                    enquiry.shoot_date_start
+                                      ? formatDate(enquiry.shoot_date_start)
+                                      : ""
+                                  }</span>
+                                  <span data-field="shoot_date_end" style="display:none">${
+                                    enquiry.shoot_date_end
+                                      ? formatDate(enquiry.shoot_date_end)
+                                      : ""
+                                  }</span>
+                                  <span data-field="shoot_date" style="display:none">${
+                                    enquiry.shoot_date
+                                      ? formatDate(enquiry.shoot_date)
+                                      : ""
+                                  }</span>
+                                  ${dateRangeDisplay}
+                                </td>
                                 <td data-label="Submission Date">${formatDate(
                                   enquiry.submissionDate
                                 )}</td>
@@ -688,7 +485,7 @@
                                     <th>Address</th>
                                     <th>Allergies</th>
                                     <th>Package</th>
-                                    <th>Shoot Date</th>
+                                    <th>Shoot Date Range</th>
                                     <th>Status</th>
                                     <th>Payment</th>
                                     <th>Created</th>
@@ -700,6 +497,14 @@
 
             // Add rows
             bookings.forEach((booking) => {
+              // Format date range display
+              let dateRangeDisplay = "N/A";
+              if (booking.shoot_date_start && booking.shoot_date_end) {
+                dateRangeDisplay = `${formatDate(booking.shoot_date_start)} to ${formatDate(booking.shoot_date_end)}`;
+              } else if (booking.shoot_date) {
+                dateRangeDisplay = formatDate(booking.shoot_date);
+              }
+
               tableHtml += `
                             <tr id="booking-row-${booking._id}" data-id="${
                 booking._id
@@ -736,11 +541,24 @@
                                 <td data-label="Package" data-field="preferred_package">${
                                   booking.preferred_package || "N/A"
                                 }</td>
-                                <td data-label="Shoot Date" data-field="shoot_date">${
-                                  booking.shoot_date
-                                    ? formatDate(booking.shoot_date)
-                                    : "N/A"
-                                }</td>
+                                <td data-label="Shoot Date Range" data-field="shoot_date_range">
+                                  <span data-field="shoot_date_start" style="display:none">${
+                                    booking.shoot_date_start
+                                      ? formatDate(booking.shoot_date_start)
+                                      : ""
+                                  }</span>
+                                  <span data-field="shoot_date_end" style="display:none">${
+                                    booking.shoot_date_end
+                                      ? formatDate(booking.shoot_date_end)
+                                      : ""
+                                  }</span>
+                                  <span data-field="shoot_date" style="display:none">${
+                                    booking.shoot_date
+                                      ? formatDate(booking.shoot_date)
+                                      : ""
+                                  }</span>
+                                  ${dateRangeDisplay}
+                                </td>
                                 <td data-label="Status" data-field="status">${
                                   booking.status
                                 }</td>
@@ -835,6 +653,394 @@
         }
       }
 
+      // Function to load calendar data
+      async function loadCalendarData() {
+        const loadingElement = document.getElementById("calendar-loading");
+        const errorElement = document.getElementById("calendar-error");
+
+        try {
+          loadingElement.classList.remove("hidden");
+          hideError("calendar-error");
+
+          const response = await fetch("/api/calendar-data");
+          if (!response.ok) {
+            throw new Error("Failed to fetch calendar data");
+          }
+
+          calendarData = await response.json();
+          console.log("Calendar data loaded:", calendarData);
+
+          // Initialize calendar
+          initializeCalendar();
+        } catch (error) {
+          console.error("Error loading calendar data:", error);
+          showError(
+            "calendar-error",
+            "Failed to load calendar data. Please try again."
+          );
+        } finally {
+          loadingElement.classList.add("hidden");
+        }
+      }
+
+      // Initialize calendar
+      function initializeCalendar() {
+        // Set up current date
+        const today = new Date();
+        let currentMonth = today.getMonth();
+        let currentYear = today.getFullYear();
+
+        // Populate year dropdown (current year - 2 to current year + 5)
+        const yearSelect = document.getElementById('calendar-year');
+        yearSelect.innerHTML = '';
+        for (let year = currentYear - 2; year <= currentYear + 5; year++) {
+          const option = document.createElement('option');
+          option.value = year;
+          option.textContent = year;
+          if (year === currentYear) {
+            option.selected = true;
+          }
+          yearSelect.appendChild(option);
+        }
+
+        // Set current month in dropdown
+        document.getElementById('calendar-month').value = currentMonth;
+
+        // Set up event listeners for navigation
+        document.getElementById('prev-month').addEventListener('click', () => {
+          if (currentMonth === 0) {
+            currentMonth = 11;
+            currentYear--;
+          } else {
+            currentMonth--;
+          }
+          updateCalendarDisplay(currentMonth, currentYear);
+          updateMonthYearSelects(currentMonth, currentYear);
+        });
+
+        document.getElementById('next-month').addEventListener('click', () => {
+          if (currentMonth === 11) {
+            currentMonth = 0;
+            currentYear++;
+          } else {
+            currentMonth++;
+          }
+          updateCalendarDisplay(currentMonth, currentYear);
+          updateMonthYearSelects(currentMonth, currentYear);
+        });
+
+        // Set up event listeners for month/year selects
+        document.getElementById('calendar-month').addEventListener('change', function() {
+          currentMonth = parseInt(this.value);
+          updateCalendarDisplay(currentMonth, currentYear);
+        });
+
+        document.getElementById('calendar-year').addEventListener('change', function() {
+          currentYear = parseInt(this.value);
+          updateCalendarDisplay(currentMonth, currentYear);
+        });
+
+        // Set up today button
+        document.getElementById('calendar-today-btn').addEventListener('click', () => {
+          const today = new Date();
+          currentMonth = today.getMonth();
+          currentYear = today.getFullYear();
+          updateCalendarDisplay(currentMonth, currentYear);
+          updateMonthYearSelects(currentMonth, currentYear);
+        });
+
+        // Initial render
+        updateCalendarDisplay(currentMonth, currentYear);
+      }
+
+      // Update month/year select elements
+      function updateMonthYearSelects(month, year) {
+        document.getElementById('calendar-month').value = month;
+        document.getElementById('calendar-year').value = year;
+      }
+
+      // Update calendar display
+      function updateCalendarDisplay(month, year) {
+        const calendarDays = document.getElementById('calendar-days');
+        const monthDisplay = document.getElementById('month-display');
+        
+        // Clear previous days
+        calendarDays.innerHTML = '';
+        
+        // Update month display
+        const monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 
+                           'July', 'August', 'September', 'October', 'November', 'December'];
+        monthDisplay.innerHTML = `<span>${monthNames[month]}</span> ${year}`;
+        
+        // Get first day of month and total days
+        const firstDay = new Date(year, month, 1);
+        const lastDay = new Date(year, month + 1, 0);
+        
+        // Get day of week for first day (0 = Sunday, so we adjust to make Monday = 0)
+        let firstDayOfWeek = firstDay.getDay() - 1;
+        if (firstDayOfWeek < 0) firstDayOfWeek = 6; // Sunday becomes 6
+        
+        // Get today's date for highlighting
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        
+        // Add days from previous month to fill the first row
+        const prevMonthLastDay = new Date(year, month, 0).getDate();
+        for (let i = 0; i < firstDayOfWeek; i++) {
+          const dayNum = prevMonthLastDay - firstDayOfWeek + i + 1;
+          const dayElement = createCalendarDay(dayNum, 'other-month', new Date(year, month - 1, dayNum));
+          calendarDays.appendChild(dayElement);
+        }
+        
+        // Add days of current month
+        for (let i = 1; i <= lastDay.getDate(); i++) {
+          const currentDate = new Date(year, month, i);
+          currentDate.setHours(0, 0, 0, 0);
+          
+          // Check if date is today
+          const isToday = currentDate.getTime() === today.getTime();
+          
+          // Check if date is selected
+          const isSelected = selectedDate && currentDate.getTime() === selectedDate.getTime();
+          
+          // Create classes for the day
+          let classes = [];
+          if (isToday) classes.push('today');
+          if (isSelected) classes.push('selected');
+          
+          // Add events for this day
+          const dayEvents = getEventsForDate(currentDate);
+          
+          // Determine background class based on events
+          if (dayEvents.enquiries.length > 0) {
+            classes.push('enquiry');
+          }
+          if (dayEvents.bookingsPending.length > 0) {
+            classes.push('booking-pending');
+          }
+          if (dayEvents.bookingsPaid.length > 0) {
+            classes.push('booking-paid');
+          }
+          
+          const dayElement = createCalendarDay(i, classes.join(' '), currentDate, dayEvents);
+          calendarDays.appendChild(dayElement);
+        }
+        
+        // Add days from next month to fill the last row
+        const totalDaysDisplayed = firstDayOfWeek + lastDay.getDate();
+        const remainingCells = 7 - (totalDaysDisplayed % 7);
+        if (remainingCells < 7) {
+          for (let i = 1; i <= remainingCells; i++) {
+            const dayElement = createCalendarDay(i, 'other-month', new Date(year, month + 1, i));
+            calendarDays.appendChild(dayElement);
+          }
+        }
+      }
+
+      // Create a calendar day element
+      function createCalendarDay(dayNum, classes, date, events = null) {
+        const dayElement = document.createElement('div');
+        dayElement.className = `calendar-day ${classes}`;
+        
+        // Add day number
+        const dayNumber = document.createElement('div');
+        dayNumber.className = 'day-number';
+        dayNumber.textContent = dayNum;
+        dayElement.appendChild(dayNumber);
+        
+        // Add events if available
+        if (events) {
+          // Add event items (limited to 3 for space)
+          const eventList = document.createElement('div');
+          eventList.className = 'event-list';
+          
+          // Add enquiries
+          events.enquiries.slice(0, 1).forEach(event => {
+            const eventItem = document.createElement('div');
+            eventItem.className = 'event-item enquiry';
+            eventItem.textContent = `${event.name} (Enquiry)`;
+            eventList.appendChild(eventItem);
+          });
+          
+          // Add bookings with pending payment
+          events.bookingsPending.slice(0, 1).forEach(event => {
+            const eventItem = document.createElement('div');
+            eventItem.className = 'event-item booking-pending';
+            eventItem.textContent = `${event.name} (Pending)`;
+            eventList.appendChild(eventItem);
+          });
+          
+          // Add bookings with paid/partial payment
+          events.bookingsPaid.slice(0, 1).forEach(event => {
+            const eventItem = document.createElement('div');
+            eventItem.className = 'event-item booking-paid';
+            eventItem.textContent = `${event.name} (Paid)`;
+            eventList.appendChild(eventItem);
+          });
+          
+          // If there are more events than we can display
+          const totalEvents = events.enquiries.length + events.bookingsPending.length + events.bookingsPaid.length;
+          if (totalEvents > 3) {
+            const moreItem = document.createElement('div');
+            moreItem.className = 'event-item';
+            moreItem.textContent = `+ ${totalEvents - 3} more`;
+            eventList.appendChild(moreItem);
+          }
+          
+          dayElement.appendChild(eventList);
+          
+          // Add click event to show tooltip with all events
+          if (totalEvents > 0) {
+            dayElement.addEventListener('click', function(e) {
+              showEventTooltip(e, date, events);
+              e.stopPropagation();
+            });
+          }
+        }
+        
+        return dayElement;
+      }
+
+      // Get events for a specific date
+      function getEventsForDate(date) {
+        const dateString = date.toISOString().split('T')[0];
+        const events = {
+          enquiries: [],
+          bookingsPending: [],
+          bookingsPaid: []
+        };
+        
+        // Check enquiries
+        calendarData.enquiries.forEach(enquiry => {
+          if (isDateInRange(date, enquiry)) {
+            events.enquiries.push(enquiry);
+          }
+        });
+        
+        // Check bookings
+        calendarData.bookings.forEach(booking => {
+          // Skip refunded bookings
+          if (booking.payment_status === 'Refunded') {
+            return;
+          }
+          
+          if (isDateInRange(date, booking)) {
+            if (booking.payment_status === 'Pending') {
+              events.bookingsPending.push(booking);
+            } else {
+              // Paid or Partial
+              events.bookingsPaid.push(booking);
+            }
+          }
+        });
+        
+        return events;
+      }
+
+      // Check if a date is within the range of an event
+      function isDateInRange(date, event) {
+        const dateString = date.toISOString().split('T')[0];
+        
+        // Check if event has a date range
+        if (event.shoot_date_start && event.shoot_date_end) {
+          const startDate = new Date(event.shoot_date_start);
+          const endDate = new Date(event.shoot_date_end);
+          
+          // Set time to beginning/end of day for consistent comparison
+          startDate.setHours(0, 0, 0, 0);
+          endDate.setHours(23, 59, 59, 999);
+          
+          return date >= startDate && date <= endDate;
+        } 
+        // Check if event has only a single date
+        else if (event.shoot_date) {
+          const eventDate = new Date(event.shoot_date);
+          eventDate.setHours(0, 0, 0, 0);
+          
+          return dateString === eventDate.toISOString().split('T')[0];
+        }
+        
+        return false;
+      }
+
+      // Show event tooltip
+      function showEventTooltip(event, date, events) {
+        const tooltip = document.getElementById('event-tooltip');
+        const tooltipDate = document.getElementById('tooltip-date');
+        const tooltipContent = document.getElementById('tooltip-content');
+        
+        // Format date for display
+        const formattedDate = date.toLocaleDateString('en-US', {
+          weekday: 'long',
+          year: 'numeric',
+          month: 'long',
+          day: 'numeric'
+        });
+        
+        tooltipDate.textContent = formattedDate;
+        tooltipContent.innerHTML = '';
+        
+        // Add enquiries
+        if (events.enquiries.length > 0) {
+          events.enquiries.forEach(enquiry => {
+            const item = document.createElement('div');
+            item.className = 'event-tooltip-item enquiry';
+            item.innerHTML = `
+              <strong>${enquiry.name}</strong> (Enquiry)<br>
+              <small>${enquiry.email} | ${enquiry.mobile}</small><br>
+              <small>${enquiry.enquiry_type} | Package: ${enquiry.preferred_package}</small>
+            `;
+            tooltipContent.appendChild(item);
+          });
+        }
+        
+        // Add bookings with pending payment
+        if (events.bookingsPending.length > 0) {
+          events.bookingsPending.forEach(booking => {
+            const item = document.createElement('div');
+            item.className = 'event-tooltip-item booking-pending';
+            item.innerHTML = `
+              <strong>${booking.name}</strong> (Booking - Pending Payment)<br>
+              <small>${booking.email} | ${booking.mobile}</small><br>
+              <small>${booking.enquiry_type} | Package: ${booking.preferred_package}</small>
+            `;
+            tooltipContent.appendChild(item);
+          });
+        }
+        
+        // Add bookings with paid/partial payment
+        if (events.bookingsPaid.length > 0) {
+          events.bookingsPaid.forEach(booking => {
+            const item = document.createElement('div');
+            item.className = 'event-tooltip-item booking-paid';
+            item.innerHTML = `
+              <strong>${booking.name}</strong> (Booking - ${booking.payment_status})<br>
+              <small>${booking.email} | ${booking.mobile}</small><br>
+              <small>${booking.enquiry_type} | Package: ${booking.preferred_package}</small>
+            `;
+            tooltipContent.appendChild(item);
+          });
+        }
+        
+        // Position tooltip
+        const rect = event.target.getBoundingClientRect();
+        tooltip.style.top = `${rect.bottom + window.scrollY + 10}px`;
+        tooltip.style.left = `${rect.left + window.scrollX}px`;
+        
+        // Show tooltip
+        tooltip.style.display = 'block';
+        
+        // Add click event to document to hide tooltip when clicking outside
+        document.addEventListener('click', hideEventTooltip);
+        event.stopPropagation();
+      }
+
+      // Hide event tooltip
+      function hideEventTooltip() {
+        document.getElementById('event-tooltip').style.display = 'none';
+        document.removeEventListener('click', hideEventTooltip);
+      }
+
       // Function to convert enquiry to booking
       function convertToBooking(enquiryId) {
         showPopup(
@@ -860,9 +1066,10 @@
 
               const result = await response.json();
 
-              // Reload both tables
+              // Reload data
               await loadEnquiries();
               await loadBookings();
+              await loadCalendarData();
 
               // Show success popup
               showPopup(
@@ -908,10 +1115,36 @@
 
           cell.classList.add("editable-cell");
 
-          if (fieldName === "child_dob" || fieldName === "shoot_date") {
+          if (fieldName === "child_dob") {
             // Date fields
             const dateValue = value !== "N/A" ? formatDateForInput(value) : "";
             cell.innerHTML = `<input type="date" name="${fieldName}" value="${dateValue}">`;
+          } else if (fieldName === "shoot_date_range") {
+            // Date range field - special handling
+            const startDateSpan = cell.querySelector('[data-field="shoot_date_start"]');
+            const endDateSpan = cell.querySelector('[data-field="shoot_date_end"]');
+            const legacyDateSpan = cell.querySelector('[data-field="shoot_date"]');
+            
+            let startDateValue = startDateSpan ? formatDateForInput(startDateSpan.textContent) : "";
+            let endDateValue = endDateSpan ? formatDateForInput(endDateSpan.textContent) : "";
+            
+            // If no start/end dates but has legacy date
+            if (!startDateValue && !endDateValue && legacyDateSpan) {
+              const legacyDate = formatDateForInput(legacyDateSpan.textContent);
+              if (legacyDate) {
+                startDateValue = legacyDate;
+                endDateValue = legacyDate;
+              }
+            }
+            
+            cell.innerHTML = `
+              <div style="display: flex; gap: 5px; flex-direction: column;">
+                <label style="font-size: 12px;">Start Date:</label>
+                <input type="date" name="shoot_date_start" value="${startDateValue}">
+                <label style="font-size: 12px;">End Date:</label>
+                <input type="date" name="shoot_date_end" value="${endDateValue}">
+              </div>
+            `;
           } else if (fieldName === "enquiry_type") {
             // Enquiry type dropdown
             cell.innerHTML = `
@@ -1001,9 +1234,27 @@
         const formData = {};
         cells.forEach((cell) => {
           const fieldName = cell.dataset.field;
-          const input = cell.querySelector("input, select, textarea");
-          if (input) {
-            formData[fieldName] = input.value;
+          
+          if (fieldName === "shoot_date_range") {
+            // Handle date range fields
+            const startDateInput = cell.querySelector('input[name="shoot_date_start"]');
+            const endDateInput = cell.querySelector('input[name="shoot_date_end"]');
+            
+            if (startDateInput && startDateInput.value) {
+              formData.shoot_date_start = startDateInput.value;
+              // For backward compatibility
+              formData.shoot_date = startDateInput.value;
+            }
+            
+            if (endDateInput && endDateInput.value) {
+              formData.shoot_date_end = endDateInput.value;
+            }
+          } else {
+            // Handle other fields
+            const input = cell.querySelector("input, select, textarea");
+            if (input) {
+              formData[fieldName] = input.value;
+            }
           }
         });
 
@@ -1020,8 +1271,9 @@
             throw new Error("Failed to update enquiry");
           }
 
-          // Reload enquiries
+          // Reload data
           await loadEnquiries();
+          await loadCalendarData();
           showPopup("Success", "Enquiry updated successfully!");
         } catch (error) {
           console.error("Error updating enquiry:", error);
@@ -1086,10 +1338,36 @@
 
           cell.classList.add("editable-cell");
 
-          if (fieldName === "child_dob" || fieldName === "shoot_date") {
+          if (fieldName === "child_dob") {
             // Date fields
             const dateValue = value !== "N/A" ? formatDateForInput(value) : "";
             cell.innerHTML = `<input type="date" name="${fieldName}" value="${dateValue}">`;
+          } else if (fieldName === "shoot_date_range") {
+            // Date range field - special handling
+            const startDateSpan = cell.querySelector('[data-field="shoot_date_start"]');
+            const endDateSpan = cell.querySelector('[data-field="shoot_date_end"]');
+            const legacyDateSpan = cell.querySelector('[data-field="shoot_date"]');
+            
+            let startDateValue = startDateSpan ? formatDateForInput(startDateSpan.textContent) : "";
+            let endDateValue = endDateSpan ? formatDateForInput(endDateSpan.textContent) : "";
+            
+            // If no start/end dates but has legacy date
+            if (!startDateValue && !endDateValue && legacyDateSpan) {
+              const legacyDate = formatDateForInput(legacyDateSpan.textContent);
+              if (legacyDate) {
+                startDateValue = legacyDate;
+                endDateValue = legacyDate;
+              }
+            }
+            
+            cell.innerHTML = `
+              <div style="display: flex; gap: 5px; flex-direction: column;">
+                <label style="font-size: 12px;">Start Date:</label>
+                <input type="date" name="shoot_date_start" value="${startDateValue}">
+                <label style="font-size: 12px;">End Date:</label>
+                <input type="date" name="shoot_date_end" value="${endDateValue}">
+              </div>
+            `;
           } else if (fieldName === "enquiry_type") {
             // Enquiry type dropdown
             cell.innerHTML = `
@@ -1112,14 +1390,14 @@
             // Gender dropdown
             cell.innerHTML = `
                         <select name="${fieldName}">
-                            <option value="Basic" ${
-                              value === "Basic" ? "selected" : ""
+                            <option value="Boy" ${
+                              value === "Boy" ? "selected" : ""
                             }>Boy</option>
-                            <option value="Premium" ${
-                              value === "Premium" ? "selected" : ""
+                            <option value="Girl" ${
+                              value === "Girl" ? "selected" : ""
                             }>Girl</option>
-                            <option value="Deluxe" ${
-                              value === "Deluxe" ? "selected" : ""
+                            <option value="Prefer not to say" ${
+                              value === "Prefer not to say" ? "selected" : ""
                             }>Prefer not to say</option>
                         </select>
                     `;
@@ -1215,9 +1493,27 @@
         const formData = {};
         cells.forEach((cell) => {
           const fieldName = cell.dataset.field;
-          const input = cell.querySelector("input, select, textarea");
-          if (input) {
-            formData[fieldName] = input.value;
+          
+          if (fieldName === "shoot_date_range") {
+            // Handle date range fields
+            const startDateInput = cell.querySelector('input[name="shoot_date_start"]');
+            const endDateInput = cell.querySelector('input[name="shoot_date_end"]');
+            
+            if (startDateInput && startDateInput.value) {
+              formData.shoot_date_start = startDateInput.value;
+              // For backward compatibility
+              formData.shoot_date = startDateInput.value;
+            }
+            
+            if (endDateInput && endDateInput.value) {
+              formData.shoot_date_end = endDateInput.value;
+            }
+          } else {
+            // Handle other fields
+            const input = cell.querySelector("input, select, textarea");
+            if (input) {
+              formData[fieldName] = input.value;
+            }
           }
         });
 
@@ -1234,8 +1530,9 @@
             throw new Error("Failed to update booking");
           }
 
-          // Reload bookings
+          // Reload data
           await loadBookings();
+          await loadCalendarData();
           showPopup("Success", "Booking updated successfully!");
         } catch (error) {
           console.error("Error updating booking:", error);
@@ -1289,8 +1586,9 @@
                 throw new Error("Failed to delete booking");
               }
 
-              // Reload bookings
+              // Reload data
               await loadBookings();
+              await loadCalendarData();
               showPopup("Success", "Booking deleted successfully!");
             } catch (error) {
               console.error("Error deleting booking:", error);
@@ -1373,6 +1671,7 @@
 
       // Load data when page loads
       document.addEventListener("DOMContentLoaded", async function () {
+        await loadCalendarData();
         await loadEnquiries();
         await loadBookings();
         await loadGallery();
