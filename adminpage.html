@@ -1443,21 +1443,30 @@
 
           if (fieldName === "shoot_date_range") {
             // Handle date range fields
-            const startDateInput = cell.querySelector(
-              'input[name="shoot_date_start"]'
-            );
-            const endDateInput = cell.querySelector(
-              'input[name="shoot_date_end"]'
-            );
+            const startDateInput = cell.querySelector('input[name="shoot_date_start"]');
+            const endDateInput = cell.querySelector('input[name="shoot_date_end"]');
 
             if (startDateInput && startDateInput.value) {
+              // Debug the date value
+              console.log("Date debug - shoot_date_start input value:", startDateInput.value);
+              
+              // Store the date as is - don't modify it
               formData.shoot_date_start = startDateInput.value;
+              
               // For backward compatibility
               formData.shoot_date = startDateInput.value;
+              
+              console.log("Date being sent to server - shoot_date_start:", formData.shoot_date_start);
             }
 
             if (endDateInput && endDateInput.value) {
+              // Debug the date value
+              console.log("Date debug - shoot_date_end input value:", endDateInput.value);
+              
+              // Store the date as is - don't modify it
               formData.shoot_date_end = endDateInput.value;
+              
+              console.log("Date being sent to server - shoot_date_end:", formData.shoot_date_end);
             }
           } else {
             // Handle other fields
@@ -1467,6 +1476,8 @@
             }
           }
         });
+
+        console.log("Form data being sent to server:", formData);
 
         try {
           const response = await fetch(`/api/enquiries/${enquiryId}`, {
@@ -1714,26 +1725,32 @@
         cells.forEach((cell) => {
           const fieldName = cell.dataset.field;
 
-          // if (fieldName === "  => {
-          // const fieldName = cell.dataset.field;
-
           if (fieldName === "shoot_date_range") {
             // Handle date range fields
-            const startDateInput = cell.querySelector(
-              'input[name="shoot_date_start"]'
-            );
-            const endDateInput = cell.querySelector(
-              'input[name="shoot_date_end"]'
-            );
+            const startDateInput = cell.querySelector('input[name="shoot_date_start"]');
+            const endDateInput = cell.querySelector('input[name="shoot_date_end"]');
 
             if (startDateInput && startDateInput.value) {
+              // Debug the date value
+              console.log("Date debug - shoot_date_start input value:", startDateInput.value);
+              
+              // Store the date as is - don't modify it
               formData.shoot_date_start = startDateInput.value;
+              
               // For backward compatibility
               formData.shoot_date = startDateInput.value;
+              
+              console.log("Date being sent to server - shoot_date_start:", formData.shoot_date_start);
             }
 
             if (endDateInput && endDateInput.value) {
+              // Debug the date value
+              console.log("Date debug - shoot_date_end input value:", endDateInput.value);
+              
+              // Store the date as is - don't modify it
               formData.shoot_date_end = endDateInput.value;
+              
+              console.log("Date being sent to server - shoot_date_end:", formData.shoot_date_end);
             }
           } else {
             // Handle other fields
@@ -1743,6 +1760,8 @@
             }
           }
         });
+
+        console.log("Form data being sent to server:", formData);
 
         try {
           const response = await fetch(`/api/bookings/${bookingId}`, {

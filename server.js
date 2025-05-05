@@ -434,6 +434,37 @@ app.delete("/api/enquiries/:id", async (req, res) => {
   }
 });
 
+app.post("/submit-enquiry", async (req, res) => {
+  console.log("Received basic enquiry submission:");
+  console.log(req.body);
+
+  try {
+    const newEnquiry = new Enquiry({
+      name: req.body.name,
+      email: req.body.email,
+      mobile: req.body.mobile,
+      enquiry_type: req.body.enquiry_type,
+    });
+
+    const savedEnquiry = await newEnquiry.save();
+    console.log("Basic enquiry saved successfully:", savedEnquiry._id);
+
+    res.sendFile(path.join(__dirname, "success.html"));
+  } catch (error) {
+    console.error("Error saving enquiry:", error.message);
+
+    if (error.name === "ValidationError") {
+      const errorMessages = Object.values(error.errors)
+        .map((el) => el.message)
+        .join(", ");
+      console.error("Validation Errors:", errorMessages);
+      res.status(400).sendFile(path.join(__dirname, "error.html"));
+    } else {
+      res.status(500).sendFile(path.join(__dirname, "error.html"));
+    }
+  }
+});
+
 // Update booking - updated for date ranges
 app.put("/api/bookings/:id", async (req, res) => {
   try {
@@ -615,6 +646,14 @@ async function isDateRangeBlocked(startDate, endDate) {
   return { blocked: false };
 }
 
+// Helper function to create dates in UTC to avoid timezone issues
+function createUTCDate(dateString) {
+  if (!dateString) return null;
+  
+  // Use the ISO string format with 'Z' to ensure UTC
+  return new Date(dateString + 'T12:00:00Z');
+}
+
 // Submit complete enquiry (second form) - updated for date ranges
 app.post("/submit-complete-enquiry", async (req, res) => {
   console.log("Received complete enquiry submission:");
@@ -632,27 +671,45 @@ app.post("/submit-complete-enquiry", async (req, res) => {
       return res.status(400).sendFile(path.join(__dirname, "error.html"));
     }
 
-    // Fix date handling for shoot dates
+    // Fix date handling for shoot dates - UPDATED to use UTC dates
     let shootDateStart = null;
     let shootDateEnd = null;
     let shootDate = null;
 
     if (req.body.shoot_date_start) {
-      // Parse the date string and create a new Date object
-      const [year, month, day] = req.body.shoot_date_start
-        .split("-")
-        .map(Number);
-      shootDateStart = new Date(year, month - 1, day, 12, 0, 0); // Use noon to avoid timezone issues
+      // Log the original date string
+      console.log("Original shoot_date_start:", req.body.shoot_date_start);
+      
+      // Create a UTC date to avoid timezone issues
+      shootDateStart = createUTCDate(req.body.shoot_date_start);
+      
+      console.log("Parsed shootDateStart:", shootDateStart);
+      console.log("shootDateStart ISO:", shootDateStart.toISOString());
+      console.log("shootDateStart local:", shootDateStart.toString());
     }
 
     if (req.body.shoot_date_end) {
-      const [year, month, day] = req.body.shoot_date_end.split("-").map(Number);
-      shootDateEnd = new Date(year, month - 1, day, 12, 0, 0);
+      // Log the original date string
+      console.log("Original shoot_date_end:", req.body.shoot_date_end);
+      
+      // Create a UTC date to avoid timezone issues
+      shootDateEnd = createUTCDate(req.body.shoot_date_end);
+      
+      console.log("Parsed shootDateEnd:", shootDateEnd);
+      console.log("shootDateEnd ISO:", shootDateEnd.toISOString());
+      console.log("shootDateEnd local:", shootDateEnd.toString());
     }
 
     if (req.body.shoot_date) {
-      const [year, month, day] = req.body.shoot_date.split("-").map(Number);
-      shootDate = new Date(year, month - 1, day, 12, 0, 0);
+      // Log the original date string
+      console.log("Original shoot_date:", req.body.shoot_date);
+      
+      // Create a UTC date to avoid timezone issues
+      shootDate = createUTCDate(req.body.shoot_date);
+      
+      console.log("Parsed shootDate:", shootDate);
+      console.log("shootDate ISO:", shootDate.toISOString());
+      console.log("shootDate local:", shootDate.toString());
     }
 
     // Check if the selected date range overlaps with blocked dates
@@ -757,11 +814,12 @@ app.post("/submit-complete-enquiry", async (req, res) => {
       }
     }
 
-    // Handle child_dob date
+    // Handle child_dob date - UPDATED to use UTC date
     let childDob = null;
     if (req.body.child_dob) {
-      const [year, month, day] = req.body.child_dob.split("-").map(Number);
-      childDob = new Date(year, month - 1, day, 12, 0, 0);
+      console.log("Original child_dob:", req.body.child_dob);
+      childDob = createUTCDate(req.body.child_dob);
+      console.log("Parsed childDob:", childDob);
     }
 
     const newEnquiry = new Enquiry({
@@ -781,7 +839,23 @@ app.post("/submit-complete-enquiry", async (req, res) => {
       shoot_date_end: shootDateEnd || shootDate,
     });
 
+    // Log the enquiry object before saving
+    console.log("Enquiry to be saved:", {
+      shoot_date: newEnquiry.shoot_date,
+      shoot_date_start: newEnquiry.shoot_date_start,
+      shoot_date_end: newEnquiry.shoot_date_end
+    });
+
     const savedEnquiry = await newEnquiry.save();
+    
+    // Log the saved enquiry to verify dates were stored correctly
+    console.log("Saved enquiry:", {
+      id: savedEnquiry._id,
+      shoot_date: savedEnquiry.shoot_date,
+      shoot_date_start: savedEnquiry.shoot_date_start,
+      shoot_date_end: savedEnquiry.shoot_date_end
+    });
+    
     console.log("Complete enquiry saved successfully:", savedEnquiry._id);
 
     res.sendFile(path.join(__dirname, "success.html"));
