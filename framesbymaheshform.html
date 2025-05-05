@@ -434,11 +434,15 @@
           <!-- Custom Calendar -->
           <div class="custom-calendar" id="custom-calendar">
             <div class="calendar-header">
-              <button type="button" class="nav-btn" id="prev-month">&lt;</button>
+              <button type="button" class="nav-btn" id="prev-month">
+                &lt;
+              </button>
               <div class="month-display" id="month-display">
                 <span>April</span> 2023
               </div>
-              <button type="button" class="nav-btn" id="next-month">&gt;</button>
+              <button type="button" class="nav-btn" id="next-month">
+                &gt;
+              </button>
             </div>
             <div class="calendar-grid" id="weekday-header">
               <div class="weekday-header">Mo</div>
@@ -461,9 +465,13 @@
 
           <!-- Hidden inputs to store the actual date values -->
           <div class="hidden-inputs">
-            <input type="hidden" name="shoot_date_start" id="shoot_date_start">
-            <input type="hidden" name="shoot_date_end" id="shoot_date_end">
-            <input type="hidden" name="shoot_date" id="shoot_date">
+            <input
+              type="hidden"
+              name="shoot_date_start"
+              id="shoot_date_start"
+            />
+            <input type="hidden" name="shoot_date_end" id="shoot_date_end" />
+            <input type="hidden" name="shoot_date" id="shoot_date" />
           </div>
 
           <div id="date-tooltip" class="date-tooltip">
@@ -472,7 +480,8 @@
           <span id="booked-date-info" class="booked-date-indicator"></span>
         </div>
         <p id="date-info" style="font-size: 13px; color: #666; margin-top: 5px">
-          Dates that are already booked will be shown in red. Please select a start and end date for your shoot.
+          Dates that are already booked will be shown in red. Please select a
+          start and end date for your shoot.
         </p>
 
         <button type="submit" id="completeSubmitBtn" style="margin-top: 40px">
@@ -531,12 +540,12 @@
     <script>
       // Store booked dates
       let bookedDates = [];
-      
+
       // Variables for date range selection
       let startDate = null;
       let endDate = null;
       let currentMonth = new Date();
-      
+
       // Fetch booked dates when the page loads
       window.addEventListener("DOMContentLoaded", async () => {
         try {
@@ -562,73 +571,103 @@
       // Initialize custom calendar
       function initializeCalendar() {
         // Set up month navigation
-        document.getElementById('prev-month').addEventListener('click', () => {
+        document.getElementById("prev-month").addEventListener("click", () => {
           currentMonth.setMonth(currentMonth.getMonth() - 1);
           renderCalendar();
         });
-        
-        document.getElementById('next-month').addEventListener('click', () => {
+
+        document.getElementById("next-month").addEventListener("click", () => {
           currentMonth.setMonth(currentMonth.getMonth() + 1);
           renderCalendar();
         });
-        
+
         // Initial render
         renderCalendar();
       }
-      
+
       // Render the calendar for the current month
       function renderCalendar() {
-        const calendarDays = document.getElementById('calendar-days');
-        const monthDisplay = document.getElementById('month-display');
-        
+        const calendarDays = document.getElementById("calendar-days");
+        const monthDisplay = document.getElementById("month-display");
+
         // Clear previous days
-        calendarDays.innerHTML = '';
-        
+        calendarDays.innerHTML = "";
+
         // Update month display
-        const monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 
-                           'July', 'August', 'September', 'October', 'November', 'December'];
-        monthDisplay.innerHTML = `<span>${monthNames[currentMonth.getMonth()]}</span> ${currentMonth.getFullYear()}`;
-        
+        const monthNames = [
+          "January",
+          "February",
+          "March",
+          "April",
+          "May",
+          "June",
+          "July",
+          "August",
+          "September",
+          "October",
+          "November",
+          "December",
+        ];
+        monthDisplay.innerHTML = `<span>${
+          monthNames[currentMonth.getMonth()]
+        }</span> ${currentMonth.getFullYear()}`;
+
         // Get first day of month and total days
-        const firstDay = new Date(currentMonth.getFullYear(), currentMonth.getMonth(), 1);
-        const lastDay = new Date(currentMonth.getFullYear(), currentMonth.getMonth() + 1, 0);
-        
+        const firstDay = new Date(
+          currentMonth.getFullYear(),
+          currentMonth.getMonth(),
+          1
+        );
+        const lastDay = new Date(
+          currentMonth.getFullYear(),
+          currentMonth.getMonth() + 1,
+          0
+        );
+
         // Get day of week for first day (0 = Sunday, so we adjust to make Monday = 0)
         let firstDayOfWeek = firstDay.getDay() - 1;
         if (firstDayOfWeek < 0) firstDayOfWeek = 6; // Sunday becomes 6
-        
+
         // Get today's date for highlighting
         const today = new Date();
         today.setHours(0, 0, 0, 0);
-        
+
         // Add days from previous month to fill the first row
-        const prevMonthLastDay = new Date(currentMonth.getFullYear(), currentMonth.getMonth(), 0).getDate();
+        const prevMonthLastDay = new Date(
+          currentMonth.getFullYear(),
+          currentMonth.getMonth(),
+          0
+        ).getDate();
         for (let i = 0; i < firstDayOfWeek; i++) {
           const dayNum = prevMonthLastDay - firstDayOfWeek + i + 1;
-          const dayElement = createDayElement(dayNum, 'other-month');
+          const dayElement = createDayElement(dayNum, "other-month");
           calendarDays.appendChild(dayElement);
         }
-        
+
         // Add days of current month
         for (let i = 1; i <= lastDay.getDate(); i++) {
-          const currentDate = new Date(currentMonth.getFullYear(), currentMonth.getMonth(), i);
+          const currentDate = new Date(
+            currentMonth.getFullYear(),
+            currentMonth.getMonth(),
+            i
+          );
           currentDate.setHours(0, 0, 0, 0);
-          
+
           // Check if date is today
           const isToday = currentDate.getTime() === today.getTime();
-          
+
           // Check if date is booked
-          const dateString = currentDate.toISOString().split('T')[0];
+          const dateString = currentDate.toISOString().split("T")[0];
           const isBooked = bookedDates.includes(dateString);
-          
+
           // Check if date is in the past
           const isPast = currentDate < today;
-          
+
           // Check if date is in selected range
           let isInRange = false;
           let isRangeStart = false;
           let isRangeEnd = false;
-          
+
           if (startDate && endDate) {
             isInRange = currentDate >= startDate && currentDate <= endDate;
             isRangeStart = currentDate.getTime() === startDate.getTime();
@@ -636,45 +675,45 @@
           } else if (startDate) {
             isRangeStart = currentDate.getTime() === startDate.getTime();
           }
-          
+
           // Create classes for the day
           let classes = [];
-          if (isToday) classes.push('today');
-          if (isBooked || isPast) classes.push('disabled');
-          if (isBooked) classes.push('booked');
-          if (isInRange) classes.push('range');
-          if (isRangeStart) classes.push('range-start');
-          if (isRangeEnd) classes.push('range-end');
-          
-          const dayElement = createDayElement(i, classes.join(' '));
-          
+          if (isToday) classes.push("today");
+          if (isBooked || isPast) classes.push("disabled");
+          if (isBooked) classes.push("booked");
+          if (isInRange) classes.push("range");
+          if (isRangeStart) classes.push("range-start");
+          if (isRangeEnd) classes.push("range-end");
+
+          const dayElement = createDayElement(i, classes.join(" "));
+
           // Add click event for date selection
           if (!isBooked && !isPast) {
-            dayElement.addEventListener('click', () => selectDate(currentDate));
+            dayElement.addEventListener("click", () => selectDate(currentDate));
           }
-          
+
           calendarDays.appendChild(dayElement);
         }
-        
+
         // Add days from next month to fill the last row
         const totalDaysDisplayed = firstDayOfWeek + lastDay.getDate();
         const remainingCells = 7 - (totalDaysDisplayed % 7);
         if (remainingCells < 7) {
           for (let i = 1; i <= remainingCells; i++) {
-            const dayElement = createDayElement(i, 'other-month');
+            const dayElement = createDayElement(i, "other-month");
             calendarDays.appendChild(dayElement);
           }
         }
       }
-      
+
       // Create a day element for the calendar
       function createDayElement(dayNum, classes) {
-        const dayElement = document.createElement('div');
+        const dayElement = document.createElement("div");
         dayElement.className = `calendar-day ${classes}`;
         dayElement.textContent = dayNum;
         return dayElement;
       }
-      
+
       // Handle date selection
       function selectDate(date) {
         if (!startDate || (startDate && endDate) || date < startDate) {
@@ -685,64 +724,64 @@
           // Complete the selection
           endDate = date;
         }
-        
+
         // Update hidden inputs
         updateDateInputs();
-        
+
         // Update display
         renderCalendar();
         updateDateDisplay();
       }
-      
+
       // Update the date display
       function updateDateDisplay() {
-        const startDisplay = document.getElementById('start-date-display');
-        const endDisplay = document.getElementById('end-date-display');
-        
+        const startDisplay = document.getElementById("start-date-display");
+        const endDisplay = document.getElementById("end-date-display");
+
         if (startDate) {
           startDisplay.textContent = formatDisplayDate(startDate);
         } else {
-          startDisplay.textContent = 'Not selected';
+          startDisplay.textContent = "Not selected";
         }
-        
+
         if (endDate) {
           endDisplay.textContent = formatDisplayDate(endDate);
         } else {
-          endDisplay.textContent = 'Not selected';
+          endDisplay.textContent = "Not selected";
         }
       }
-      
+
       // Update hidden date inputs
       function updateDateInputs() {
-        const startInput = document.getElementById('shoot_date_start');
-        const endInput = document.getElementById('shoot_date_end');
-        const legacyInput = document.getElementById('shoot_date');
-        
+        const startInput = document.getElementById("shoot_date_start");
+        const endInput = document.getElementById("shoot_date_end");
+        const legacyInput = document.getElementById("shoot_date");
+
         if (startDate) {
           startInput.value = formatInputDate(startDate);
           // For backward compatibility
           legacyInput.value = formatInputDate(startDate);
         } else {
-          startInput.value = '';
-          legacyInput.value = '';
+          startInput.value = "";
+          legacyInput.value = "";
         }
-        
+
         if (endDate) {
           endInput.value = formatInputDate(endDate);
         } else {
-          endInput.value = '';
+          endInput.value = "";
         }
       }
-      
+
       // Format date for display (e.g., "Apr 15, 2023")
       function formatDisplayDate(date) {
-        const options = { month: 'short', day: 'numeric', year: 'numeric' };
-        return date.toLocaleDateString('en-US', options);
+        const options = { month: "short", day: "numeric", year: "numeric" };
+        return date.toLocaleDateString("en-US", options);
       }
-      
+
       // Format date for input (YYYY-MM-DD)
       function formatInputDate(date) {
-        return date.toISOString().split('T')[0];
+        return date.toISOString().split("T")[0];
       }
 
       // Show custom popup
@@ -799,13 +838,13 @@
             document.getElementById("basicInfoMissing").style.display = "block";
             return;
           }
-          
+
           // Check if date range is selected
           if (!startDate) {
             showPopup("Please select a start date for your shoot.");
             return;
           }
-          
+
           if (!endDate) {
             showPopup("Please select an end date for your shoot.");
             return;
@@ -826,7 +865,7 @@
               document.getElementById("preferred_package").value,
             shoot_date: document.getElementById("shoot_date").value,
             shoot_date_start: document.getElementById("shoot_date_start").value,
-            shoot_date_end: document.getElementById("shoot_date_end").value
+            shoot_date_end: document.getElementById("shoot_date_end").value,
           };
 
           // Submit combined data to server
@@ -837,12 +876,22 @@
             },
             body: JSON.stringify(combinedData),
           })
-            .then((response) => {
+            .then(async (response) => {
               if (response.ok) {
                 window.location.href = "/success.html";
               } else {
-                // If there's any other error
-                window.location.href = "/error.html";
+                // Check if it's a date conflict error
+                if (response.status === 409) {
+                  const errorData = await response.json();
+                  showPopup(
+                    "Date Unavailable",
+                    errorData.message ||
+                      "The selected date is already booked. Please choose another date."
+                  );
+                } else {
+                  // If there's any other error
+                  window.location.href = "/error.html";
+                }
               }
             })
             .catch((error) => {

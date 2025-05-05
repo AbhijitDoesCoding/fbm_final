@@ -102,10 +102,19 @@ const bookingSchema = new mongoose.Schema({
   created_at: { type: Date, default: Date.now },
 });
 
+// Blocked dates schema
+const blockedDateSchema = new mongoose.Schema({
+  start_date: { type: Date, required: true },
+  end_date: { type: Date, required: true },
+  reason: { type: String, default: "Blocked by admin" },
+  created_at: { type: Date, default: Date.now },
+});
+
 // Models
 const Enquiry = mongoose.model("Enquiry", enquirySchema);
 const Image = mongoose.model("Image", imageSchema);
 const Booking = mongoose.model("Booking", bookingSchema);
+const BlockedDate = mongoose.model("BlockedDate", blockedDateSchema);
 
 // Middleware
 app.use(express.urlencoded({ extended: true }));
@@ -150,19 +159,22 @@ app.get("/api/bookings", async (req, res) => {
   }
 });
 
-// Get booked dates - updated to handle date ranges
+// Get booked dates - updated to handle date ranges and blocked dates
 app.get("/api/booked-dates", async (req, res) => {
   try {
     // Get all bookings with date information
     const bookings = await Booking.find({
       $or: [
         { shoot_date: { $exists: true, $ne: null } },
-        { shoot_date_start: { $exists: true, $ne: null } }
-      ]
+        { shoot_date_start: { $exists: true, $ne: null } },
+      ],
     });
 
+    // Get all blocked dates
+    const blockedDates = await BlockedDate.find();
+
     // Array to store all booked dates
-    let bookedDates = [];
+    const bookedDates = [];
 
     // Process each booking
     bookings.forEach((booking) => {
@@ -171,20 +183,43 @@ app.get("/api/booked-dates", async (req, res) => {
         // Generate all dates in the range
         const start = new Date(booking.shoot_date_start);
         const end = new Date(booking.shoot_date_end);
-        
+
         // Set time to beginning of day for consistent comparison
         start.setHours(0, 0, 0, 0);
         end.setHours(0, 0, 0, 0);
-        
+
         // Loop through each day in the range
-        for (let day = new Date(start); day <= end; day.setDate(day.getDate() + 1)) {
+        for (
+          let day = new Date(start);
+          day <= end;
+          day.setDate(day.getDate() + 1)
+        ) {
           bookedDates.push(new Date(day).toISOString().split("T")[0]);
         }
-      } 
+      }
       // If it has only the legacy single date
       else if (booking.shoot_date) {
         const date = new Date(booking.shoot_date);
         bookedDates.push(date.toISOString().split("T")[0]);
+      }
+    });
+
+    // Process each blocked date range
+    blockedDates.forEach((blockedDate) => {
+      const start = new Date(blockedDate.start_date);
+      const end = new Date(blockedDate.end_date);
+
+      // Set time to beginning of day for consistent comparison
+      start.setHours(0, 0, 0, 0);
+      end.setHours(0, 0, 0, 0);
+
+      // Loop through each day in the range
+      for (
+        let day = new Date(start);
+        day <= end;
+        day.setDate(day.getDate() + 1)
+      ) {
+        bookedDates.push(new Date(day).toISOString().split("T")[0]);
       }
     });
 
@@ -320,13 +355,13 @@ app.put("/api/enquiries/:id", async (req, res) => {
     // Convert date strings to Date objects
     if (updateData.child_dob)
       updateData.child_dob = new Date(updateData.child_dob);
-    
+
     // Handle date ranges
     if (updateData.shoot_date_start)
       updateData.shoot_date_start = new Date(updateData.shoot_date_start);
     if (updateData.shoot_date_end)
       updateData.shoot_date_end = new Date(updateData.shoot_date_end);
-    
+
     // For backward compatibility
     if (updateData.shoot_date)
       updateData.shoot_date = new Date(updateData.shoot_date);
@@ -352,6 +387,28 @@ app.put("/api/enquiries/:id", async (req, res) => {
   }
 });
 
+// Delete enquiry
+app.delete("/api/enquiries/:id", async (req, res) => {
+  try {
+    const enquiry = await Enquiry.findById(req.params.id);
+
+    if (!enquiry) {
+      return res.status(404).json({ error: "Enquiry not found" });
+    }
+
+    // Delete the enquiry
+    await Enquiry.findByIdAndDelete(req.params.id);
+
+    res.json({
+      success: true,
+      message: "Enquiry deleted successfully",
+    });
+  } catch (error) {
+    console.error("Error deleting enquiry:", error);
+    res.status(500).json({ error: "Failed to delete enquiry" });
+  }
+});
+
 // Update booking - updated for date ranges
 app.put("/api/bookings/:id", async (req, res) => {
   try {
@@ -361,13 +418,13 @@ app.put("/api/bookings/:id", async (req, res) => {
     // Convert date strings to Date objects
     if (updateData.child_dob)
       updateData.child_dob = new Date(updateData.child_dob);
-    
+
     // Handle date ranges
     if (updateData.shoot_date_start)
       updateData.shoot_date_start = new Date(updateData.shoot_date_start);
     if (updateData.shoot_date_end)
       updateData.shoot_date_end = new Date(updateData.shoot_date_end);
-    
+
     // For backward compatibility
     if (updateData.shoot_date)
       updateData.shoot_date = new Date(updateData.shoot_date);
@@ -412,6 +469,36 @@ app.delete("/api/bookings/:id", async (req, res) => {
   } catch (error) {
     console.error("Error deleting booking:", error);
     res.status(500).json({ error: "Failed to delete booking" });
+  }
+});
+
+// Block dates
+app.post("/api/block-dates", async (req, res) => {
+  try {
+    const { start_date, end_date, reason } = req.body;
+
+    if (!start_date || !end_date) {
+      return res
+        .status(400)
+        .json({ error: "Start date and end date are required" });
+    }
+
+    const newBlockedDate = new BlockedDate({
+      start_date: new Date(start_date),
+      end_date: new Date(end_date),
+      reason: reason || "Blocked by admin",
+    });
+
+    const savedBlockedDate = await newBlockedDate.save();
+
+    res.json({
+      success: true,
+      message: "Dates blocked successfully",
+      blockedDate: savedBlockedDate,
+    });
+  } catch (error) {
+    console.error("Error blocking dates:", error);
+    res.status(500).json({ error: "Failed to block dates" });
   }
 });
 
@@ -469,10 +556,10 @@ app.post("/submit-complete-enquiry", async (req, res) => {
     if (req.body.shoot_date_start && req.body.shoot_date_end) {
       const startDate = new Date(req.body.shoot_date_start);
       const endDate = new Date(req.body.shoot_date_end);
-      
-      startDate.setHours(0, 0, 0, 0);
-      endDate.setHours(23, 59, 59, 999);
-
+      console.log("Start Date:", startDate, "End Date:", endDate);
+      startDate.setHours(5, 31, 11, 0);
+      endDate.setHours(23, 59, 59, 0);
+      console.log("Start Date:", startDate, "End Date:", endDate);
       // Check bookings for conflicts with the selected date range
       const existingBooking = await Booking.findOne({
         $or: [
@@ -480,33 +567,40 @@ app.post("/submit-complete-enquiry", async (req, res) => {
           {
             $and: [
               { shoot_date_start: { $lte: startDate } },
-              { shoot_date_end: { $gte: startDate } }
-            ]
+              { shoot_date_end: { $gte: startDate } },
+            ],
           },
           // Check if end date falls within an existing booking
           {
             $and: [
               { shoot_date_start: { $lte: endDate } },
-              { shoot_date_end: { $gte: endDate } }
-            ]
+              { shoot_date_end: { $gte: endDate } },
+            ],
           },
           // Check if booking completely contains the new range
           {
             $and: [
               { shoot_date_start: { $gte: startDate } },
-              { shoot_date_end: { $lte: endDate } }
-            ]
+              { shoot_date_end: { $lte: endDate } },
+            ],
           },
           // Check against legacy single date
-          { shoot_date: { $gte: startDate, $lte: endDate } }
-        ]
+          { shoot_date: { $gte: startDate, $lte: endDate } },
+        ],
       });
 
       if (existingBooking) {
-        console.error("Date range already booked:", req.body.shoot_date_start, "to", req.body.shoot_date_end);
+        console.error(
+          "Date range already booked:",
+          req.body.shoot_date_start,
+          "to",
+          req.body.shoot_date_end
+        );
+        console.log("Start Date:", startDate, "End Date:", endDate);
         return res.status(409).json({
           error: "Date range already booked",
-          message: "One or more dates in your selected range are already booked. Please choose another date range.",
+          message:
+            "One or more dates in your selected range are already booked. Please choose another date range.",
         });
       }
     } else if (req.body.shoot_date) {
@@ -528,17 +622,18 @@ app.post("/submit-complete-enquiry", async (req, res) => {
           {
             $and: [
               { shoot_date_start: { $lte: dateEnd } },
-              { shoot_date_end: { $gte: dateStart } }
-            ]
-          }
-        ]
+              { shoot_date_end: { $gte: dateStart } },
+            ],
+          },
+        ],
       });
 
       if (existingBooking) {
         console.error("Date already booked:", req.body.shoot_date);
         return res.status(409).json({
           error: "Date already booked",
-          message: "The selected date is already booked. Please choose another date.",
+          message:
+            "The selected date is already booked. Please choose another date.",
         });
       }
     }
@@ -579,20 +674,22 @@ app.post("/submit-complete-enquiry", async (req, res) => {
   }
 });
 
-
 app.get("/api/calendar-data", async (req, res) => {
   try {
     // Get all bookings except those with refunded status
     const bookings = await Booking.find({
-      payment_status: { $ne: "Refunded" }
+      payment_status: { $ne: "Refunded" },
     });
-    
+
     // Get all enquiries
     const enquiries = await Enquiry.find();
-    
+
+    // Get all blocked dates
+    const blockedDates = await BlockedDate.find();
+
     // Format the data for calendar visualization
     const calendarData = {
-      bookings: bookings.map(booking => ({
+      bookings: bookings.map((booking) => ({
         id: booking._id,
         name: booking.name,
         email: booking.email,
@@ -604,9 +701,9 @@ app.get("/api/calendar-data", async (req, res) => {
         shoot_date_start: booking.shoot_date_start,
         shoot_date_end: booking.shoot_date_end,
         preferred_package: booking.preferred_package || "N/A",
-        type: "booking"
+        type: "booking",
       })),
-      enquiries: enquiries.map(enquiry => ({
+      enquiries: enquiries.map((enquiry) => ({
         id: enquiry._id,
         name: enquiry.name,
         email: enquiry.email,
@@ -617,10 +714,18 @@ app.get("/api/calendar-data", async (req, res) => {
         shoot_date_end: enquiry.shoot_date_end,
         preferred_package: enquiry.preferred_package || "N/A",
         submissionDate: enquiry.submissionDate,
-        type: "enquiry"
-      }))
+        type: "enquiry",
+      })),
+      blockedDates: blockedDates.map((blockedDate) => ({
+        id: blockedDate._id,
+        start_date: blockedDate.start_date,
+        end_date: blockedDate.end_date,
+        reason: blockedDate.reason,
+        created_at: blockedDate.created_at,
+        type: "blocked",
+      })),
     };
-    
+
     res.json(calendarData);
   } catch (error) {
     console.error("Error fetching calendar data:", error);
