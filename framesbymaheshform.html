@@ -317,6 +317,7 @@
         action="/submit-enquiry"
         method="POST"
         class="p4080 form"
+        onsubmit="event.preventDefault(); showBasicFormSuccess(); return false;"
       >
         <h2>About You</h2>
         <label for="name">Your Name</label>
@@ -355,6 +356,20 @@
           <option value="Family Portraits">Family Portraits</option>
         </select>
 
+        <div
+          id="basicFormSuccess"
+          style="
+            display: none;
+            background-color: #e8f5e9;
+            color: #2e7d32;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 20px 0;
+            text-align: center;
+          "
+        >
+          About you details submitted, scroll down to fill baby's details
+        </div>
         <button type="submit" style="margin-top: 20px; margin-bottom: 30px">
           Submit Current Details
         </button>
