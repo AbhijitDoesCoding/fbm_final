@@ -311,6 +311,14 @@
         display: none;
       }
     </style>
+    <header class="p4060 flex alignmid">
+      <div class="logo">
+        <div class="logo1"></div>
+        <div class="logo2 flex">
+          <a href="/" class="fbm_mainpage"><h1>FRAMES BY MAHESH</h1></a>
+        </div>
+      </div>
+    </header>
     <main class="p4060">
       <form
         id="basicForm"
@@ -476,6 +484,14 @@
           Dates that are already booked will be shown in red. Please select a
           start and end date for your shoot.
         </p>
+
+        <label for="preferred_timeslot">Preferred Time-Slot</label>
+        <select name="preferred_timeslot" id="preferred_timeslot">
+          <option value="" selected disabled>Select Here</option>
+          <option value="Morning">Morning</option>
+          <option value="Afternoon">Afternoon</option>
+          <option value="Evening">Evening</option>
+        </select>
 
         <button type="submit" id="completeSubmitBtn" style="margin-top: 40px">
           Submit Full Enquiry
