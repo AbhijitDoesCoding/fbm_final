@@ -260,15 +260,10 @@ section h2 {
 .about {
   padding: 40px 60px;
   background: linear-gradient(
-      to bottom,
-      white 0%,
-      rgba(255, 255, 255, 0.7) 6%,
-      rgba(255, 255, 255, 0) 30%,
-      rgba(255, 255, 255, 0) 70%,
-      rgba(255, 255, 255, 0.7) 94%,
-      white 100%
-    ),
-    linear-gradient(to right, #abddff, #ffac97);
+    to right,
+    #abddff,
+    #ffac97
+  ); /* original gradient */
 }
 
 .about div {
@@ -313,7 +308,6 @@ section h2 {
 
   line-height: 1.5;
 }
-
 
 footer {
   background: black;
