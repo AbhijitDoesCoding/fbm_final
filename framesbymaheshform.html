@@ -311,17 +311,12 @@
         display: none;
       }
     </style>
-     <header class="p4060 flex alignmid">
+    <header class="p4060 flex alignmid">
       <div class="logo">
         <div class="logo1"></div>
         <div class="logo2 flex">
-          <a href="/"><h1>FRAMES BY MAHESH</h1></a>
+          <a href="/" class="fbm_mainpage"><h1>FRAMES BY MAHESH</h1></a>
         </div>
-        <h2>Welcome!</h2>
-        <p class="headerp">Turning Little Smiles into Lifelong Memories</p>
-        <a href="framesbymaheshform.html"
-          ><button class="bookheader">Book Now</button></a
-        >
       </div>
     </header>
     <main class="p4060">
@@ -480,6 +475,16 @@
           Dates that are already booked will be shown in red. Please select a
           start and end date for your shoot.
         </p>
+
+        <label for="preferred_timeslot">Preferred Time-Slot</label>
+        <select name="preferred_timeslot" id="preferred_timeslot">
+          <option value="" selected disabled>
+            Select Here
+          </option>
+          <option value="Morning">Morning</option>
+          <option value="Afternoon">Afternoon</option>
+          <option value="Evening">Evening</option>
+        </select>
     
         <button type="submit" id="completeSubmitBtn" style="margin-top: 40px">
           Submit Full Enquiry
