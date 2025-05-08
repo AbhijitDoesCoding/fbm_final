@@ -28,12 +28,12 @@
         visibility: hidden;
         transition: opacity 0.3s, visibility 0.3s;
       }
-
+    
       .popup-overlay.active {
         opacity: 1;
         visibility: visible;
       }
-
+    
       .popup-content {
         background-color: white;
         padding: 25px;
@@ -46,11 +46,11 @@
         transform: translateY(-20px);
         transition: transform 0.3s;
       }
-
+    
       .popup-overlay.active .popup-content {
         transform: translateY(0);
       }
-
+    
       .popup-close {
         position: absolute;
         top: 10px;
@@ -62,19 +62,19 @@
         border: none;
         padding: 0;
       }
-
+    
       .popup-title {
         color: #ff6b6b;
         margin-top: 0;
         margin-bottom: 15px;
         font-size: 1.2rem;
       }
-
+    
       .popup-message {
         margin-bottom: 20px;
         line-height: 1.5;
       }
-
+    
       .popup-button {
         background-color: #ff6b6b;
         color: white;
@@ -85,16 +85,16 @@
         font-size: 14px;
         transition: background-color 0.3s;
       }
-
+    
       .popup-button:hover {
         background-color: #ff5252;
       }
-
+    
       /* Style for the date picker */
       .date-picker-container {
         position: relative;
       }
-
+    
       /* Style for booked date indicator */
       .booked-date-indicator {
         display: inline-block;
@@ -102,12 +102,12 @@
         font-size: 12px;
         color: #f44336;
       }
-
+    
       /* Custom date picker styling */
       input[type="date"] {
         position: relative;
       }
-
+    
       /* Tooltip for booked dates */
       .date-tooltip {
         position: absolute;
@@ -121,7 +121,7 @@
         display: none;
         z-index: 100;
       }
-
+    
       .date-tooltip::after {
         content: "";
         position: absolute;
@@ -131,7 +131,7 @@
         border-style: solid;
         border-color: #f44336 transparent transparent transparent;
       }
-
+    
       /* Custom calendar styles */
       .custom-calendar {
         width: 100%;
@@ -142,7 +142,7 @@
         overflow: hidden;
         margin-bottom: 20px;
       }
-
+    
       .calendar-header {
         display: flex;
         justify-content: space-between;
@@ -151,14 +151,14 @@
         background-color: #fff;
         border-bottom: 1px solid #eee;
       }
-
+    
       .month-nav {
         display: flex;
         align-items: center;
         justify-content: center;
         flex-grow: 1;
       }
-
+    
       .month-display {
         font-weight: bold;
         font-size: 18px;
@@ -166,11 +166,11 @@
         text-align: center;
         min-width: 150px;
       }
-
+    
       .month-display span {
         color: #ff6b6b;
       }
-
+    
       .nav-btn {
         background: none;
         border: none;
@@ -184,17 +184,17 @@
         border-radius: 50%;
         color: #333;
       }
-
+    
       .nav-btn:hover {
         background-color: #f0f0f0;
       }
-
+    
       .calendar-grid {
         display: grid;
         grid-template-columns: repeat(7, 1fr);
         padding: 10px;
       }
-
+    
       .weekday-header {
         text-align: center;
         font-weight: 600;
@@ -202,7 +202,7 @@
         padding: 10px 0;
         font-size: 14px;
       }
-
+    
       .calendar-day {
         aspect-ratio: 1;
         display: flex;
@@ -215,53 +215,53 @@
         position: relative;
         transition: all 0.2s;
       }
-
+    
       .calendar-day:hover:not(.disabled):not(.other-month):not(.selected) {
         background-color: #f0f0f0;
       }
-
+    
       .calendar-day.today {
         font-weight: bold;
         border: 2px solid #ff6b6b;
       }
-
+    
       .calendar-day.selected {
         background-color: #ff6b6b;
         color: white;
       }
-
+    
       .calendar-day.range {
         background-color: #ffeeee;
         border-radius: 0;
       }
-
+    
       .calendar-day.range-start {
         background-color: #ff6b6b;
         color: white;
         border-top-left-radius: 50%;
         border-bottom-left-radius: 50%;
       }
-
+    
       .calendar-day.range-end {
         background-color: #ff6b6b;
         color: white;
         border-top-right-radius: 50%;
         border-bottom-right-radius: 50%;
       }
-
+    
       .calendar-day.disabled {
         color: #ccc;
         cursor: not-allowed;
         background-color: #f9f9f9;
       }
-
+    
       .calendar-day.booked {
         background-color: #ffeeee;
         color: #ff6b6b;
         cursor: not-allowed;
         position: relative;
       }
-
+    
       .calendar-day.booked::after {
         content: "×";
         position: absolute;
@@ -270,29 +270,29 @@
         left: 50%;
         transform: translate(-50%, -50%);
       }
-
+    
       .calendar-day.other-month {
         color: #aaa;
       }
-
+    
       .date-range-inputs {
         display: flex;
         gap: 10px;
         margin-bottom: 15px;
       }
-
+    
       .date-range-inputs input {
         flex: 1;
         padding: 8px;
         border: 1px solid #ddd;
         border-radius: 4px;
       }
-
+    
       .date-range-inputs input:focus {
         border-color: #ff6b6b;
         outline: none;
       }
-
+    
       .date-range-display {
         margin-top: 10px;
         padding: 10px;
@@ -302,11 +302,11 @@
         display: flex;
         justify-content: space-between;
       }
-
+    
       .date-range-display span {
         font-weight: bold;
       }
-
+    
       .hidden-inputs {
         display: none;
       }
@@ -336,16 +336,7 @@
           placeholder="Your Name Here"
           required
         />
-
-        <label for="email">Your Email</label>
-        <input
-          type="email"
-          name="email"
-          id="email"
-          placeholder="Your Email Here"
-          required
-        />
-
+        
         <label for="mobile">Your Phone Number</label>
         <input
           type="tel"
@@ -354,7 +345,7 @@
           placeholder="Your Number Here"
           required
         />
-
+    
         <label for="enquiry_type">Enquiry Type</label>
         <select name="enquiry_type" id="enquiry_type" required>
           <option value="" disabled selected>Select Here</option>
@@ -363,19 +354,8 @@
           <option value="Cake Smash">Cake Smash</option>
           <option value="Family Portraits">Family Portraits</option>
         </select>
-
-        <div
-          id="basicFormSuccess"
-          style="
-            display: none;
-            background-color: #e8f5e9;
-            color: #2e7d32;
-            padding: 15px;
-            border-radius: 4px;
-            margin: 20px 0;
-            text-align: center;
-          "
-        >
+        
+        <div id="basicFormSuccess" style="display: none; background-color: #e8f5e9; color: #2e7d32; padding: 15px; border-radius: 4px; margin: 20px 0; text-align: center;">
           About you details submitted, scroll down to fill baby's details
         </div>
         <button type="submit" style="margin-top: 20px; margin-bottom: 30px">
@@ -383,13 +363,14 @@
         </button>
       </form>
 
+
       <form id="completeForm" class="p4080 form">
         <h2 style="margin-top: 20px">About Your Baby</h2>
         <p class="nomargintop">
           Please share the following information about your child so we can
           better suit your needs
         </p>
-
+    
         <label for="child_dob">Baby's Date of Birth</label>
         <input
           type="date"
@@ -398,7 +379,7 @@
           required
           onchange="calculateAge(this.value)"
         />
-
+    
         <label for="child_weight_kg">Baby's Weight (kg)</label>
         <input
           type="number"
@@ -409,31 +390,27 @@
           max="25"
           required
         />
-
+    
         <label for="gender">Gender</label>
         <select name="gender" id="gender" required>
           <option value="" selected disabled>Gender of your baby..</option>
           <option value="Baby">Boy</option>
           <option value="Girl">Girl</option>
-          <option value="Prefer not to say">Prefer not to say</option>
         </select>
-
-        <label for="address">Exact Address & Location</label>
+    
+        <label for="address">Address & Location</label>
         <textarea name="address" id="address" rows="3" required></textarea>
-
-        <label for="allergies">Allergies Information (if any)</label>
-        <textarea name="allergies" id="allergies" rows="2"></textarea>
-
+        
         <label for="preferred_package">Preferred Package</label>
         <select name="preferred_package" id="preferred_package">
           <option value="" selected disabled>
-            Select Package (Optional)...
+            Select Package.
           </option>
           <option value="Basic">Basic</option>
           <option value="Premium">Premium</option>
           <option value="Deluxe">Deluxe</option>
         </select>
-
+    
         <label>Preferred Shoot Date Range</label>
         <div class="date-picker-container">
           <div class="custom-calendar" id="custom-calendar">
@@ -457,14 +434,15 @@
               <div class="weekday-header">Sa</div>
               <div class="weekday-header">Su</div>
             </div>
-            <div class="calendar-grid" id="calendar-days"></div>
+            <div class="calendar-grid" id="calendar-days">
+              </div>
           </div>
-
+    
           <div class="date-range-display">
             <div>Start: <span id="start-date-display">Not selected</span></div>
             <div>End: <span id="end-date-display">Not selected</span></div>
           </div>
-
+    
           <div class="hidden-inputs">
             <input
               type="hidden"
@@ -474,7 +452,7 @@
             <input type="hidden" name="shoot_date_end" id="shoot_date_end" />
             <input type="hidden" name="shoot_date" id="shoot_date" />
           </div>
-
+    
           <div id="date-tooltip" class="date-tooltip">
             This date is already booked
           </div>
@@ -487,12 +465,14 @@
 
         <label for="preferred_timeslot">Preferred Time-Slot</label>
         <select name="preferred_timeslot" id="preferred_timeslot">
-          <option value="" selected disabled>Select Here</option>
+          <option value="" selected disabled>
+            Select Here
+          </option>
           <option value="Morning">Morning</option>
           <option value="Afternoon">Afternoon</option>
           <option value="Evening">Evening</option>
         </select>
-
+    
         <button type="submit" id="completeSubmitBtn" style="margin-top: 40px">
           Submit Full Enquiry
         </button>
@@ -505,7 +485,7 @@
         </p>
       </form>
     </main>
-
+    
     <div class="popup-overlay" id="customPopup">
       <div class="popup-content">
         <button class="popup-close" onclick="closePopup()">&times;</button>
@@ -516,14 +496,14 @@
         <button class="popup-button" onclick="closePopup()">OK</button>
       </div>
     </div>
-
+    
     <footer class="p4060 footer-icons">
       <p>Frames By Mahesh</p>
       <div class="social-icons">
         <a href="https://www.instagram.com/framesby_mahesh/" target="_blank">
           <img src="images/instagram.png" alt="Instagram" class="social-icon" />
         </a>
-        <a href="https://wa.me/917276725759" target="_blank">
+        <a href="https://wa.me/919876543210" target="_blank">
           <img src="images/whatsapp.png" alt="WhatsApp" class="social-icon" />
         </a>
         <a
@@ -540,7 +520,7 @@
         </a>
       </div>
     </footer>
-
+    
     <script
       data-cfasync="false"
       src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"
@@ -548,23 +528,23 @@
     <script>
       // Store booked dates
       let bookedDates = [];
-
+    
       // Variables for date range selection
       let startDate = null;
       let endDate = null;
       let currentMonth = new Date();
-
+    
       // Fetch booked dates when the page loads
       window.addEventListener("DOMContentLoaded", async () => {
         try {
           const response = await fetch("/api/booked-dates");
           if (response.ok) {
             bookedDates = await response.json();
-
+    
             // Set min date to today
             const today = new Date().toISOString().split("T")[0];
             document.getElementById("child_dob").max = today;
-
+    
             // Initialize custom calendar
             initializeCalendar();
           } else {
@@ -574,7 +554,7 @@
           console.error("Error fetching booked dates:", error);
         }
       });
-
+    
       // Initialize custom calendar
       function initializeCalendar() {
         // Set up month navigation
@@ -582,24 +562,24 @@
           currentMonth.setMonth(currentMonth.getMonth() - 1);
           renderCalendar();
         });
-
+    
         document.getElementById("next-month").addEventListener("click", () => {
           currentMonth.setMonth(currentMonth.getMonth() + 1);
           renderCalendar();
         });
-
+    
         // Initial render
         renderCalendar();
       }
-
+    
       // Render the calendar for the current month
       function renderCalendar() {
         const calendarDays = document.getElementById("calendar-days");
         const monthDisplay = document.getElementById("month-display");
-
+    
         // Clear previous days
         calendarDays.innerHTML = "";
-
+    
         // Update month display
         const monthNames = [
           "January",
@@ -618,7 +598,7 @@
         monthDisplay.innerHTML = `<span>${
           monthNames[currentMonth.getMonth()]
         }</span> ${currentMonth.getFullYear()}`;
-
+    
         // Get first day of month and total days
         const firstDay = new Date(
           currentMonth.getFullYear(),
@@ -630,15 +610,15 @@
           currentMonth.getMonth() + 1,
           0
         );
-
+    
         // Get day of week for first day (0 = Sunday, so we adjust to make Monday = 0)
         let firstDayOfWeek = firstDay.getDay() - 1;
         if (firstDayOfWeek < 0) firstDayOfWeek = 6; // Sunday becomes 6
-
+    
         // Get today's date for highlighting
         const today = new Date();
         today.setHours(0, 0, 0, 0);
-
+    
         // Add days from previous month to fill the first row
         const prevMonthLastDay = new Date(
           currentMonth.getFullYear(),
@@ -650,7 +630,7 @@
           const dayElement = createDayElement(dayNum, "other-month");
           calendarDays.appendChild(dayElement);
         }
-
+    
         // Add days of current month
         for (let i = 1; i <= lastDay.getDate(); i++) {
           const currentDate = new Date(
@@ -659,22 +639,22 @@
             i
           );
           currentDate.setHours(0, 0, 0, 0);
-
+    
           // Check if date is today
           const isToday = currentDate.getTime() === today.getTime();
-
+    
           // Check if date is booked
           const dateString = currentDate.toISOString().split("T")[0];
           const isBooked = bookedDates.includes(dateString);
-
+    
           // Check if date is in the past
           const isPast = currentDate < today;
-
+    
           // Check if date is in selected range
           let isInRange = false;
           let isRangeStart = false;
           let isRangeEnd = false;
-
+    
           if (startDate && endDate) {
             isInRange = currentDate >= startDate && currentDate <= endDate;
             isRangeStart = currentDate.getTime() === startDate.getTime();
@@ -682,7 +662,7 @@
           } else if (startDate) {
             isRangeStart = currentDate.getTime() === startDate.getTime();
           }
-
+    
           // Create classes for the day
           let classes = [];
           if (isToday) classes.push("today");
@@ -691,17 +671,17 @@
           if (isInRange) classes.push("range");
           if (isRangeStart) classes.push("range-start");
           if (isRangeEnd) classes.push("range-end");
-
+    
           const dayElement = createDayElement(i, classes.join(" "));
-
+    
           // Add click event for date selection
           if (!isBooked && !isPast) {
             dayElement.addEventListener("click", () => selectDate(currentDate));
           }
-
+    
           calendarDays.appendChild(dayElement);
         }
-
+    
         // Add days from next month to fill the last row
         const totalDaysDisplayed = firstDayOfWeek + lastDay.getDate();
         const remainingCells = 7 - (totalDaysDisplayed % 7);
@@ -712,7 +692,7 @@
           }
         }
       }
-
+    
       // Create a day element for the calendar
       function createDayElement(dayNum, classes) {
         const dayElement = document.createElement("div");
@@ -720,7 +700,7 @@
         dayElement.textContent = dayNum;
         return dayElement;
       }
-
+    
       // Handle date selection
       function selectDate(date) {
         if (!startDate || (startDate && endDate) || date < startDate) {
@@ -731,27 +711,27 @@
           // Complete the selection
           endDate = date;
         }
-
+    
         // Update hidden inputs
         updateDateInputs();
-
+    
         // Update display
         renderCalendar();
         updateDateDisplay();
       }
-
+    
       // Update the date display
       function updateDateDisplay() {
         const startDisplay = document.getElementById("start-date-display");
         const endDisplay = document.getElementById("end-date-display");
-
+    
         if (startDate) {
           const formattedDate = formatDisplayDate(startDate);
           startDisplay.textContent = formattedDate;
         } else {
           startDisplay.textContent = "Not selected";
         }
-
+    
         if (endDate) {
           const formattedDate = formatDisplayDate(endDate);
           endDisplay.textContent = formattedDate;
@@ -759,13 +739,13 @@
           endDisplay.textContent = "Not selected";
         }
       }
-
+    
       // Update hidden date inputs
       function updateDateInputs() {
         const startInput = document.getElementById("shoot_date_start");
         const endInput = document.getElementById("shoot_date_end");
         const legacyInput = document.getElementById("shoot_date");
-
+    
         if (startDate) {
           const formattedDate = formatInputDate(startDate);
           startInput.value = formattedDate;
@@ -775,7 +755,7 @@
           startInput.value = "";
           legacyInput.value = "";
         }
-
+    
         if (endDate) {
           const formattedDate = formatInputDate(endDate);
           endInput.value = formattedDate;
@@ -783,13 +763,13 @@
           endInput.value = "";
         }
       }
-
+    
       // Format date for display (e.g., "Apr 15, 2023")
       function formatDisplayDate(date) {
         const options = { month: "short", day: "numeric", year: "numeric" };
         return date.toLocaleDateString("en-US", options);
       }
-
+    
       // Format date for input (YYYY-MM-DD)
       function formatInputDate(date) {
         // IMPORTANT: Fix for timezone issue - create a newdate with only the date parts
@@ -797,35 +777,35 @@
         const year = date.getFullYear();
         const month = date.getMonth();
         const day = date.getDate();
-
+    
         // Create a new date using UTC to avoid timezone issues
         const utcDate = new Date(Date.UTC(year, month, day));
-
+    
         // Format as YYYY-MM-DD
-        return utcDate.toISOString().split("T")[0];
+        return utcDate.toISOString().split('T')[0];
       }
-
+    
       // Show custom popup
       function showPopup(message) {
         document.getElementById("popupMessage").textContent = message;
         document.getElementById("customPopup").classList.add("active");
       }
-
+    
       // Close custom popup
       function closePopup() {
         document.getElementById("customPopup").classList.remove("active");
       }
-
+    
       // Calculate age from date of birth
       function calculateAge(dob) {
         if (!dob) return;
-
+    
         try {
           const birthDate = new Date(dob);
           const today = new Date();
           birthDate.setHours(0, 0, 0, 0);
           today.setHours(0, 0, 0, 0);
-
+    
           if (birthDate > today) {
             showPopup("Baby's date of birth cannot be in the future.");
             document.getElementById("child_dob").value = "";
@@ -838,39 +818,52 @@
           console.error("Error calculating age:", e);
         }
       }
+    
+      // Show success message for basic form
+      function showBasicFormSuccess() {
+        // Show success message
+        const successDiv = document.getElementById("basicFormSuccess");
+        successDiv.style.display = "block";
+        
+        // Scroll to the success message
+        successDiv.scrollIntoView({ behavior: "smooth", block: "center" });
+        
+        // Hide the error message if it's visible
+        document.getElementById("basicInfoMissing").style.display = "none";
+      }
 
       // Handle complete form submission
       document
         .getElementById("completeForm")
         .addEventListener("submit", function (e) {
           e.preventDefault();
-
+    
           // Get data from both forms
           const basicForm = document.getElementById("basicForm");
           const completeForm = document.getElementById("completeForm");
-
+    
           // Check if basic form has required data
           const name = document.getElementById("name").value;
           const email = document.getElementById("email").value;
           const mobile = document.getElementById("mobile").value;
           const enquiryType = document.getElementById("enquiry_type").value;
-
+    
           if (!name || !email || !mobile || !enquiryType) {
             document.getElementById("basicInfoMissing").style.display = "block";
             return;
           }
-
+    
           // Check if date range is selected
           if (!startDate) {
             showPopup("Please select a start date for your shoot.");
             return;
           }
-
+    
           if (!endDate) {
             showPopup("Please select an end date for your shoot.");
             return;
           }
-
+    
           // Create combined data object
           const combinedData = {
             name: name,
@@ -888,7 +881,7 @@
             shoot_date_start: document.getElementById("shoot_date_start").value,
             shoot_date_end: document.getElementById("shoot_date_end").value,
           };
-
+    
           // Submit combined data to server
           fetch("/submit-complete-enquiry", {
             method: "POST",
@@ -920,7 +913,7 @@
               window.location.href = "/error.html";
             });
         });
-
+    
       // Show/hide warning based on basic form completion
       document
         .getElementById("basicForm")
@@ -929,7 +922,7 @@
           const email = document.getElementById("email").value;
           const mobile = document.getElementById("mobile").value;
           const enquiryType = document.getElementById("enquiry_type").value;
-
+    
           if (name && email && mobile && enquiryType) {
             document.getElementById("basicInfoMissing").style.display = "none";
           } else {
@@ -937,5 +930,3 @@
           }
         });
     </script>
-  </head>
-</html>
