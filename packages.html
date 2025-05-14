@@ -35,8 +35,14 @@
         }
         .package div{
             width: 30%;
-            height: 500px;
+            height: 650px;
             border: solid 1px black ;
+            text-wrap: inherit;
+            overflow:auto;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+
         }
         .package div h4{
             font-size: larger;
@@ -53,9 +59,11 @@
         .package div ul li{
             padding: 20px;
         }
-        div p  {
+        .package div p {
             display: flex;
-            justify-items: center;
+            justify-content: center;
+            font-weight: bolder;
+            font-size: 300%;
         }
     </style>
 </head>
