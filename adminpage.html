@@ -595,60 +595,766 @@
         return;
     }
 
-    try {
-        const response = await fetch(`/api/packages/${packageId}`);
-        if (!response.ok) {
-            throw new Error('Failed to fetch package data');
-        }
-        const pkg = await response.json();
-
-        // Populate the edit form
-        let timeSlotOptions = '';
-        if (pkg.time_slot) { // Check if time_slot exists
-            timeSlotOptions = `
-                <option value="Morning" ${pkg.time_slot === 'Morning' ? 'selected' : ''}>Morning</option>
-                <option value="Afternoon" ${pkg.time_slot === 'Afternoon' ? 'selected' : ''}>Afternoon</option>
-                <option value="Evening" ${pkg.time_slot === 'Evening' ? 'selected' : ''}>Evening</option>
-                <option value="" ${pkg.time_slot === null ? 'selected' : ''}>None</option>
-            `;
-        } else {
-            // If pkg.time_slot is null or undefined, default to "None" selected
-            timeSlotOptions = `
-                <option value="Morning">Morning</option>
-                <option value="Afternoon">Afternoon</option>
-                <option value="Evening">Evening</option>
-                <option value="" selected>None</option>
-            `;
-        }
-
-        editFormContainer.innerHTML = `
-            <h3>Edit Package: ${pkg.name}</h3>
-            <form id="edit-package-form-${pkg._id}">
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="edit-package-time_slot-${pkg._id}">Time Slot</label>
-                        <select id="edit-package-time_slot-${pkg._id}" name="time_slot">
-                            ${timeSlotOptions}
-                        </select>
-                    </div>
-                    </div>
-                <button type="submit">Update Package</button>
-                <button type="button" class="btn-cancel" onclick="closeEditForm('${pkg._id}')">Cancel</button>
-            </form>
-        `;
-        editFormContainer.style.display = 'block';
-
-        // Add event listener for the edit form submission
-        document.getElementById(`edit-package-form-${pkg._id}`).addEventListener('submit', async function(e) {
-            e.preventDefault();
-            await submitEditPackage(pkg._id);
+          if (isDateInRange(date, booking)) {
+            if (booking.payment_status === "Pending") {
+              events.bookingsPending.push(booking);
+            } else {
+              // Paid or Partial
+              events.bookingsPaid.push(booking);
+            }
+          }
         });
 
-    } catch (error) {
-        console.error('Error fetching package for edit:', error);
-        showMessage(`package-error`, 'Failed to load package for editing.');
-    }
-}
+        // Check blocked dates
+        if (calendarData.blockedDates) {
+          calendarData.blockedDates.forEach((blockedDate) => {
+            if (isDateInRange(date, blockedDate)) {
+              events.blocked = true;
+            }
+          });
+        }
+
+        return events;
+      }
+
+      // Check if a date is within the range of an event
+      function isDateInRange(date, event) {
+        const dateString = date.toISOString().split("T")[0];
+
+        // Check if event has a date range
+        if (event.shoot_date_start && event.shoot_date_end) {
+          const startDate = new Date(event.shoot_date_start);
+          const endDate = new Date(event.shoot_date_end);
+
+          // Set time to beginning/end of day for consistent comparison
+          startDate.setHours(0, 0, 0, 0);
+          endDate.setHours(23, 59, 59, 999);
+
+          return date >= startDate && date <= endDate;
+        }
+        // Check if event has start_date and end_date (for blocked dates)
+        else if (event.start_date && event.end_date) {
+          const startDate = new Date(event.start_date);
+          const endDate = new Date(event.end_date);
+
+          // Set time to beginning/end of day for consistent comparison
+          startDate.setHours(0, 0, 0, 0);
+          endDate.setHours(23, 59, 59, 999);
+
+          return date >= startDate && date <= endDate;
+        }
+        // Check if event has only a single date
+        else if (event.shoot_date) {
+          const eventDate = new Date(event.shoot_date);
+          eventDate.setHours(0, 0, 0, 0);
+
+          return dateString === eventDate.toISOString().split("T")[0];
+        }
+
+        return false;
+      }
+
+      // Show event tooltip
+      function showEventTooltip(event, date, events) {
+        const tooltip = document.getElementById("event-tooltip");
+        const tooltipDate = document.getElementById("tooltip-date");
+        const tooltipContent = document.getElementById("tooltip-content");
+
+        // Format date for display
+        const formattedDate = date.toLocaleDateString("en-US", {
+          weekday: "long",
+          year: "numeric",
+          month: "long",
+          day: "numeric",
+        });
+
+        tooltipDate.textContent = formattedDate;
+        tooltipContent.innerHTML = "";
+
+        // Add blocked date info if applicable
+        if (events.blocked) {
+          const item = document.createElement("div");
+          item.className = "event-tooltip-item blocked";
+          item.innerHTML = `
+            <strong>BLOCKED DATE</strong><br>
+            <small>This date has been blocked by an administrator</small>
+          `;
+          tooltipContent.appendChild(item);
+        }
+
+        // Add enquiries
+        if (events.enquiries.length > 0) {
+          events.enquiries.forEach((enquiry) => {
+            const item = document.createElement("div");
+            item.className = "event-tooltip-item enquiry";
+            item.innerHTML = `
+              <strong>${enquiry.name}</strong> (Enquiry)<br>
+              <small>${enquiry.email} | ${enquiry.mobile}</small><br>
+              <small>${enquiry.enquiry_type} | Package: ${enquiry.preferred_package}</small>
+            `;
+            tooltipContent.appendChild(item);
+          });
+        }
+
+        // Add bookings with pending payment
+        if (events.bookingsPending.length > 0) {
+          events.bookingsPending.forEach((booking) => {
+            const item = document.createElement("div");
+            item.className = "event-tooltip-item booking-pending";
+            item.innerHTML = `
+              <strong>${booking.name}</strong> (Booking - Pending Payment)<br>
+              <small>${booking.email} | ${booking.mobile}</small><br>
+              <small>${booking.enquiry_type} | Package: ${booking.preferred_package}</small>
+            `;
+            tooltipContent.appendChild(item);
+          });
+        }
+
+        // Add bookings with paid/partial payment
+        if (events.bookingsPaid.length > 0) {
+          events.bookingsPaid.forEach((booking) => {
+            const item = document.createElement("div");
+            item.className = "event-tooltip-item booking-paid";
+            item.innerHTML = `
+              <strong>${booking.name}</strong> (Booking - ${booking.payment_status})<br>
+              <small>${booking.email} | ${booking.mobile}</small><br>
+              <small>${booking.enquiry_type} | Package: ${booking.preferred_package}</small>
+            `;
+            tooltipContent.appendChild(item);
+          });
+        }
+
+        // Position tooltip
+        const rect = event.target.getBoundingClientRect();
+        tooltip.style.top = `${rect.bottom + window.scrollY + 10}px`;
+        tooltip.style.left = `${rect.left + window.scrollX}px`;
+
+        // Show tooltip
+        tooltip.style.display = "block";
+
+        // Add click event to document to hide tooltip when clicking outside
+        document.addEventListener("click", hideEventTooltip);
+        event.stopPropagation();
+      }
+
+      // Hide event tooltip
+      function hideEventTooltip() {
+        document.getElementById("event-tooltip").style.display = "none";
+        document.removeEventListener("click", hideEventTooltip);
+      }
+
+      // Function to convert enquiry to booking
+      function convertToBooking(enquiryId) {
+        showPopup(
+          "Confirm Conversion",
+          "Are you sure you want to convert this enquiry to a booking? The original enquiry will be deleted.",
+          true, // isConfirmation
+          async function () {
+            // confirmCallback
+            try {
+              const response = await fetch(
+                `/api/convert-to-booking/${enquiryId}`,
+                {
+                  method: "POST",
+                  headers: {
+                    "Content-Type": "application/json",
+                  },
+                }
+              );
+
+              if (!response.ok) {
+                throw new Error("Failed to convert enquiry to booking");
+              }
+
+              const result = await response.json();
+
+              // Reload data
+              await loadEnquiries();
+              await loadBookings();
+              await loadCalendarData();
+
+              // Show success popup
+              showPopup(
+                "Success",
+                "Enquiry successfully converted to booking and original enquiry deleted!"
+              );
+            } catch (error) {
+              console.error("Error converting enquiry to booking:", error);
+              showPopup(
+                "Error",
+                "Failed to convert enquiry to booking. Please try again."
+              );
+            }
+          }
+        );
+      }
+
+      // Function to delete enquiry
+      function deleteEnquiry(enquiryId) {
+        showPopup(
+          "Confirm Deletion",
+          "Are you sure you want to delete this enquiry? This action cannot be undone.",
+          true, // isConfirmation
+          async function () {
+            // confirmCallback
+            try {
+              const response = await fetch(`/api/enquiries/${enquiryId}`, {
+                method: "DELETE",
+              });
+
+              if (!response.ok) {
+                throw new Error("Failed to delete enquiry");
+              }
+
+              // Reload data
+              await loadEnquiries();
+              await loadCalendarData();
+              showPopup("Success", "Enquiry deleted successfully!");
+            } catch (error) {
+              console.error("Error deleting enquiry:", error);
+              showPopup("Error", "Failed to delete enquiry. Please try again.");
+            }
+          }
+        );
+      }
+
+      // Function to edit enquiry
+      function editEnquiry(enquiryId) {
+        const row = document.getElementById(`enquiry-row-${enquiryId}`);
+        const cells = row.querySelectorAll("td[data-field]");
+
+        // Check if already in edit mode
+        if (row.classList.contains("editing")) {
+          return;
+        }
+
+        // Mark row as being edited
+        row.classList.add("editing");
+
+        // Store original values
+        row.dataset.original = JSON.stringify(
+          Array.from(cells).reduce((obj, cell) => {
+            obj[cell.dataset.field] = cell.textContent;
+            return obj;
+          }, {})
+        );
+
+        // Replace each cell with an input
+        cells.forEach((cell) => {
+          const fieldName = cell.dataset.field;
+          const value = cell.textContent === "N/A" ? "" : cell.textContent;
+
+          cell.classList.add("editable-cell");
+
+          if (fieldName === "child_dob") {
+            // Date fields
+            const dateValue = value !== "N/A" ? formatDateForInput(value) : "";
+            cell.innerHTML = `<input type="date" name="${fieldName}" value="${dateValue}">`;
+          } else if (fieldName === "shoot_date_range") {
+            // Date range field - special handling
+            const startDateSpan = cell.querySelector(
+              '[data-field="shoot_date_start"]'
+            );
+            const endDateSpan = cell.querySelector(
+              '[data-field="shoot_date_end"]'
+            );
+            const legacyDateSpan = cell.querySelector(
+              '[data-field="shoot_date"]'
+            );
+
+            let startDateValue = startDateSpan
+              ? formatDateForInput(startDateSpan.textContent)
+              : "";
+            let endDateValue = endDateSpan
+              ? formatDateForInput(endDateSpan.textContent)
+              : "";
+
+            // If no start/end dates but has legacy date
+            if (!startDateValue && !endDateValue && legacyDateSpan) {
+              const legacyDate = formatDateForInput(legacyDateSpan.textContent);
+              if (legacyDate) {
+                startDateValue = legacyDate;
+                endDateValue = legacyDate;
+              }
+            }
+
+            cell.innerHTML = `
+              <div style="display: flex; gap: 5px; flex-direction: column;">
+                <label style="font-size: 12px;">Start Date:</label>
+                <input type="date" name="shoot_date_start" value="${startDateValue}">
+                <label style="font-size: 12px;">End Date:</label>
+                <input type="date" name="shoot_date_end" value="${endDateValue}">
+              </div>
+            `;
+          } else if (fieldName === "enquiry_type") {
+            // Enquiry type dropdown
+            cell.innerHTML = `
+                        <select name="${fieldName}">
+                            <option value="Newborn Photoshoot" ${
+                              value === "Newborn Photoshoot" ? "selected" : ""
+                            }>Newborn Photoshoot</option>
+                            <option value="Toddler Photoshoot" ${
+                              value === "Toddler Photoshoot" ? "selected" : ""
+                            }>Toddler Photoshoot</option>
+                            <option value="Cake Smash" ${
+                              value === "Cake Smash" ? "selected" : ""
+                            }>Cake Smash</option>
+                            <option value="Family Portraits" ${
+                              value === "Family Portraits" ? "selected" : ""
+                            }>Family Portraits</option>
+                        </select>
+                    `;
+          } else if (fieldName === "gender") {
+            // Gender dropdown
+            cell.innerHTML = `
+                        <select name="${fieldName}">
+                            <option value="Boy" ${
+                              value === "Boy" ? "selected" : ""
+                            }>Boy</option>
+                            <option value="Girl" ${
+                              value === "Girl" ? "selected" : ""
+                            }>Girl</option>
+                            <option value="Prefer not to say" ${
+                              value === "Prefer not to say" ? "selected" : ""
+                            }>Prefer not to say</option>
+                        </select>
+                    `;
+          } else if (fieldName === "preferred_package") {
+            // Package dropdown
+            cell.innerHTML = `
+                        <select name="${fieldName}">
+                            <option value="" ${
+                              value === "N/A" ? "selected" : ""
+                            }>None</option>
+                            <option value="Basic" ${
+                              value === "Basic" ? "selected" : ""
+                            }>Basic</option>
+                            <option value="Premium" ${
+                              value === "Premium" ? "selected" : ""
+                            }>Premium</option>
+                            <option value="Deluxe" ${
+                              value === "Deluxe" ? "selected" : ""
+                            }>Deluxe</option>
+                        </select>
+                    `;
+          } else if (fieldName === "address" || fieldName === "allergies") {
+            // Textarea for longer text
+            cell.innerHTML = `<textarea name="${fieldName}">${
+              value === "N/A" ? "" : value
+            }</textarea>`;
+          } else if (fieldName === "child_weight_kg") {
+            // Number input for weight
+            cell.innerHTML = `<input type="number" name="${fieldName}" step="0.1" min="0" value="${
+              value === "N/A" ? "" : value
+            }">`;
+          } else {
+            // Regular text input for other fields
+            cell.innerHTML = `<input type="text" name="${fieldName}" value="${
+              value === "N/A" ? "" : value
+            }">`;
+          }
+        });
+
+        // Replace edit button with save and cancel buttons
+        const actionsCell = row.querySelector('td[data-label="Actions"]');
+        const originalContent = actionsCell.innerHTML;
+        actionsCell.dataset.original = originalContent;
+
+        actionsCell.innerHTML = `
+                <button class="action-button submit-button" onclick="saveEnquiry('${enquiryId}')">Save</button>
+                <button class="action-button cancel-button" onclick="cancelEditEnquiry('${enquiryId}')">Cancel</button>
+            `;
+      }
+
+      // Function to save edited enquiry
+      async function saveEnquiry(enquiryId) {
+        const row = document.getElementById(`enquiry-row-${enquiryId}`);
+        const cells = row.querySelectorAll("td[data-field]");
+
+        // Collect form data
+        const formData = {};
+        cells.forEach((cell) => {
+          const fieldName = cell.dataset.field;
+
+          if (fieldName === "shoot_date_range") {
+            // Handle date range fields
+            const startDateInput = cell.querySelector(
+              'input[name="shoot_date_start"]'
+            );
+            const endDateInput = cell.querySelector(
+              'input[name="shoot_date_end"]'
+            );
+
+            if (startDateInput && startDateInput.value) {
+              // Debug the date value
+              console.log(
+                "Date debug - shoot_date_start input value:",
+                startDateInput.value
+              );
+
+              // Store the date as is - don't modify it
+              formData.shoot_date_start = startDateInput.value;
+
+              // For backward compatibility
+              formData.shoot_date = startDateInput.value;
+
+              console.log(
+                "Date being sent to server - shoot_date_start:",
+                formData.shoot_date_start
+              );
+            }
+
+            if (endDateInput && endDateInput.value) {
+              // Debug the date value
+              console.log(
+                "Date debug - shoot_date_end input value:",
+                endDateInput.value
+              );
+
+              // Store the date as is - don't modify it
+              formData.shoot_date_end = endDateInput.value;
+
+              console.log(
+                "Date being sent to server - shoot_date_end:",
+                formData.shoot_date_end
+              );
+            }
+          } else {
+            // Handle other fields
+            const input = cell.querySelector("input, select, textarea");
+            if (input) {
+              formData[fieldName] = input.value;
+            }
+          }
+        });
+
+        console.log("Form data being sent to server:", formData);
+
+        try {
+          const response = await fetch(`/api/enquiries/${enquiryId}`, {
+            method: "PUT",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify(formData),
+          });
+
+          if (!response.ok) {
+            throw new Error("Failed to update enquiry");
+          }
+
+          // Reload data
+          await loadEnquiries();
+          await loadCalendarData();
+          showPopup("Success", "Enquiry updated successfully!");
+        } catch (error) {
+          console.error("Error updating enquiry:", error);
+          showPopup("Error", "Failed to update enquiry. Please try again.");
+
+          // Restore row to original state
+          cancelEditEnquiry(enquiryId);
+        }
+      }
+
+      // Function to cancel enquiry editing
+      function cancelEditEnquiry(enquiryId) {
+        const row = document.getElementById(`enquiry-row-${enquiryId}`);
+
+        // Remove editing class
+        row.classList.remove("editing");
+
+        // Restore original values
+        if (row.dataset.original) {
+          const originalData = JSON.parse(row.dataset.original);
+          const cells = row.querySelectorAll("td[data-field]");
+
+          cells.forEach((cell) => {
+            const fieldName = cell.dataset.field;
+            cell.textContent = originalData[fieldName] || "N/A";
+            cell.classList.remove("editable-cell");
+          });
+        }
+
+        // Restore original actions
+        const actionsCell = row.querySelector('td[data-label="Actions"]');
+        if (actionsCell.dataset.original) {
+          actionsCell.innerHTML = actionsCell.dataset.original;
+        }
+      }
+
+      // Function to edit booking
+      function editBooking(bookingId) {
+        const row = document.getElementById(`booking-row-${bookingId}`);
+        const cells = row.querySelectorAll("td[data-field]");
+
+        // Check if already in edit mode
+        if (row.classList.contains("editing")) {
+          return;
+        }
+
+        // Mark row as being edited
+        row.classList.add("editing");
+
+        // Store original values
+        row.dataset.original = JSON.stringify(
+          Array.from(cells).reduce((obj, cell) => {
+            obj[cell.dataset.field] = cell.textContent;
+            return obj;
+          }, {})
+        );
+
+        // Replace each cell with an input
+        cells.forEach((cell) => {
+          const fieldName = cell.dataset.field;
+          const value = cell.textContent === "N/A" ? "" : cell.textContent;
+
+          cell.classList.add("editable-cell");
+
+          if (fieldName === "child_dob") {
+            // Date fields
+            const dateValue = value !== "N/A" ? formatDateForInput(value) : "";
+            cell.innerHTML = `<input type="date" name="${fieldName}" value="${dateValue}">`;
+          } else if (fieldName === "shoot_date_range") {
+            // Date range field - special handling
+            const startDateSpan = cell.querySelector(
+              '[data-field="shoot_date_start"]'
+            );
+            const endDateSpan = cell.querySelector(
+              '[data-field="shoot_date_end"]'
+            );
+            const legacyDateSpan = cell.querySelector(
+              '[data-field="shoot_date"]'
+            );
+
+            let startDateValue = startDateSpan
+              ? formatDateForInput(startDateSpan.textContent)
+              : "";
+            let endDateValue = endDateSpan
+              ? formatDateForInput(endDateSpan.textContent)
+              : "";
+
+            // If no start/end dates but has legacy date
+            if (!startDateValue && !endDateValue && legacyDateSpan) {
+              const legacyDate = formatDateForInput(legacyDateSpan.textContent);
+              if (legacyDate) {
+                startDateValue = legacyDate;
+                endDateValue = legacyDate;
+              }
+            }
+
+            cell.innerHTML = `
+              <div style="display: flex; gap: 5px; flex-direction: column;">
+                <label style="font-size: 12px;">Start Date:</label>
+                <input type="date" name="shoot_date_start" value="${startDateValue}">
+                <label style="font-size: 12px;">End Date:</label>
+                <input type="date" name="shoot_date_end" value="${endDateValue}">
+              </div>
+            `;
+          } else if (fieldName === "enquiry_type") {
+            // Enquiry type dropdown
+            cell.innerHTML = `
+                        <select name="${fieldName}">
+                            <option value="Newborn Photoshoot" ${
+                              value === "Newborn Photoshoot" ? "selected" : ""
+                            }>Newborn Photoshoot</option>
+                            <option value="Toddler Photoshoot" ${
+                              value === "Toddler Photoshoot" ? "selected" : ""
+                            }>Toddler Photoshoot</option>
+                            <option value="Cake Smash" ${
+                              value === "Cake Smash" ? "selected" : ""
+                            }>Cake Smash</option>
+                            <option value="Family Portraits" ${
+                              value === "Family Portraits" ? "selected" : ""
+                            }>Family Portraits</option>
+                        </select>
+                    `;
+          } else if (fieldName === "gender") {
+            // Gender dropdown
+            cell.innerHTML = `
+                        <select name="${fieldName}">
+                            <option value="Boy" ${
+                              value === "Boy" ? "selected" : ""
+                            }>Boy</option>
+                            <option value="Girl" ${
+                              value === "Girl" ? "selected" : ""
+                            }>Girl</option>
+                            <option value="Prefer not to say" ${
+                              value === "Prefer not to say" ? "selected" : ""
+                            }>Prefer not to say</option>
+                        </select>
+                    `;
+          } else if (fieldName === "preferred_package") {
+            // Package dropdown
+            cell.innerHTML = `
+                        <select name="${fieldName}">
+                            <option value="" ${
+                              value === "N/A" ? "selected" : ""
+                            }>None</option>
+                            <option value="Basic" ${
+                              value === "Basic" ? "selected" : ""
+                            }>Basic</option>
+                            <option value="Premium" ${
+                              value === "Premium" ? "selected" : ""
+                            }>Premium</option>
+                            <option value="Deluxe" ${
+                              value === "Deluxe" ? "selected" : ""
+                            }>Deluxe</option>
+                        </select>
+                    `;
+          } else if (fieldName === "status") {
+            // Status dropdown
+            cell.innerHTML = `
+                        <select name="${fieldName}">
+                            <option value="Confirmed" ${
+                              value === "Confirmed" ? "selected" : ""
+                            }>Confirmed</option>
+                            <option value="Pending" ${
+                              value === "Pending" ? "selected" : ""
+                            }>Pending</option>
+                            <option value="Cancelled" ${
+                              value === "Cancelled" ? "selected" : ""
+                            }>Cancelled</option>
+                            <option value="Completed" ${
+                              value === "Completed" ? "selected" : ""
+                            }>Completed</option>
+                        </select>
+                    `;
+          } else if (fieldName === "payment_status") {
+            // Payment status dropdown
+            cell.innerHTML = `
+                        <select name="${fieldName}">
+                            <option value="Pending" ${
+                              value === "Pending" ? "selected" : ""
+                            }>Pending</option>
+                            <option value="Paid" ${
+                              value === "Paid" ? "selected" : ""
+                            }>Paid</option>
+                            <option value="Partial" ${
+                              value === "Partial" ? "selected" : ""
+                            }>Partial</option>
+                            <option value="Refunded" ${
+                              value === "Refunded" ? "selected" : ""
+                            }>Refunded</option>
+                        </select>
+                    `;
+          } else if (fieldName === "address" || fieldName === "allergies") {
+            // Textarea for longer text
+            cell.innerHTML = `<textarea name="${fieldName}">${
+              value === "N/A" ? "" : value
+            }</textarea>`;
+          } else if (fieldName === "child_weight_kg") {
+            // Number input for weight
+            cell.innerHTML = `<input type="number" name="${fieldName}" step="0.1" min="0" value="${
+              value === "N/A" ? "" : value
+            }">`;
+          } else {
+            // Regular text input for other fields
+            cell.innerHTML = `<input type="text" name="${fieldName}" value="${
+              value === "N/A" ? "" : value
+            }">`;
+          }
+        });
+
+        // Replace edit button with save and cancel buttons
+        const actionsCell = row.querySelector('td[data-label="Actions"]');
+        const originalContent = actionsCell.innerHTML;
+        actionsCell.dataset.original = originalContent;
+
+        actionsCell.innerHTML = `
+                <button class="action-button submit-button" onclick="saveBooking('${bookingId}')">Save</button>
+                <button class="action-button cancel-button" onclick="cancelEditBooking('${bookingId}')">Cancel</button>
+            `;
+      }
+
+      // Function to save edited booking
+      async function saveBooking(bookingId) {
+        const row = document.getElementById(`booking-row-${bookingId}`);
+        const cells = row.querySelectorAll("td[data-field]");
+
+        // Collect form data
+        const formData = {};
+        cells.forEach((cell) => {
+          const fieldName = cell.dataset.field;
+
+          if (fieldName === "shoot_date_range") {
+            // Handle date range fields
+            const startDateInput = cell.querySelector(
+              'input[name="shoot_date_start"]'
+            );
+            const endDateInput = cell.querySelector(
+              'input[name="shoot_date_end"]'
+            );
+
+            if (startDateInput && startDateInput.value) {
+              // Debug the date value
+              console.log(
+                "Date debug - shoot_date_start input value:",
+                startDateInput.value
+              );
+
+              // Store the date as is - don't modify it
+              formData.shoot_date_start = startDateInput.value;
+
+              // For backward compatibility
+              formData.shoot_date = startDateInput.value;
+
+              console.log(
+                "Date being sent to server - shoot_date_start:",
+                formData.shoot_date_start
+              );
+            }
+
+            if (endDateInput && endDateInput.value) {
+              // Debug the date value
+              console.log(
+                "Date debug - shoot_date_end input value:",
+                endDateInput.value
+              );
+
+              // Store the date as is - don't modify it
+              formData.shoot_date_end = endDateInput.value;
+
+              console.log(
+                "Date being sent to server - shoot_date_end:",
+                formData.shoot_date_end
+              );
+            }
+          } else {
+            // Handle other fields
+            const input = cell.querySelector("input, select, textarea");
+            if (input) {
+              formData[fieldName] = input.value;
+            }
+          }
+        });
+
+        console.log("Form data being sent to server:", formData);
+
+        try {
+          const response = await fetch(`/api/bookings/${bookingId}`, {
+            method: "PUT",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify(formData),
+          });
+
+          if (!response.ok) {
+            throw new Error("Failed to update booking");
+          }
+
+          // Reload data
+          await loadBookings();
+          await loadCalendarData();
+          showPopup("Success", "Booking updated successfully!");
+        } catch (error) {
+          console.error("Error updating booking:", error);
+          showPopup("Error", "Failed to update booking. Please try again.");
+
+          // Restore row to original state
+          cancelEditBooking(bookingId);
+        }
+      }
 
       function showMessage(elementId, message) {
         const element = document.getElementById(elementId);

@@ -260,15 +260,10 @@ section h2 {
 .about {
   padding: 40px 60px;
   background: linear-gradient(
-      to bottom,
-      white 0%,
-      rgba(255, 255, 255, 0.7) 6%,
-      rgba(255, 255, 255, 0) 30%,
-      rgba(255, 255, 255, 0) 70%,
-      rgba(255, 255, 255, 0.7) 94%,
-      white 100%
-    ),
-    linear-gradient(to right, #abddff, #ffac97);
+    to right,
+    #abddff,
+    #ffac97
+  ); /* original gradient */
 }
 
 .about div {
@@ -302,16 +297,8 @@ section h2 {
   display: inline-block; /* Allow text-align center to work */
 }
 .booking {
-  background: linear-gradient(
-    to bottom,
-    white 0%,
-    #f5f5f5 25%,
-    #e8d8e0 50%,
-    #f0c8b0 100%
-  );
-
+  background: white;
   padding: 40px 60px;
-
   text-align: center;
 }
 
@@ -320,15 +307,6 @@ section h2 {
   text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
 
   line-height: 1.5;
-}
-
-.booking .bookheader {
-  background: white;
-  color: #ff6b6b;
-}
-
-.booking .bookheader:hover {
-  background: #f5f5f5;
 }
 
 footer {

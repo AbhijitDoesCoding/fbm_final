@@ -269,157 +269,240 @@
         Submit Current Details
       </button>
     </form>
-
-
-    <form id="completeForm" class="p4080 form">
-      <h2 style="margin-top: 20px">About Your Baby</h2>
-      <p class="nomargintop">
-        Please share the following information about your child so we can
-        better suit your needs
-      </p>
-  
-      <label for="child_dob">Baby's Date of Birth</label>
-      <input
-        type="date"
-        name="child_dob"
-        id="child_dob"
-        required
-        onchange="calculateAge(this.value)"
-      />
-  
-      <label for="child_weight_kg">Baby's Weight (kg)</label>
-      <input
-        type="number"
-        name="child_weight_kg"
-        id="child_weight_kg"
-        step="0.1"
-        min="1"
-        max="25"
-        required
-      />
-  
-      <label for="gender">Gender</label>
-      <select name="gender" id="gender" required>
-        <option value="" selected disabled>Gender of your baby..</option>
-        <option value="Boy">Boy</option>
-        <option value="Girl">Girl</option>
-
-      </select>
-  
-      <label for="address">Exact Address & Location</label>
-      <textarea name="address" id="address" rows="3" required></textarea>
-  
-      <label for="allergies">Allergies Information (if any)</label>
-      <textarea name="allergies" id="allergies" rows="2"></textarea>
-  
-      <label for="preferred_package">Preferred Package</label>
-      <select name="preferred_package" id="preferred_package">
-        <option value="" selected disabled>
-          Select Package (Optional)...
-        </option>
-        <option value="Basic">Basic</option>
-        <option value="Premium">Premium</option>
-        <option value="Deluxe">Deluxe</option>
-      </select>
-  
-      <label for="shoot_date">Preferred Shoot Date</label>
-      <div class="date-picker-container">
+      .date-range-display {
+        margin-top: 10px;
+        padding: 10px;
+        background-color: #f9f9f9;
+        border-radius: 4px;
+        font-size: 14px;
+        display: flex;
+        justify-content: space-between;
+      }
+    
+      .date-range-display span {
+        font-weight: bold;
+      }
+    
+      .hidden-inputs {
+        display: none;
+      }
+    </style>
+    <header class="p4060 flex alignmid">
+      <div class="logo">
+        <div class="logo1"></div>
+        <div class="logo2 flex">
+          <a href="/" class="fbm_mainpage"><h1>FRAMES BY MAHESH</h1></a>
+        </div>
+      </div>
+    </header>
+    <main class="p4060">
+      <form
+        id="basicForm"
+        action="/submit-enquiry"
+        method="POST"
+        class="p4080 form"
+        onsubmit="event.preventDefault(); showBasicFormSuccess(); return false;"
+      >
+        <h2>About You</h2>
+        <label for="name">Your Name</label>
         <input
           type="text"
-          name="shoot_date"
-          id="shoot_date"
-          placeholder="Select a date"
+          name="name"
+          id="name"
+          placeholder="Your Name Here"
           required
-          readonly
         />
-        <div id="date-loading" class="date-loading" style="display: none;"></div>
-        <p class="date-info">
-          Dates that are blocked or fully booked will not be selectable.
-        </p>
-      </div>
-
-      <!-- Time slot selector -->
-      <div class="time-slot-selector">
-        <h4>Preferred Time Slot</h4>
-        <div class="time-slot-options" id="time-slot-options">
-          <div class="time-slot-option" data-value="Morning" onclick="selectTimeSlot(this, 'Morning')">
-            Morning
-          </div>
-          <div class="time-slot-option" data-value="Afternoon" onclick="selectTimeSlot(this, 'Afternoon')">
-            Afternoon
-          </div>
-          <div class="time-slot-option" data-value="Evening" onclick="selectTimeSlot(this, 'Evening')">
-            Evening
-          </div>
+        
+        <label for="mobile">Your Phone Number</label>
+        <input
+          type="tel"
+          name="mobile"
+          id="mobile"
+          placeholder="Your Number Here"
+          required
+        />
+    
+        <label for="enquiry_type">Enquiry Type</label>
+        <select name="enquiry_type" id="enquiry_type" required>
+          <option value="" disabled selected>Select Here</option>
+          <option value="Newborn Photoshoot">Newborn Photoshoot</option>
+          <option value="Toddler Photoshoot">Toddler Photoshoot</option>
+          <option value="Cake Smash">Cake Smash</option>
+          <option value="Family Portraits">Family Portraits</option>
+        </select>
+        
+        <div id="basicFormSuccess" style="display: none; background-color: #e8f5e9; color: #2e7d32; padding: 15px; border-radius: 4px; margin: 20px 0; text-align: center;">
+          About you details submitted, scroll down to fill baby's details
         </div>
-        <input type="hidden" name="time_slot" id="time_slot" value="">
-      </div>
-  
-      <button type="submit" id="completeSubmitBtn" style="margin-top: 40px">
-        Submit Full Enquiry
-      </button>
-      <p
-        id="basicInfoMissing"
-        class="error-message"
-        style="color: red; display: none"
-      >
-        Please fill out the basic information form first.
-      </p>
-    </form>
-  </main>
-  
-  <div class="popup-overlay" id="customPopup">
-    <div class="popup-content">
-      <button class="popup-close" onclick="closePopup()">&times;</button>
-      <h3 class="popup-title">Notification</h3>
-      <p class="popup-message" id="popupMessage">
-        This is a notification message.
-      </p>
-      <button class="popup-button" onclick="closePopup()">OK</button>
-    </div>
-  </div>
-  
-  <footer class="p4060 footer-icons">
-    <p>Frames By Mahesh</p>
-    <div class="social-icons">
-      <a href="https://www.instagram.com/framesby_mahesh/" target="_blank">
-        <img src="images/instagram.png" alt="Instagram" class="social-icon" />
-      </a>
-      <a href="https://wa.me/919876543210" target="_blank">
-        <img src="images/whatsapp.png" alt="WhatsApp" class="social-icon" />
-      </a>
-      <a
-        href="/cdn-cgi/l/email-protection#bdc4d2c8cfe2d8d0dcd4d1fdd8c5dcd0cdd1d893ded2d0"
-      >
-        <img src="images/mail.png" alt="Email" class="social-icon" />
-      </a>
-      <a href="tel:+919876543210">
-        <img
-          src="images/telephone.png"
-          alt="Phone Call"
-          class="social-icon"
+        <button type="submit" style="margin-top: 20px; margin-bottom: 30px">
+          Submit Current Details
+        </button>
+      </form>
+
+
+      <form id="completeForm" class="p4080 form">
+        <h2 style="margin-top: 20px">About Your Baby</h2>
+        <p class="nomargintop">
+          Please share the following information about your child so we can
+          better suit your needs
+        </p>
+    
+        <label for="child_dob">Baby's Date of Birth</label>
+        <input
+          type="date"
+          name="child_dob"
+          id="child_dob"
+          required
+          onchange="calculateAge(this.value)"
         />
-      </a>
+    
+        <label for="child_weight_kg">Baby's Weight (kg)</label>
+        <input
+          type="number"
+          name="child_weight_kg"
+          id="child_weight_kg"
+          step="0.1"
+          min="1"
+          max="25"
+          required
+        />
+    
+        <label for="gender">Gender</label>
+        <select name="gender" id="gender" required>
+          <option value="" selected disabled>Gender of your baby..</option>
+          <option value="Baby">Boy</option>
+          <option value="Girl">Girl</option>
+          <option value="Prefer not to say">Prefer not to say</option>
+        </select>
+    
+        <label for="address">Exact Address & Location</label>
+        <textarea name="address" id="address" rows="3" required></textarea>
+    
+        <label for="allergies">Allergies Information (if any)</label>
+        <textarea name="allergies" id="allergies" rows="2"></textarea>
+    
+        <label for="preferred_package">Preferred Package</label>
+        <select name="preferred_package" id="preferred_package">
+          <option value="" selected disabled>
+            Select Package (Optional)...
+          </option>
+          <option value="Basic">Basic</option>
+          <option value="Premium">Premium</option>
+          <option value="Deluxe">Deluxe</option>
+        </select>
+    
+        <label>Preferred Shoot Date Range</label>
+        <div class="date-picker-container">
+          <div class="custom-calendar" id="custom-calendar">
+            <div class="calendar-header">
+              <button type="button" class="nav-btn" id="prev-month">
+                &lt;
+              </button>
+              <div class="month-display" id="month-display">
+                <span>April</span> 2023
+              </div>
+              <button type="button" class="nav-btn" id="next-month">
+                &gt;
+              </button>
+            </div>
+            <div class="calendar-grid" id="weekday-header">
+              <div class="weekday-header">Mo</div>
+              <div class="weekday-header">Tu</div>
+              <div class="weekday-header">We</div>
+              <div class="weekday-header">Th</div>
+              <div class="weekday-header">Fr</div>
+              <div class="weekday-header">Sa</div>
+              <div class="weekday-header">Su</div>
+            </div>
+            <div class="calendar-grid" id="calendar-days">
+              </div>
+          </div>
+    
+          <div class="date-range-display">
+            <div>Start: <span id="start-date-display">Not selected</span></div>
+            <div>End: <span id="end-date-display">Not selected</span></div>
+          </div>
+    
+          <div class="hidden-inputs">
+            <input
+              type="hidden"
+              name="shoot_date_start"
+              id="shoot_date_start"
+            />
+            <input type="hidden" name="shoot_date_end" id="shoot_date_end" />
+            <input type="hidden" name="shoot_date" id="shoot_date" />
+          </div>
+    
+          <div id="date-tooltip" class="date-tooltip">
+            This date is already booked
+          </div>
+          <span id="booked-date-info" class="booked-date-indicator"></span>
+        </div>
+        <p id="date-info" style="font-size: 13px; color: #666; margin-top: 5px">
+          Dates that are already booked will be shown in red. Please select a
+          start and end date for your shoot.
+        </p>
+    
+        <button type="submit" id="completeSubmitBtn" style="margin-top: 40px">
+          Submit Full Enquiry
+        </button>
+        <p
+          id="basicInfoMissing"
+          class="error-message"
+          style="color: red; display: none"
+        >
+          Please fill out the basic information form first.
+        </p>
+      </form>
+    </main>
+    
+    <div class="popup-overlay" id="customPopup">
+      <div class="popup-content">
+        <button class="popup-close" onclick="closePopup()">&times;</button>
+        <h3 class="popup-title">Notification</h3>
+        <p class="popup-message" id="popupMessage">
+          This is a notification message.
+        </p>
+        <button class="popup-button" onclick="closePopup()">OK</button>
+      </div>
     </div>
-  </footer>
-  
-  <!-- Add Flatpickr JS -->
-  <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
-  <script
-    data-cfasync="false"
-    src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"
-  ></script>
-  <script>
-    // Store data about dates and bookings
-    let blockedDateRanges = []; // Changed to store full range objects
-    let calendarData = {
-      bookings: [],
-      enquiries: [],
-      blockedDates: []
-    };
-    let selectedTimeSlot = null;
-    let datePicker = null;
-    let disabledDates = [];
+    
+    <footer class="p4060 footer-icons">
+      <p>Frames By Mahesh</p>
+      <div class="social-icons">
+        <a href="https://www.instagram.com/framesby_mahesh/" target="_blank">
+          <img src="images/instagram.png" alt="Instagram" class="social-icon" />
+        </a>
+        <a href="https://wa.me/919876543210" target="_blank">
+          <img src="images/whatsapp.png" alt="WhatsApp" class="social-icon" />
+        </a>
+        <a
+          href="/cdn-cgi/l/email-protection#bdc4d2c8cfe2d8d0dcd4d1fdd8c5dcd0cdd1d893ded2d0"
+        >
+          <img src="images/mail.png" alt="Email" class="social-icon" />
+        </a>
+        <a href="tel:+919876543210">
+          <img
+            src="images/telephone.png"
+            alt="Phone Call"
+            class="social-icon"
+          />
+        </a>
+      </div>
+    </footer>
+    
+    <script
+      data-cfasync="false"
+      src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"
+    ></script>
+    <script>
+      // Store booked dates
+      let bookedDates = [];
+    
+      // Variables for date range selection
+      let startDate = null;
+      let endDate = null;
+      let currentMonth = new Date();
     
     // Fetch calendar data when the page loads
     window.addEventListener("DOMContentLoaded", async () => {
