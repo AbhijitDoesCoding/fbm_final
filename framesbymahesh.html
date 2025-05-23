@@ -11,6 +11,104 @@
       href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
       rel="stylesheet"
     />
+    <style>
+      /* Packages section styles */
+      .packages-section {
+        padding: 60px 40px;
+        text-align: center;
+        background-color: #f9f5f0;
+      }
+
+      .packages-section h2 {
+        margin-bottom: 40px;
+        color: #333;
+        font-size: 2rem;
+      }
+
+      .packages-container {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 30px;
+        margin-bottom: 30px;
+      }
+
+      .package-box {
+        background-color: white;
+        border-radius: 20px;
+        padding: 30px 20px;
+        width: 280px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .package-box:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);
+      }
+
+      .package-title {
+        background-color: #c0a080;
+        color: white;
+        padding: 10px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+        font-weight: bold;
+      }
+
+      .package-price {
+        font-size: 1.8rem;
+        font-weight: bold;
+        margin: 15px 0;
+        color: #333;
+      }
+
+      .package-features {
+        text-align: left;
+        margin-bottom: 20px;
+        flex-grow: 1;
+      }
+
+      .package-features li {
+        margin-bottom: 10px;
+        position: relative;
+        padding-left: 20px;
+      }
+
+
+
+      .know-more-btn {
+        background-color: #c0a080;
+        color: white;
+        border: none;
+        padding: 12px 25px;
+        border-radius: 30px;
+        cursor: pointer;
+        font-weight: bold;
+        transition: background-color 0.3s ease;
+        text-decoration: none;
+        display: inline-block;
+        margin-top: 10px;
+      }
+
+      .know-more-btn:hover {
+        background-color: #a88c60;
+      }
+
+      @media (max-width: 768px) {
+        .packages-container {
+          flex-direction: column;
+          align-items: center;
+        }
+        
+        .package-box {
+          width: 100%;
+          max-width: 320px;
+        }
+      }
+    </style>
   </head>
   <body>
     <header class="p4060 flex alignmid">
@@ -59,6 +157,55 @@
         <!-- Images will be loaded dynamically from MongoDB -->
       </div>
       <p>and many more to come...</p>
+    </section>
+
+    <!-- New Packages Section -->
+    <section class="packages-section">
+      <h2>Our Packages</h2>
+      <div class="packages-container">
+        <!-- Basic Package -->
+        <div class="package-box">
+          <div class="package-title">BASIC</div>
+          <ul class="package-features">
+            <li>Indoor Photoshoot</li>
+            <li>2 Changes can be done</li>
+            <li>1 Gown provided by us</li>
+            <li>15 edited images</li>
+            <li>All RAW images shared</li>
+          </ul>
+          <div class="package-price">₹6,000/-</div>
+          <a href="packages.html" class="know-more-btn">Know More</a>
+        </div>
+        
+        <!-- Standard Package -->
+        <div class="package-box">
+          <div class="package-title">STANDARD</div>
+          <ul class="package-features">
+            <li>Indoor Photoshoot</li>
+            <li>3 Changes can be done</li>
+            <li>2 Gowns provided by us</li>
+            <li>20 edited images</li>
+            <li>All RAW images shared</li>
+          </ul>
+          <div class="package-price">₹7,500/-</div>
+          <a href="packages.html" class="know-more-btn">Know More</a>
+        </div>
+        
+        <!-- Premium Package -->
+        <div class="package-box">
+          <div class="package-title">PREMIUM</div>
+          <ul class="package-features">
+            <li>Indoor Photoshoot</li>
+            <li>4 Changes can be done</li>
+            <li>2 Gowns provided by us</li>
+            <li>30 edited images</li>
+            <li>1 Instagram Reel</li>
+            <li>All RAW images shared</li>
+          </ul>
+          <div class="package-price">₹9,000/-</div>
+          <a href="packages.html" class="know-more-btn">Know More</a>
+        </div>
+      </div>
     </section>
 
     <section class="about">
