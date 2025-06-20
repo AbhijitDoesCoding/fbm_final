@@ -12,100 +12,88 @@
       rel="stylesheet"
     />
     <style>
-      /* Packages section styles */
-      .packages-section {
+      /* Get to Know More section - replacing packages */
+      .get-to-know-more {
         padding: 60px 40px;
         text-align: center;
         background-color: #f9f5f0;
       }
 
-      .packages-section h2 {
-        margin-bottom: 40px;
+      .get-to-know-more h2 {
+        margin-bottom: 20px;
         color: #333;
         font-size: 2rem;
+        font-weight: 700;
       }
 
-      .packages-container {
-        display: flex;
-        justify-content: center;
-        flex-wrap: wrap;
-        gap: 30px;
-        margin-bottom: 30px;
+      .get-to-know-more p {
+        font-size: 1.1rem;
+        color: #666;
+        margin-bottom: 40px;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+        line-height: 1.6;
       }
 
-      .package-box {
-        background-color: white;
-        border-radius: 20px;
-        padding: 30px 20px;
-        width: 280px;
-        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
-        transition: transform 0.3s ease, box-shadow 0.3s ease;
-        display: flex;
-        flex-direction: column;
-      }
-
-      .package-box:hover {
-        transform: translateY(-10px);
-        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);
-      }
-
-      .package-title {
-        background-color: #c0a080;
-        color: white;
-        padding: 10px;
-        border-radius: 10px;
-        margin-bottom: 20px;
-        font-weight: bold;
-      }
-
-      .package-price {
-        font-size: 1.8rem;
-        font-weight: bold;
-        margin: 15px 0;
-        color: #333;
-      }
-
-      .package-features {
-        text-align: left;
-        margin-bottom: 20px;
-        flex-grow: 1;
-      }
-
-      .package-features li {
-        margin-bottom: 10px;
-        position: relative;
-        padding-left: 20px;
-      }
-
-
-
-      .know-more-btn {
-        background-color: #c0a080;
-        color: white;
-        border: none;
-        padding: 12px 25px;
-        border-radius: 30px;
-        cursor: pointer;
-        font-weight: bold;
-        transition: background-color 0.3s ease;
-        text-decoration: none;
+      .packages-cta-button {
         display: inline-block;
-        margin-top: 10px;
+        padding: 18px 40px;
+        background: linear-gradient(135deg, #c0a080, #d4b896);
+        color: white;
+        text-decoration: none;
+        border-radius: 50px;
+        font-weight: 700;
+        font-size: 1.1rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        transition: all 0.3s ease;
+        box-shadow: 0 10px 25px rgba(192, 160, 128, 0.3);
+        position: relative;
+        overflow: hidden;
       }
 
-      .know-more-btn:hover {
-        background-color: #a88c60;
+      .packages-cta-button::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.2),
+          transparent
+        );
+        transition: left 0.5s;
+      }
+
+      .packages-cta-button:hover::before {
+        left: 100%;
+      }
+
+      .packages-cta-button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 15px 35px rgba(192, 160, 128, 0.4);
       }
 
       @media (max-width: 768px) {
-        .packages-container {
-          flex-direction: column;
-          align-items: center;
+        .get-to-know-more {
+          padding: 40px 20px;
         }
-        
-        .package-box {
-          width: 100%;
-          max-width: 320px;
+
+        .get-to-know-more h2 {
+          font-size: 1.8rem;
+        }
+
+        .get-to-know-more p {
+          font-size: 1rem;
+        }
+
+        .packages-cta-button {
+          padding: 15px 30px;
+          font-size: 1rem;
         }
       }
     </style>
@@ -159,53 +147,18 @@
       <p>and many more to come...</p>
     </section>
 
-    <!-- New Packages Section -->
-    <section class="packages-section">
-      <h2>Our Packages</h2>
-      <div class="packages-container">
-        <!-- Basic Package -->
-        <div class="package-box">
-          <div class="package-title">BASIC</div>
-          <ul class="package-features">
-            <li>Indoor Photoshoot</li>
-            <li>2 Changes can be done</li>
-            <li>1 Gown provided by us</li>
-            <li>15 edited images</li>
-            <li>All RAW images shared</li>
-          </ul>
-          <div class="package-price">₹6,000/-</div>
-          <a href="packages.html" class="know-more-btn">Know More</a>
-        </div>
-        
-        <!-- Standard Package -->
-        <div class="package-box">
-          <div class="package-title">STANDARD</div>
-          <ul class="package-features">
-            <li>Indoor Photoshoot</li>
-            <li>3 Changes can be done</li>
-            <li>2 Gowns provided by us</li>
-            <li>20 edited images</li>
-            <li>All RAW images shared</li>
-          </ul>
-          <div class="package-price">₹7,500/-</div>
-          <a href="packages.html" class="know-more-btn">Know More</a>
-        </div>
-        
-        <!-- Premium Package -->
-        <div class="package-box">
-          <div class="package-title">PREMIUM</div>
-          <ul class="package-features">
-            <li>Indoor Photoshoot</li>
-            <li>4 Changes can be done</li>
-            <li>2 Gowns provided by us</li>
-            <li>30 edited images</li>
-            <li>1 Instagram Reel</li>
-            <li>All RAW images shared</li>
-          </ul>
-          <div class="package-price">₹9,000/-</div>
-          <a href="packages.html" class="know-more-btn">Know More</a>
-        </div>
-      </div>
+    <!-- Get to Know More Section (replaces packages) -->
+    <section class="get-to-know-more">
+      <h2>Our Photography Packages</h2>
+      <p>
+        We offer specialized photography packages for every precious moment -
+        from maternity shoots to newborn sessions and pre-birthday celebrations.
+        Each package is carefully crafted to capture the beauty and joy of your
+        family's journey.
+      </p>
+      <a href="packages.html" class="packages-cta-button">
+        📸 Explore Our Packages
+      </a>
     </section>
 
     <section class="about">
@@ -248,10 +201,10 @@
         <a href="https://wa.me/917276725759" target="_blank">
           <img src="images/whatsapp.png" alt="WhatsApp" class="social-icon" />
         </a>
-        <a href="mailto:your_email@example.com">
+        <a href="mailto:framesbymahesh@gmail.com">
           <img src="images/mail.png" alt="Email" class="social-icon" />
         </a>
-        <a href="tel:+919876543210">
+        <a href="tel:+917276725759">
           <img
             src="images/telephone.png"
             alt="Phone Call"
@@ -265,22 +218,25 @@
       // Function to fetch images from MongoDB and display them
       async function loadPortfolioImages() {
         try {
+          console.log("🖼️ Loading portfolio images...");
+
           // Fetch images from the server
           const response = await fetch("/api/images");
           if (!response.ok) {
-            throw new Error("Failed to fetch images");
+            throw new Error(`HTTP error! status: ${response.status}`);
           }
 
           const images = await response.json();
+          console.log("✅ Loaded images:", images);
 
           // If no images are found, use default images
           if (!images || images.length === 0) {
             console.log("No images found, using default images");
             const defaultImages = [
-              { url: "images/fig1.jpg", alt: "Portfolio Image 1" },
-              { url: "images/fig2.jpg", alt: "Portfolio Image 2" },
-              { url: "images/fig3.jpg", alt: "Portfolio Image 3" },
-              { url: "images/fig4.jpg", alt: "Portfolio Image 4" },
+              { path: "images/fig1.jpg", alt: "Portfolio Image 1" },
+              { path: "images/fig2.jpg", alt: "Portfolio Image 2" },
+              { path: "images/fig3.jpg", alt: "Portfolio Image 3" },
+              { path: "images/fig4.jpg", alt: "Portfolio Image 4" },
             ];
             displayImages(defaultImages);
           } else {
@@ -288,13 +244,13 @@
             displayImages(images);
           }
         } catch (error) {
-          console.error("Error loading images:", error);
+          console.error("❌ Error loading images:", error);
           // Use default images on error
           const defaultImages = [
-            { url: "images/fig1.jpg", alt: "Portfolio Image 1" },
-            { url: "images/fig2.jpg", alt: "Portfolio Image 2" },
-            { url: "images/fig3.jpg", alt: "Portfolio Image 3" },
-            { url: "images/fig4.jpg", alt: "Portfolio Image 4" },
+            { path: "images/fig1.jpg", alt: "Portfolio Image 1" },
+            { path: "images/fig2.jpg", alt: "Portfolio Image 2" },
+            { path: "images/fig3.jpg", alt: "Portfolio Image 3" },
+            { path: "images/fig4.jpg", alt: "Portfolio Image 4" },
           ];
           displayImages(defaultImages);
         }
@@ -318,14 +274,14 @@
         images.forEach((image, index) => {
           // Add to mobile slider
           const mobileImg = document.createElement("img");
-          mobileImg.src = image.url || image.path;
+          mobileImg.src = image.path || image.url;
           mobileImg.alt = image.alt || `Portfolio Image ${index + 1}`;
           mobileImg.className = "slide";
           mobileSliderContainer.appendChild(mobileImg);
 
           // Add to desktop grid
           const desktopImg = document.createElement("img");
-          desktopImg.src = image.url || image.path;
+          desktopImg.src = image.path || image.url;
           desktopImg.alt = image.alt || `Portfolio Image ${index + 1}`;
           desktopPortfolioContainer.appendChild(desktopImg);
         });
@@ -489,7 +445,10 @@
       }
 
       // Load images when the page loads
-      document.addEventListener("DOMContentLoaded", loadPortfolioImages);
+      document.addEventListener("DOMContentLoaded", function () {
+        console.log("🚀 Page loaded, initializing...");
+        loadPortfolioImages();
+      });
     </script>
   </body>
 </html>

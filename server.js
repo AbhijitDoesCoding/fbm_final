@@ -3,6 +3,7 @@ const mongoose = require("mongoose");
 const path = require("path");
 const multer = require("multer");
 const fs = require("fs");
+const cors = require("cors");
 
 const app = express();
 const PORT = 3000;
@@ -10,10 +11,232 @@ const PORT = 3000;
 const mongoURI =
   "mongodb+srv://fbmuser:fbmuser@cluster0.ml0ghqj.mongodb.net/framesByMaheshDB?retryWrites=true&w=majority&appName=Cluster0";
 
+// Add connection event listeners for better debugging
+mongoose.connection.on("connecting", () => {
+  console.log("🔄 Connecting to MongoDB...");
+});
+
+mongoose.connection.on("connected", () => {
+  console.log("✅ MongoDB Connected successfully!");
+});
+
+mongoose.connection.on("error", (err) => {
+  console.error("❌ MongoDB Connection Error:", err);
+});
+
+mongoose.connection.on("disconnected", () => {
+  console.log("⚠️ MongoDB Disconnected");
+});
+
+// Remove deprecated options
 mongoose
-  .connect(mongoURI, {})
-  .then(() => console.log("MongoDB Connected successfully!"))
-  .catch((err) => console.error("MongoDB Connection Error:", err));
+  .connect(mongoURI)
+  .catch((err) => console.error("❌ Initial MongoDB Connection Error:", err));
+
+// Package Schema - Remove unique constraint from name
+const packageSchema = new mongoose.Schema({
+  oid: Number,
+  name: { type: String, required: true },
+  desc: String,
+  price: { type: Number, required: true },
+  category: { type: String, required: true },
+  active: { type: Boolean, default: true },
+  order: { type: Number, default: 0 },
+});
+
+// Create compound index for name + category combination to be unique
+packageSchema.index({ name: 1, category: 1 }, { unique: true });
+
+const Package = mongoose.model("Package", packageSchema);
+
+// Function to check and create indexes only if they don't exist
+async function setupIndexes() {
+  try {
+    console.log("🔧 Checking database indexes...");
+
+    // Get existing indexes
+    const existingIndexes = await Package.collection.getIndexes();
+    console.log("📋 Existing indexes:", Object.keys(existingIndexes));
+
+    // Check if our compound index exists
+    const hasCompoundIndex = Object.keys(existingIndexes).some((indexName) =>
+      indexName.includes("name_1_category_1")
+    );
+
+    if (!hasCompoundIndex) {
+      console.log("🔨 Creating compound index for name + category...");
+      await Package.collection.createIndex(
+        { name: 1, category: 1 },
+        { unique: true }
+      );
+      console.log("✅ Created compound index for name + category");
+    } else {
+      console.log("✅ Compound index already exists, skipping creation");
+    }
+  } catch (error) {
+    console.log("⚠️ Index setup:", error.message);
+  }
+}
+
+// Seed Packages with upsert to avoid duplicates on startup
+async function seedPackages() {
+  try {
+    console.log("🌱 Starting package seeding...");
+
+    // Setup indexes first
+    await setupIndexes();
+
+    const packagesToSeed = [
+      // New Born section
+      {
+        oid: 1,
+        name: "BASIC",
+        desc: "new born basic package",
+        price: 1500,
+        category: "New Born",
+        active: true,
+        order: 1,
+      },
+      {
+        oid: 2,
+        name: "STANDARD",
+        desc: "new born standard package",
+        price: 2500,
+        category: "New Born",
+        active: true,
+        order: 2,
+      },
+      {
+        oid: 3,
+        name: "PREMIUM",
+        desc: "new born premium package",
+        price: 3500,
+        category: "New Born",
+        active: true,
+        order: 3,
+      },
+
+      // Pre Birthday section
+      {
+        oid: 4,
+        name: "BASIC",
+        desc: "pre birthday basic package",
+        price: 1800,
+        category: "Pre Birthday",
+        active: true,
+        order: 4,
+      },
+      {
+        oid: 5,
+        name: "STANDARD",
+        desc: "pre birthday standard package",
+        price: 2800,
+        category: "Pre Birthday",
+        active: true,
+        order: 5,
+      },
+      {
+        oid: 6,
+        name: "PREMIUM",
+        desc: "pre birthday premium package",
+        price: 3800,
+        category: "Pre Birthday",
+        active: true,
+        order: 6,
+      },
+
+      // Maternity section
+      {
+        oid: 7,
+        name: "BASIC",
+        desc: "maternity basic package",
+        price: 6000,
+        category: "Maternity",
+        active: true,
+        order: 7,
+      },
+      {
+        oid: 8,
+        name: "STANDARD",
+        desc: "maternity standard package",
+        price: 7500,
+        category: "Maternity",
+        active: true,
+        order: 8,
+      },
+      {
+        oid: 9,
+        name: "PREMIUM",
+        desc: "maternity premium package",
+        price: 9000,
+        category: "Maternity",
+        active: true,
+        order: 9,
+      },
+    ];
+
+    console.log(`📦 Seeding ${packagesToSeed.length} packages...`);
+
+    for (const pkg of packagesToSeed) {
+      const result = await Package.findOneAndUpdate(
+        { name: pkg.name, category: pkg.category },
+        { $set: pkg },
+        { upsert: true, new: true, runValidators: true }
+      );
+      console.log(`✅ Seeded: ${pkg.category} - ${pkg.name} (₹${pkg.price})`);
+    }
+
+    console.log("🎉 Packages seed completed successfully.");
+
+    // Verify seeded data
+    const count = await Package.countDocuments();
+    console.log(`📊 Total packages in database: ${count}`);
+  } catch (error) {
+    console.error("❌ Error seeding packages:", error.message);
+    console.error("Stack trace:", error.stack);
+  }
+}
+
+// Add this after the mongoose connection setup
+// Database connection monitoring
+function setupDatabaseMonitoring() {
+  // Check connection every 30 seconds
+  const interval = 30000;
+
+  setInterval(async () => {
+    try {
+      if (mongoose.connection.readyState !== 1) {
+        console.log(
+          `⚠️ Database connection check: Not connected (state: ${mongoose.connection.readyState})`
+        );
+
+        // Try to reconnect if disconnected
+        if (mongoose.connection.readyState === 0) {
+          console.log("🔄 Attempting to reconnect to MongoDB...");
+          try {
+            await mongoose.connect(mongoURI);
+            console.log("✅ Reconnected to MongoDB successfully!");
+          } catch (reconnectError) {
+            console.error("❌ Failed to reconnect to MongoDB:", reconnectError);
+          }
+        }
+      } else {
+        // Ping the database to keep connection alive
+        const result = await mongoose.connection.db.admin().ping();
+        console.log("Database connection healthy:", result);
+      }
+    } catch (error) {
+      console.error("Error checking database connection:", error);
+    }
+  }, interval);
+}
+
+// Call this after mongoose.connect
+mongoose.connection.once("open", () => {
+  console.log("🚀 Database connection established, starting seeding...");
+  seedPackages();
+  setupDatabaseMonitoring();
+});
 
 const storage = multer.diskStorage({
   destination: (req, file, cb) => {
@@ -109,24 +332,11 @@ const blockedDateSchema = new mongoose.Schema({
   created_at: { type: Date, default: Date.now },
 });
 
-// New Package Schema
-const packageSchema = new mongoose.Schema({
-  name: { type: String, required: true, unique: true },
-  price: { type: Number, required: true },
-  description: { type: String },
-  features: [{ type: String }],
-  active: { type: Boolean, default: true },
-  order: { type: Number, default: 0 },
-  created_at: { type: Date, default: Date.now },
-  updated_at: { type: Date, default: Date.now }
-});
-
 // Models
 const Enquiry = mongoose.model("Enquiry", enquirySchema);
 const Image = mongoose.model("Image", imageSchema);
 const Booking = mongoose.model("Booking", bookingSchema);
 const BlockedDate = mongoose.model("BlockedDate", blockedDateSchema);
-const Package = mongoose.model("Package", packageSchema);
 
 // Middleware
 app.use(express.urlencoded({ extended: true }));
@@ -134,6 +344,22 @@ app.use(express.json());
 app.use("/css", express.static(path.join(__dirname, "css")));
 app.use("/images", express.static(path.join(__dirname, "images")));
 app.use(express.static(path.join(__dirname)));
+
+// Enhanced CORS configuration
+app.use(
+  cors({
+    origin: ["http://localhost:3000", "http://127.0.0.1:3000"],
+    methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"],
+    credentials: true,
+  })
+);
+
+// Add request logging middleware
+app.use((req, res, next) => {
+  console.log(`📝 ${new Date().toISOString()} - ${req.method} ${req.url}`);
+  next();
+});
 
 // Routes
 app.get("/", (req, res) => {
@@ -152,128 +378,285 @@ app.get("/packages.html", (req, res) => {
   res.sendFile(path.join(__dirname, "packages.html"));
 });
 
-// Package API Endpoints
-app.get("/api/packages", async (req, res) => {
-  try {
-    const packages = await Package.find({ active: true }).sort({ order: 1, name: 1 });
-    res.json(packages);
-  } catch (error) {
-    console.error("Error fetching packages:", error);
-    res.status(500).json({ error: "Failed to fetch packages" });
-  }
+app.get("/success.html", (req, res) => {
+  res.sendFile(path.join(__dirname, "success.html"));
 });
 
-// Add this GET route for a single package
-app.get("/api/packages/:id", async (req, res) => {
-  try {
-      const packageId = req.params.id;
-      const pkg = await Package.findById(packageId);
-      if (!pkg) {
-          return res.status(404).json({ message: 'Package not found' });
-      }
-      res.status(200).json(pkg);
-  } catch (error) {
-      console.error('Error fetching single package:', error);
-      res.status(500).json({ message: 'Server error', error: error.message });
-  }
+app.get("/error.html", (req, res) => {
+  res.sendFile(path.join(__dirname, "error.html"));
 });
 
+// Package API Endpoints - IMPORTANT: Order matters! More specific routes first!
 
+// OPTIONS handler for CORS preflight
+app.options("/api/packages/all", (req, res) => {
+  res.header("Access-Control-Allow-Origin", "*");
+  res.header("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS");
+  res.header("Access-Control-Allow-Headers", "Content-Type, Authorization");
+  res.sendStatus(200);
+});
+
+// GET ALL packages - MUST come before /:id route
 app.get("/api/packages/all", async (req, res) => {
   try {
-    const packages = await Package.find().sort({ order: 1, name: 1 });
+    console.log("📦 Fetching ALL packages...");
+    console.log(
+      "🔍 Database connection state:",
+      mongoose.connection.readyState
+    );
+    console.log("🔍 Database name:", mongoose.connection.name);
+
+    // Wait for database connection if it's still connecting
+    if (mongoose.connection.readyState === 2) {
+      console.log("⏳ Waiting for database connection...");
+      await new Promise((resolve) => {
+        mongoose.connection.once("connected", resolve);
+      });
+    }
+
+    // Check if database is connected
+    if (mongoose.connection.readyState !== 1) {
+      console.error(
+        "❌ Database not connected. ReadyState:",
+        mongoose.connection.readyState
+      );
+      return res.status(500).json({
+        error: "Database not connected",
+        readyState: mongoose.connection.readyState,
+        state:
+          mongoose.connection.readyState === 0
+            ? "disconnected"
+            : mongoose.connection.readyState === 2
+            ? "connecting"
+            : mongoose.connection.readyState === 3
+            ? "disconnecting"
+            : "unknown",
+      });
+    }
+
+    console.log("✅ Database connected, fetching packages...");
+
+    // Try to fetch packages with timeout and force fresh data
+    const packages = await Promise.race([
+      Package.find()
+        .sort({
+          category: 1,
+          order: 1,
+          name: 1,
+        })
+        .lean(), // Use lean() for better performance
+      new Promise((_, reject) =>
+        setTimeout(() => reject(new Error("Database query timeout")), 10000)
+      ),
+    ]);
+
+    console.log(`✅ Found ${packages.length} total packages`);
+    console.log("📋 Package categories:", [
+      ...new Set(packages.map((p) => p.category)),
+    ]);
+
+    // Add explicit CORS headers and cache control
+    res.header("Access-Control-Allow-Origin", "*");
+    res.header(
+      "Access-Control-Allow-Methods",
+      "GET, POST, PUT, DELETE, OPTIONS"
+    );
+    res.header("Access-Control-Allow-Headers", "Content-Type, Authorization");
+
+    // Add cache control headers
+    res.header("Cache-Control", "no-cache, no-store, must-revalidate");
+    res.header("Pragma", "no-cache");
+    res.header("Expires", "0");
+
     res.json(packages);
   } catch (error) {
-    console.error("Error fetching all packages:", error);
-    res.status(500).json({ error: "Failed to fetch packages" });
+    console.error("❌ Error fetching all packages:", error);
+    console.error("❌ Error name:", error.name);
+    console.error("❌ Error message:", error.message);
+    console.error("❌ Error stack:", error.stack);
+
+    res.status(500).json({
+      error: "Failed to fetch packages",
+      details: error.message,
+      errorName: error.name,
+      timestamp: new Date().toISOString(),
+      dbState: mongoose.connection.readyState,
+    });
   }
 });
 
-app.post("/api/packages", async (req, res) => {
+// GET active packages only
+app.get("/api/packages", async (req, res) => {
   try {
-    const { name, price, description, features, active, order } = req.body;
-    
-    const newPackage = new Package({
-      name,
-      price,
-      description,
-      features: features || [],
-      active: active !== undefined ? active : true,
-      order: order || 0
+    console.log("📦 Fetching active packages...");
+
+    // Check if database is connected
+    if (mongoose.connection.readyState !== 1) {
+      console.error(
+        "❌ Database not connected. ReadyState:",
+        mongoose.connection.readyState
+      );
+      return res.status(500).json({
+        error: "Database not connected",
+        readyState: mongoose.connection.readyState,
+      });
+    }
+
+    const packages = await Package.find({ active: true }).sort({
+      category: 1,
+      order: 1,
+      name: 1,
     });
 
-    const savedPackage = await newPackage.save();
-    res.json({
-      success: true,
-      message: "Package created successfully",
-      package: savedPackage
-    });
+    console.log(`✅ Found ${packages.length} active packages`);
+
+    // Add CORS headers explicitly
+    res.header("Access-Control-Allow-Origin", "*");
+    res.header(
+      "Access-Control-Allow-Methods",
+      "GET, POST, PUT, DELETE, OPTIONS"
+    );
+    res.header("Access-Control-Allow-Headers", "Content-Type, Authorization");
+
+    res.json(packages);
   } catch (error) {
-    console.error("Error creating package:", error);
-    if (error.code === 11000) {
-      res.status(400).json({ error: "Package name already exists" });
-    } else {
-      res.status(500).json({ error: "Failed to create package" });
-    }
+    console.error("❌ Error fetching packages:", error);
+    res.status(500).json({
+      error: "Failed to fetch packages",
+      details: error.message,
+      stack: process.env.NODE_ENV === "development" ? error.stack : undefined,
+    });
   }
 });
 
+// GET single package by ID - MUST come after /all route
+app.get("/api/packages/:id", async (req, res) => {
+  try {
+    console.log(`📦 Fetching package with ID: ${req.params.id}`);
+
+    const packageId = req.params.id;
+    const pkg = await Package.findById(packageId);
+
+    if (!pkg) {
+      console.log(`❌ Package not found: ${packageId}`);
+      return res.status(404).json({ message: "Package not found" });
+    }
+
+    console.log(`✅ Found package: ${pkg.name} - ${pkg.category}`);
+    res.status(200).json(pkg);
+  } catch (error) {
+    console.error("❌ Error fetching single package:", error);
+    res.status(500).json({ message: "Server error", error: error.message });
+  }
+});
+
+// PUT - Update package price
 app.put("/api/packages/:id", async (req, res) => {
   try {
-    const { name, price, description, features, active, order } = req.body;
-    
+    console.log(`💰 Updating package price for ID: ${req.params.id}`);
+    console.log(`💰 Request body:`, req.body);
+
+    const packageId = req.params.id;
+    const { price } = req.body;
+
+    // Validate price
+    if (price === undefined || isNaN(price) || price <= 0) {
+      console.log(`❌ Invalid price provided: ${price}`);
+      return res.status(400).json({ error: "Valid price is required" });
+    }
+
+    // Get the existing package
+    const existingPackage = await Package.findById(packageId);
+    if (!existingPackage) {
+      console.log(`❌ Package not found: ${packageId}`);
+      return res.status(404).json({ error: "Package not found" });
+    }
+
+    console.log(
+      `📊 Current price: ${existingPackage.price}, New price: ${price}`
+    );
+
+    // Update only the price using findByIdAndUpdate for atomic operation
     const updatedPackage = await Package.findByIdAndUpdate(
-      req.params.id,
-      {
-        name,
-        price,
-        description,
-        features: features || [],
-        active: active !== undefined ? active : true,
-        order: order || 0,
-        updated_at: new Date()
-      },
+      packageId,
+      { $set: { price: price } },
       { new: true, runValidators: true }
     );
 
     if (!updatedPackage) {
-      return res.status(404).json({ error: "Package not found" });
+      console.log(`❌ Update failed for package: ${packageId}`);
+      return res.status(500).json({ error: "Failed to update package" });
     }
+
+    console.log(
+      `✅ Updated package price: ${updatedPackage.name} - ${updatedPackage.category} to ₹${price}`
+    );
+
+    // Verify the update in the database
+    const verifiedPackage = await Package.findById(packageId);
+    console.log(`🔍 Verified price after update: ${verifiedPackage.price}`);
+
+    // Set cache control headers
+    res.header("Cache-Control", "no-cache, no-store, must-revalidate");
+    res.header("Pragma", "no-cache");
+    res.header("Expires", "0");
 
     res.json({
       success: true,
-      message: "Package updated successfully",
-      package: updatedPackage
+      message: "Package price updated successfully",
+      package: updatedPackage,
     });
   } catch (error) {
-    console.error("Error updating package:", error);
-    if (error.code === 11000) {
-      res.status(400).json({ error: "Package name already exists" });
-    } else {
-      res.status(500).json({ error: "Failed to update package" });
-    }
+    console.error("❌ Error updating package price:", error);
+    res.status(500).json({
+      error: "Failed to update package price",
+      details: error.message,
+    });
   }
 });
 
-app.delete("/api/packages/:id", async (req, res) => {
+// Test endpoint to check database connection
+app.get("/api/test", async (req, res) => {
   try {
-    const deletedPackage = await Package.findByIdAndDelete(req.params.id);
-    
-    if (!deletedPackage) {
-      return res.status(404).json({ error: "Package not found" });
-    }
+    console.log("🧪 Testing database connection...");
+
+    const dbState = mongoose.connection.readyState;
+    const states = {
+      0: "disconnected",
+      1: "connected",
+      2: "connecting",
+      3: "disconnecting",
+    };
+
+    const packageCount = await Package.countDocuments();
+    const packages = await Package.find().limit(3);
 
     res.json({
       success: true,
-      message: "Package deleted successfully"
+      database: {
+        state: states[dbState],
+        readyState: dbState,
+        host: mongoose.connection.host,
+        name: mongoose.connection.name,
+      },
+      packageCount: packageCount,
+      samplePackages: packages,
+      timestamp: new Date().toISOString(),
     });
   } catch (error) {
-    console.error("Error deleting package:", error);
-    res.status(500).json({ error: "Failed to delete package" });
+    console.error("❌ Test endpoint error:", error);
+    res.status(500).json({
+      success: false,
+      error: error.message,
+      database: {
+        state: "error",
+        readyState: mongoose.connection.readyState,
+      },
+    });
   }
 });
 
-// Existing API Endpoints (updated for new schema)
+// Existing API Endpoints (keeping them as they were)
 app.get("/api/enquiries", async (req, res) => {
   try {
     const enquiries = await Enquiry.find().sort({ submissionDate: -1 });
@@ -306,7 +689,9 @@ app.get("/api/blocked-dates", async (req, res) => {
 
 app.get("/api/booked-dates", async (req, res) => {
   try {
-    const bookings = await Booking.find({ shoot_date: { $exists: true, $ne: null } });
+    const bookings = await Booking.find({
+      shoot_date: { $exists: true, $ne: null },
+    });
     const blockedDates = await BlockedDate.find();
 
     const bookedDates = [];
@@ -344,10 +729,12 @@ app.get("/api/booked-dates", async (req, res) => {
 
 app.get("/api/images", async (req, res) => {
   try {
+    console.log("🖼️ Fetching images...");
     const images = await Image.find({ active: true }).sort({ order: 1 });
+    console.log(`✅ Found ${images.length} images`);
     res.json(images);
   } catch (error) {
-    console.error("Error fetching images:", error);
+    console.error("❌ Error fetching images:", error);
     res.status(500).json({ error: "Failed to fetch images" });
   }
 });
@@ -449,7 +836,6 @@ app.put("/api/enquiries/:id", async (req, res) => {
     const enquiryId = req.params.id;
     const updateData = req.body;
 
-    // Convert child_dob and shoot_date
     if (updateData.child_dob) {
       const [year, month, day] = updateData.child_dob.split("-").map(Number);
       updateData.child_dob = new Date(year, month - 1, day, 12, 0, 0);
@@ -459,16 +845,19 @@ app.put("/api/enquiries/:id", async (req, res) => {
       updateData.shoot_date = new Date(year, month - 1, day, 12, 0, 0);
     }
 
-    // --- ADD THIS CHECK FOR time_slot ---
-    if (updateData.time_slot === '') {
-        updateData.time_slot = null; // Set empty string to null for optional enum
+    if (updateData.time_slot === "") {
+      updateData.time_slot = null;
     }
 
-    // Your existing validation for invalid enum values (this is good to keep)
-    if (updateData.time_slot && !["Morning", "Afternoon", "Evening"].includes(updateData.time_slot)) {
-        return res.status(400).json({ error: "Invalid time slot provided. Must be 'Morning', 'Afternoon', or 'Evening'." });
+    if (
+      updateData.time_slot &&
+      !["Morning", "Afternoon", "Evening"].includes(updateData.time_slot)
+    ) {
+      return res.status(400).json({
+        error:
+          "Invalid time slot provided. Must be 'Morning', 'Afternoon', or 'Evening'.",
+      });
     }
-    // --- END ADDITION ---
 
     const updatedEnquiry = await Enquiry.findByIdAndUpdate(
       enquiryId,
@@ -551,62 +940,24 @@ app.put("/api/bookings/:id", async (req, res) => {
       const [year, month, day] = updateData.child_dob.split("-").map(Number);
       updateData.child_dob = new Date(year, month - 1, day, 12, 0, 0);
     }
-
     if (updateData.shoot_date) {
       const [year, month, day] = updateData.shoot_date.split("-").map(Number);
       updateData.shoot_date = new Date(year, month - 1, day, 12, 0, 0);
     }
 
-    if (updateData.time_slot && !["Morning", "Afternoon", "Evening"].includes(updateData.time_slot)) {
-        return res.status(400).json({ error: "Invalid time slot provided. Must be 'Morning', 'Afternoon', or 'Evening'." });
+    if (updateData.time_slot === "") {
+      updateData.time_slot = null;
     }
 
-    const updatedBooking = await Booking.findByIdAndUpdate(
-      bookingId,
-      updateData,
-      { new: true, runValidators: true }
-    );
-
-    if (!updatedBooking) {
-      return res.status(404).json({ error: "Booking not found" });
+    if (
+      updateData.time_slot &&
+      !["Morning", "Afternoon", "Evening"].includes(updateData.time_slot)
+    ) {
+      return res.status(400).json({
+        error:
+          "Invalid time slot provided. Must be 'Morning', 'Afternoon', or 'Evening'.",
+      });
     }
-
-    res.json({
-      success: true,
-      message: "Booking updated successfully",
-      booking: updatedBooking,
-    });
-  } catch (error) {
-    console.error("Error updating booking:", error);
-    res.status(500).json({ error: "Failed to update booking" });
-  }
-});
-
-app.put("/api/bookings/:id", async (req, res) => {
-  try {
-    const bookingId = req.params.id;
-    const updateData = req.body;
-
-    // Convert child_dob and shoot_date
-    if (updateData.child_dob) {
-      const [year, month, day] = updateData.child_dob.split("-").map(Number);
-      updateData.child_dob = new Date(year, month - 1, day, 12, 0, 0);
-    }
-    if (updateData.shoot_date) {
-      const [year, month, day] = updateData.shoot_date.split("-").map(Number);
-      updateData.shoot_date = new Date(year, month - 1, day, 12, 0, 0);
-    }
-
-    // --- ADD THIS CHECK FOR time_slot ---
-    if (updateData.time_slot === '') {
-        updateData.time_slot = null; // Set empty string to null for optional enum
-    }
-    
-    // Your existing validation for invalid enum values (this is good to keep)
-    if (updateData.time_slot && !["Morning", "Afternoon", "Evening"].includes(updateData.time_slot)) {
-        return res.status(400).json({ error: "Invalid time slot provided. Must be 'Morning', 'Afternoon', or 'Evening'." });
-    }
-    // --- END ADDITION ---
 
     const updatedBooking = await Booking.findByIdAndUpdate(
       bookingId,
@@ -642,13 +993,7 @@ app.post("/api/block-dates", async (req, res) => {
     const [startYear, startMonth, startDay] = start_date.split("-").map(Number);
     const [endYear, endMonth, endDay] = end_date.split("-").map(Number);
 
-    const startDateObj = new Date(
-      startYear,
-      startMonth - 1,
-      startDay,
-      12,
-      0,
-    );
+    const startDateObj = new Date(startYear, startMonth - 1, startDay, 12, 0);
     const endDateObj = new Date(endYear, endMonth - 1, endDay, 12, 0, 0);
 
     const newBlockedDate = new BlockedDate({
@@ -695,7 +1040,8 @@ app.delete("/api/blocked-dates/:id", async (req, res) => {
 async function isDateBlocked(singleDate) {
   const blockedDates = await BlockedDate.find();
 
-  const checkDate = singleDate instanceof Date ? singleDate : new Date(singleDate);
+  const checkDate =
+    singleDate instanceof Date ? singleDate : new Date(singleDate);
   checkDate.setHours(0, 0, 0, 0);
 
   for (const blockedDate of blockedDates) {
@@ -718,8 +1064,8 @@ async function isDateBlocked(singleDate) {
 
 function createUTCDate(dateString) {
   if (!dateString) return null;
-  
-  return new Date(dateString + 'T12:00:00Z');
+
+  return new Date(dateString + "T12:00:00Z");
 }
 
 app.post("/submit-complete-enquiry", async (req, res) => {
@@ -738,7 +1084,7 @@ app.post("/submit-complete-enquiry", async (req, res) => {
     }
 
     let shootDate = null;
-    let timeSlot = req.body.time_slot;
+    const timeSlot = req.body.time_slot;
 
     if (req.body.shoot_date) {
       console.log("Original shoot_date:", req.body.shoot_date);
@@ -749,7 +1095,10 @@ app.post("/submit-complete-enquiry", async (req, res) => {
     }
 
     if (timeSlot && !["Morning", "Afternoon", "Evening"].includes(timeSlot)) {
-        return res.status(400).json({ error: "Invalid time slot provided. Must be 'Morning', 'Afternoon', or 'Evening'." });
+      return res.status(400).json({
+        error:
+          "Invalid time slot provided. Must be 'Morning', 'Afternoon', or 'Evening'.",
+      });
     }
 
     if (shootDate) {
@@ -771,7 +1120,11 @@ app.post("/submit-complete-enquiry", async (req, res) => {
       const dateEndForQuery = new Date(shootDate);
       dateEndForQuery.setHours(23, 59, 59, 999);
 
-      console.log("Checking single date and time slot:", dateForQuery, timeSlot);
+      console.log(
+        "Checking single date and time slot:",
+        dateForQuery,
+        timeSlot
+      );
 
       const existingBooking = await Booking.findOne({
         shoot_date: { $gte: dateForQuery, $lte: dateEndForQuery },
@@ -779,7 +1132,11 @@ app.post("/submit-complete-enquiry", async (req, res) => {
       });
 
       if (existingBooking) {
-        console.error("Date and time slot already booked:", req.body.shoot_date, timeSlot);
+        console.error(
+          "Date and time slot already booked:",
+          req.body.shoot_date,
+          timeSlot
+        );
         return res.status(409).json({
           error: "Date and time slot already booked",
           message:
@@ -816,13 +1173,13 @@ app.post("/submit-complete-enquiry", async (req, res) => {
     });
 
     const savedEnquiry = await newEnquiry.save();
-    
+
     console.log("Saved enquiry:", {
       id: savedEnquiry._id,
       shoot_date: savedEnquiry.shoot_date,
       time_slot: savedEnquiry.time_slot,
     });
-    
+
     console.log("Complete enquiry saved successfully:", savedEnquiry._id);
 
     res.sendFile(path.join(__dirname, "success.html"));
@@ -894,14 +1251,17 @@ app.get("/api/calendar-data", async (req, res) => {
 });
 
 app.listen(PORT, () => {
-  console.log(`Server running at http://localhost:${PORT}`);
+  console.log(`🚀 Server running at http://localhost:${PORT}`);
   console.log(
-    `Form page available at http://localhost:${PORT}/framesbymaheshform.html`
+    `📝 Form page available at http://localhost:${PORT}/framesbymaheshform.html`
   );
   console.log(
-    `Admin page available at http://localhost:${PORT}/adminpage.html`
+    `⚙️ Admin page available at http://localhost:${PORT}/adminpage.html`
   );
   console.log(
-    `Package available at http://localhost:${PORT}/packages.html`
+    `📦 Package page available at http://localhost:${PORT}/packages.html`
+  );
+  console.log(
+    `🧪 Test endpoint available at http://localhost:${PORT}/api/test`
   );
 });

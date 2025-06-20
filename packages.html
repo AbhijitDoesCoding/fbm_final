@@ -1,312 +1,712 @@
-
 <!DOCTYPE html>
 <html lang="en">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Packages - Frames By Mahesh</title>
-<link rel="stylesheet" href="css/fbmform.css" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link
-  href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
-  rel="stylesheet"
-/>
-<style>
-  body {
-    background-color: #f9f5f0;
-    font-family: 'Inter', sans-serif;
-    color: #333;
-  }
-
-  .packages-container {
-    max-width: 1000px;
-    margin: 0 auto;
-    padding: 20px;
-    background-image: url('images/floral-bg.jpg');
-    background-size: cover;
-    background-position: center;
-    border-radius: 10px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-    position: relative;
-  }
-
-  .packages-header {
-    text-align: center;
-    margin-bottom: 40px;
-    position: relative;
-  }
-
-  .packages-header h1 {
-    font-size: 2.5rem;
-    color: #4a4a4a;
-    margin-bottom: 5px;
-  }
-
-  .packages-header h2 {
-    font-size: 1.5rem;
-    color: #666;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    font-weight: 400;
-  }
-
-  .packages-grid {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 20px;
-    justify-content: center;
-  }
-
-  .package-card {
-    flex: 1;
-    min-width: 280px;
-    background-color: rgba(255, 255, 255, 0.9);
-    border-radius: 8px;
-    padding: 20px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
-  }
-
-  .package-header {
-    text-align: center;
-    padding: 10px;
-    background-color: #c0a080;
-    color: white;
-    border-radius: 4px;
-    margin-bottom: 20px;
-  }
-
-  .package-features {
-    padding-left: 20px;
-  }
-
-  .package-features li {
-    margin-bottom: 12px;
-    position: relative;
-    padding-left: 10px;
-  }
-
-  .package-features li::before {
-    content: "•";
-    position: absolute;
-    left: -15px;
-    color: #c0a080;
-    font-weight: bold;
-  }
-
-  .package-price {
-    text-align: center;
-    font-size: 1.8rem;
-    font-weight: bold;
-    margin-top: 30px;
-    color: #4a4a4a;
-  }
-
-  .package-description {
-    text-align: center;
-    margin: 15px 0;
-    color: #666;
-    font-style: italic;
-  }
-
-  .contact-info {
-    text-align: right;
-    margin-top: 20px;
-    font-size: 1.2rem;
-    font-weight: bold;
-  }
-
-  .floral-decoration {
-    position: absolute;
-    width: 200px;
-    height: 200px;
-    background-size: contain;
-    background-repeat: no-repeat;
-    z-index: -1;
-  }
-
-  .floral-top-left {
-    top: -50px;
-    left: -50px;
-    background-image: url('images/floral-corner.png');
-  }
-
-  .floral-bottom-right {
-    bottom: -50px;
-    right: -50px;
-    background-image: url('images/floral-corner.png');
-    transform: rotate(180deg);
-  }
-
-  .cta-button {
-    display: block;
-    width: 200px;
-    margin: 40px auto 20px;
-    padding: 12px 20px;
-    background-color: #c0a080;
-    color: white;
-    text-align: center;
-    border-radius: 30px;
-    text-decoration: none;
-    font-weight: bold;
-    transition: all 0.3s ease;
-  }
-
-  .cta-button:hover {
-    background-color: #a88c60;
-    transform: translateY(-2px);
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-  }
-
-  .loading {
-    text-align: center;
-    padding: 40px;
-    font-size: 18px;
-    color: #666;
-  }
-
-  .error-message {
-    text-align: center;
-    padding: 20px;
-    background-color: #f8d7da;
-    color: #721c24;
-    border-radius: 4px;
-    margin: 20px 0;
-  }
-
-  @media (max-width: 768px) {
-    .packages-grid {
-      flex-direction: column;
-    }
-    
-    .package-card {
-      min-width: 100%;
-    }
-  }
-</style>
-</head>
-<body>
-<header class="p4060 flex alignmid">
-  <div class="logo">
-    <div class="logo1"></div>
-    <div class="logo2 flex">
-      <a href="/" class="fbm_mainpage"><h1>FRAMES BY MAHESH</h1></a>
-    </div>
-  </div>
-</header>
-
-<main class="p4060">
-  <div class="packages-container">
-    <div class="floral-decoration floral-top-left"></div>
-    <div class="floral-decoration floral-bottom-right"></div>
-    
-    <div class="packages-header">
-      <h1>Frames By Mahesh</h1>
-      <h2>Maternity Packages</h2>
-    </div>
-    
-    <div id="loading" class="loading">Loading packages...</div>
-    <div id="error-message" class="error-message" style="display: none;"></div>
-    
-    <div class="packages-grid" id="packages-grid">
-      <!-- Packages will be loaded dynamically -->
-    </div>
-    
-    <a href="/framesbymaheshform.html" class="cta-button">Book Now</a>
-    
-    <div class="contact-info">
-      72767 25759
-    </div>
-  </div>
-</main>
-
-<footer class="p4060 footer-icons">
-  <p>Frames By Mahesh</p>
-  <div class="social-icons">
-    <a href="https://www.instagram.com/framesby_mahesh/" target="_blank">
-      <img src="images/instagram.png" alt="Instagram" class="social-icon" />
-    </a>
-    <a href="https://wa.me/919876543210" target="_blank">
-      <img src="images/whatsapp.png" alt="WhatsApp" class="social-icon" />
-    </a>
-    <a
-      href="/cdn-cgi/l/email-protection#bdc4d2c8cfe2d8d0dcd4d1fdd8c5dcd0cdd1d893ded2d0"
-    >
-      <img src="images/mail.png" alt="Email" class="social-icon" />
-    </a>
-    <a href="tel:+919876543210">
-      <img
-        src="images/telephone.png"
-        alt="Phone Call"
-        class="social-icon"
-      />
-    </a>
-  </div>
-</footer>
-
-<script>
-  // Load packages when the page loads
-  document.addEventListener('DOMContentLoaded', async function() {
-    await loadPackages();
-  });
-
-  async function loadPackages() {
-    try {
-      const response = await fetch('/api/packages');
-      
-      if (!response.ok) {
-        throw new Error('Failed to fetch packages');
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Packages - Frames By Mahesh</title>
+    <link rel="stylesheet" href="css/fbmform.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        background: linear-gradient(135deg, #f9f5f0 0%, #f0e6d6 100%);
+        font-family: "Inter", sans-serif;
+        color: #333;
+        margin: 0;
+        padding: 0;
+        min-height: 100vh;
       }
-      
-      const packages = await response.json();
-      displayPackages(packages);
-      
-    } catch (error) {
-      console.error('Error loading packages:', error);
-      showError('Failed to load packages. Please try again later.');
-    } finally {
-      hideLoading();
-    }
-  }
 
-  function displayPackages(packages) {
-    const packagesGrid = document.getElementById('packages-grid');
-    packagesGrid.innerHTML = '';
+      .packages-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 40px 20px;
+        position: relative;
+      }
 
-    if (packages.length === 0) {
-      showError('No packages available at the moment.');
-      return;
-    }
+      .packages-header {
+        text-align: center;
+        margin-bottom: 60px;
+        position: relative;
+      }
 
-    packages.forEach(pkg => {
-      const packageCard = document.createElement('div');
-      packageCard.className = 'package-card';
-      
-      packageCard.innerHTML = `
-        <div class="package-header">
-          <h3>${pkg.name.toUpperCase()}</h3>
+      .packages-header::before {
+        content: "";
+        position: absolute;
+        top: -20px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100px;
+        height: 4px;
+        background: linear-gradient(90deg, #c0a080, #d4b896);
+        border-radius: 2px;
+      }
+
+      .packages-header h1 {
+        font-size: 3rem;
+        color: #4a4a4a;
+        margin-bottom: 10px;
+        font-weight: 700;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      }
+
+      .packages-header h2 {
+        font-size: 1.3rem;
+        color: #666;
+        text-transform: uppercase;
+        letter-spacing: 3px;
+        font-weight: 300;
+        margin: 0;
+      }
+
+      .package-category {
+        margin-bottom: 80px;
+        opacity: 0;
+        animation: fadeInUp 0.8s ease forwards;
+      }
+
+      .package-category:nth-child(2) {
+        animation-delay: 0.2s;
+      }
+
+      .package-category:nth-child(3) {
+        animation-delay: 0.4s;
+      }
+
+      .package-category:nth-child(4) {
+        animation-delay: 0.6s;
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .category-title {
+        text-align: center;
+        font-size: 2.5rem;
+        color: #c0a080;
+        margin-bottom: 50px;
+        padding-bottom: 15px;
+        border-bottom: 3px solid #c0a080;
+        position: relative;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+      }
+
+      .category-title::after {
+        content: "";
+        position: absolute;
+        bottom: -6px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 60px;
+        height: 3px;
+        background: #d4b896;
+        border-radius: 2px;
+      }
+
+      .packages-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 40px;
+        justify-content: center;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .package-card {
+        background: white;
+        border-radius: 20px;
+        padding: 35px 25px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        position: relative;
+        overflow: hidden;
+        border: 1px solid rgba(192, 160, 128, 0.1);
+      }
+
+      .package-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, #c0a080, #d4b896);
+      }
+
+      .package-card:hover {
+        transform: translateY(-15px) scale(1.02);
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+      }
+
+      .package-header {
+        text-align: center;
+        padding: 20px 15px;
+        background: linear-gradient(135deg, #c0a080, #d4b896);
+        color: white;
+        border-radius: 15px;
+        margin-bottom: 30px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .package-header::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: linear-gradient(
+          45deg,
+          transparent,
+          rgba(255, 255, 255, 0.1),
+          transparent
+        );
+        transform: rotate(45deg);
+        transition: all 0.6s;
+      }
+
+      .package-card:hover .package-header::before {
+        animation: shine 0.6s ease-in-out;
+      }
+
+      @keyframes shine {
+        0% {
+          transform: translateX(-100%) translateY(-100%) rotate(45deg);
+        }
+        100% {
+          transform: translateX(100%) translateY(100%) rotate(45deg);
+        }
+      }
+
+      .package-header h3 {
+        margin: 0;
+        font-size: 1.8rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        position: relative;
+        z-index: 1;
+      }
+
+      .package-features {
+        padding-left: 0;
+        margin-bottom: 30px;
+        min-height: 220px;
+        list-style: none;
+      }
+
+      .package-features li {
+        margin-bottom: 15px;
+        position: relative;
+        padding-left: 30px;
+        line-height: 1.6;
+        font-size: 1rem;
+        color: #555;
+        transition: color 0.3s ease;
+      }
+
+      .package-features li::before {
+        content: "✓";
+        position: absolute;
+        left: 0;
+        top: 0;
+        color: #c0a080;
+        font-weight: bold;
+        font-size: 1.2rem;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: rgba(192, 160, 128, 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.8rem;
+      }
+
+      .package-card:hover .package-features li {
+        color: #333;
+      }
+
+      .package-price {
+        text-align: center;
+        font-size: 2.5rem;
+        font-weight: 800;
+        margin: 30px 0 20px;
+        color: #c0a080;
+        padding: 20px;
+        border-top: 2px solid #f0f0f0;
+        position: relative;
+      }
+
+      .package-price::before {
+        content: "Starting at";
+        position: absolute;
+        top: 5px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 0.7rem;
+        color: #999;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-weight: 400;
+      }
+
+      .contact-info {
+        text-align: center;
+        margin-top: 60px;
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #c0a080;
+        padding: 20px;
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        display: inline-block;
+        position: relative;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+
+      .contact-info::before {
+        content: "📞";
+        margin-right: 10px;
+      }
+
+      .cta-button {
+        display: block;
+        width: 250px;
+        margin: 50px auto 30px;
+        padding: 18px 30px;
+        background: linear-gradient(135deg, #c0a080, #d4b896);
+        color: white;
+        text-align: center;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 1.1rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        transition: all 0.3s ease;
+        box-shadow: 0 10px 25px rgba(192, 160, 128, 0.3);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .cta-button::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.2),
+          transparent
+        );
+        transition: left 0.5s;
+      }
+
+      .cta-button:hover::before {
+        left: 100%;
+      }
+
+      .cta-button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 15px 35px rgba(192, 160, 128, 0.4);
+      }
+
+      .loading {
+        text-align: center;
+        padding: 60px;
+        font-size: 1.2rem;
+        color: #666;
+      }
+
+      .loading::after {
+        content: "";
+        display: inline-block;
+        width: 20px;
+        height: 20px;
+        border: 3px solid #f3f3f3;
+        border-top: 3px solid #c0a080;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+        margin-left: 10px;
+      }
+
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      .error-message {
+        text-align: center;
+        padding: 30px;
+        background: linear-gradient(135deg, #f8d7da, #f5c6cb);
+        color: #721c24;
+        border-radius: 15px;
+        margin: 20px 0;
+        border: 1px solid #f1b0b7;
+        font-weight: 500;
+      }
+
+      /* Responsive Design */
+      @media (max-width: 1200px) {
+        .packages-grid {
+          grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+          gap: 30px;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .packages-container {
+          padding: 20px 15px;
+        }
+
+        .packages-header h1 {
+          font-size: 2.2rem;
+        }
+
+        .category-title {
+          font-size: 2rem;
+        }
+
+        .packages-grid {
+          grid-template-columns: 1fr;
+          gap: 25px;
+        }
+
+        .package-card {
+          padding: 25px 20px;
+        }
+
+        .package-features {
+          min-height: auto;
+        }
+
+        .package-price {
+          font-size: 2rem;
+        }
+
+        .cta-button {
+          width: 200px;
+          padding: 15px 25px;
+          font-size: 1rem;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .packages-header h1 {
+          font-size: 1.8rem;
+        }
+
+        .category-title {
+          font-size: 1.6rem;
+        }
+
+        .package-header h3 {
+          font-size: 1.4rem;
+        }
+
+        .package-features li {
+          font-size: 0.9rem;
+        }
+
+        .package-price {
+          font-size: 1.8rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="p4060 flex alignmid">
+      <div class="logo">
+        <div class="logo1"></div>
+        <div class="logo2 flex">
+          <a href="/" class="fbm_mainpage"><h1>FRAMES BY MAHESH</h1></a>
         </div>
-        ${pkg.description ? `<div class="package-description">${pkg.description}</div>` : ''}
-        <ul class="package-features">
-          ${pkg.features.map(feature => `<li>${feature}</li>`).join('')}
-        </ul>
-        <div class="package-price">₹${pkg.price.toLocaleString()}/-</div>
-      `;
-      
-      packagesGrid.appendChild(packageCard);
-    });
-  }
+      </div>
+    </header>
 
-  function showError(message) {
-    const errorElement = document.getElementById('error-message');
-    errorElement.textContent = message;
-    errorElement.style.display = 'block';
-  }
+    <main class="p4060">
+      <div class="packages-container">
+        <div class="packages-header">
+          <h1>Frames By Mahesh</h1>
+          <h2>Photography Packages</h2>
+        </div>
 
-  function hideLoading() {
-    const loadingElement = document.getElementById('loading');
-    loadingElement.style.display = 'none';
-  }
-</script>
-</body>
+        <div id="loading" class="loading">Loading packages</div>
+        <div
+          id="error-message"
+          class="error-message"
+          style="display: none"
+        ></div>
+
+        <div id="packages-container">
+          <!-- Packages will be loaded dynamically -->
+        </div>
+
+        <a href="/framesbymaheshform.html" class="cta-button">Book Now</a>
+
+        <div class="contact-info">72767 25759</div>
+      </div>
+    </main>
+
+    <footer class="p4060 footer-icons">
+      <p>Frames By Mahesh</p>
+      <div class="social-icons">
+        <a href="https://www.instagram.com/framesby_mahesh/" target="_blank">
+          <img src="images/instagram.png" alt="Instagram" class="social-icon" />
+        </a>
+        <a href="https://wa.me/917276725759" target="_blank">
+          <img src="images/whatsapp.png" alt="WhatsApp" class="social-icon" />
+        </a>
+        <a href="mailto:framesbymahesh@gmail.com">
+          <img src="images/mail.png" alt="Email" class="social-icon" />
+        </a>
+        <a href="tel:+917276725759">
+          <img
+            src="images/telephone.png"
+            alt="Phone Call"
+            class="social-icon"
+          />
+        </a>
+      </div>
+    </footer>
+
+    <script>
+      // Load packages when the page loads
+      document.addEventListener("DOMContentLoaded", async function () {
+        await loadPackages();
+      });
+
+      async function loadPackages() {
+        try {
+          console.log("📦 Loading packages...");
+
+          // Add cache-busting timestamp
+          const timestamp = new Date().getTime();
+
+          // Try multiple endpoints with cache busting
+          let response;
+          try {
+            response = await fetch(`/api/packages?t=${timestamp}`, {
+              headers: {
+                "Cache-Control": "no-cache, no-store, must-revalidate",
+                Pragma: "no-cache",
+                Expires: "0",
+              },
+              cache: "no-store",
+            });
+          } catch (fetchError) {
+            console.log("❌ Primary fetch failed, trying with full URL...");
+            response = await fetch(
+              `http://localhost:3000/api/packages?t=${timestamp}`,
+              {
+                headers: {
+                  "Cache-Control": "no-cache, no-store, must-revalidate",
+                  Pragma: "no-cache",
+                  Expires: "0",
+                },
+                cache: "no-store",
+              }
+            );
+          }
+
+          if (!response.ok) {
+            throw new Error(
+              `Failed to fetch packages: ${response.status} - ${response.statusText}`
+            );
+          }
+
+          const packages = await response.json();
+          console.log("✅ Loaded packages:", packages);
+          displayPackages(packages);
+        } catch (error) {
+          console.error("❌ Error loading packages:", error);
+          showError(
+            `Failed to load packages: ${error.message}. Please try again later.`
+          );
+        } finally {
+          hideLoading();
+        }
+      }
+
+      function displayPackages(packages) {
+        const packagesContainer = document.getElementById("packages-container");
+        packagesContainer.innerHTML = "";
+
+        if (packages.length === 0) {
+          showError("No packages available at the moment.");
+          return;
+        }
+
+        // Group packages by category
+        const packagesByCategory = {};
+        packages.forEach((pkg) => {
+          if (!packagesByCategory[pkg.category]) {
+            packagesByCategory[pkg.category] = [];
+          }
+          packagesByCategory[pkg.category].push(pkg);
+        });
+
+        // Sort categories - New Born first, then Pre Birthday, then Maternity
+        const categoryOrder = ["New Born", "Pre Birthday", "Maternity"];
+        const sortedCategories = categoryOrder.filter(
+          (cat) => packagesByCategory[cat]
+        );
+
+        // Display packages by category
+        sortedCategories.forEach((category) => {
+          const categoryPackages = packagesByCategory[category];
+
+          // Create category section
+          const categorySection = document.createElement("div");
+          categorySection.className = "package-category";
+
+          // Add category title
+          const categoryTitle = document.createElement("h2");
+          categoryTitle.className = "category-title";
+          categoryTitle.textContent = category;
+          categorySection.appendChild(categoryTitle);
+
+          // Create packages grid for this category
+          const packagesGrid = document.createElement("div");
+          packagesGrid.className = "packages-grid";
+
+          // Add packages to grid
+          categoryPackages.forEach((pkg) => {
+            const packageCard = document.createElement("div");
+            packageCard.className = "package-card";
+
+            // Get features based on category and package name
+            let features = [];
+            if (category === "New Born") {
+              if (pkg.name === "BASIC") {
+                features = [
+                  "Three different setup",
+                  "12-15 edited images",
+                  "Props without edited by us",
+                  "Without edited all images delivered via cloud drive or pen drive",
+                ];
+              } else if (pkg.name === "STANDARD") {
+                features = [
+                  "Three different setup",
+                  "18 Edited images including family portraits",
+                  "Props provided by us",
+                  "Without edited all images delivered via cloud drive or pen drive",
+                ];
+              } else if (pkg.name === "PREMIUM") {
+                features = [
+                  "Four different setup",
+                  "25 Edited images including family portraits",
+                  "Props provided by us",
+                  "Without edited all images delivered via cloud drive or pen drive",
+                  "One instagram reel",
+                ];
+              }
+            } else if (category === "Pre Birthday") {
+              if (pkg.name === "BASIC") {
+                features = [
+                  "Three different setup",
+                  "12-15 edited images",
+                  "Props without edited by us",
+                  "Without edited all images delivered via cloud drive or pen drive",
+                ];
+              } else if (pkg.name === "STANDARD") {
+                features = [
+                  "Three different setup",
+                  "18 Edited images including family portraits",
+                  "Props provided by us",
+                  "Without edited all images delivered via cloud drive or pen drive",
+                ];
+              } else if (pkg.name === "PREMIUM") {
+                features = [
+                  "Four different setup",
+                  "25 Edited images including family portraits",
+                  "Props provided by us",
+                  "Without edited all images delivered via cloud drive or pen drive",
+                  "One instagram reel",
+                ];
+              }
+            } else if (category === "Maternity") {
+              if (pkg.name === "BASIC") {
+                features = [
+                  "Indoor Photoshoot",
+                  "2 Changes can be done",
+                  "1 Gown provided by us",
+                  "15 edited images",
+                  "All RAW images will be shared via cloud drive or pen drive",
+                ];
+              } else if (pkg.name === "STANDARD") {
+                features = [
+                  "Indoor Photoshoot",
+                  "3 Changes can be done",
+                  "2 Gown provided by us",
+                  "20 edited images",
+                  "All RAW images will be shared via cloud drive or pen drive",
+                ];
+              } else if (pkg.name === "PREMIUM") {
+                features = [
+                  "Indoor Photoshoot",
+                  "4 Changes can be done",
+                  "2 Gown provided by us",
+                  "30 edited images",
+                  "1 Attractive Instagram Reel",
+                  "All RAW images will be shared via cloud drive or pen drive",
+                ];
+              }
+            }
+
+            packageCard.innerHTML = `
+              <div class="package-header">
+                <h3>${pkg.name}</h3>
+              </div>
+              <ul class="package-features">
+                ${features.map((feature) => `<li>${feature}</li>`).join("")}
+              </ul>
+              <div class="package-price">₹${pkg.price.toLocaleString()}/-</div>
+            `;
+
+            packagesGrid.appendChild(packageCard);
+          });
+
+          categorySection.appendChild(packagesGrid);
+          packagesContainer.appendChild(categorySection);
+        });
+      }
+
+      function showError(message) {
+        const errorElement = document.getElementById("error-message");
+        errorElement.textContent = message;
+        errorElement.style.display = "block";
+      }
+
+      function hideLoading() {
+        const loadingElement = document.getElementById("loading");
+        loadingElement.style.display = "none";
+      }
+    </script>
+  </body>
 </html>
